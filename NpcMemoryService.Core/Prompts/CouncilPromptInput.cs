@@ -32,6 +32,9 @@ namespace NpcMemoryService.Core.Prompts
       /// </summary>
       public bool IsFemale { get; init; }
 
+      /// <summary>The race noun the host names this member by ("elf woman"), or null for "a woman"/"a man" (races.json (CatWithFourEyes, Discord 26/11/2026; 2.9.0 left these saying man/woman)).</summary>
+      public string? KindNoun { get; init; }
+
       /// <summary>This member's current regard toward the player (the mod's own ledger, not vanilla relation), so their tone at the table is calibrated rather than generic.</summary>
       public int RegardTowardPlayer { get; init; }
 

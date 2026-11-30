@@ -79,6 +79,9 @@ namespace NpcMemoryService.Core.Prompts
 
       /// <summary>A woman.</summary>
       public bool IsFemale { get; init; }
+
+      /// <summary>The race noun the host names them by ("elf woman"), or null for "a woman"/"a man" (races.json (CatWithFourEyes, Discord 26/11/2026; 2.9.0 left these saying man/woman)).</summary>
+      public string? KindNoun { get; init; }
    }
 
    /// <summary>One line of the scene so far.</summary>
@@ -162,7 +165,7 @@ namespace NpcMemoryService.Core.Prompts
             foreach (FloorJudgePresence p in room)
             {
                string power = string.IsNullOrWhiteSpace(p.Power) ? "" : $"; {p.Power.Trim()}";
-               sb.AppendLine($"- {p.Name}: {(p.IsFemale ? "a woman" : "a man")}, {p.Station.Trim()}{power}");
+               sb.AppendLine($"- {p.Name}: {PromptBuilder.KindPhrase(p.IsFemale, p.KindNoun)}, {p.Station.Trim()}{power}");
             }
          }
 

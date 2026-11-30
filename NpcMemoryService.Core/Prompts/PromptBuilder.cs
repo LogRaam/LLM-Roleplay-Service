@@ -344,7 +344,8 @@ namespace NpcMemoryService.Core.Prompts
       {
          var vars = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
             ["user"] = PlayerName,
-            ["user_gender"] = PlayerIsFemale ? "woman" : "man",
+            // races.json (CatWithFourEyes, Discord 26/11/2026; 2.9.0 left these saying man/woman): {{user_gender}} and {{char_gender}} say the people's noun when the host names one.
+            ["user_gender"] = string.IsNullOrWhiteSpace(context?.PlayerKindNoun) ? (PlayerIsFemale ? "woman" : "man") : context!.PlayerKindNoun!.Trim(),
             ["user_clan"] = PlayerClanName,
             ["user_faction"] = PlayerFactionName,
             ["faction"] = PlayerFactionName,
@@ -356,7 +357,7 @@ namespace NpcMemoryService.Core.Prompts
          if (profile != null)
          {
             vars["char"] = profile.Name;
-            vars["char_gender"] = profile.IsFemale ? "woman" : "man";
+            vars["char_gender"] = string.IsNullOrWhiteSpace(context?.NpcKindNoun) ? (profile.IsFemale ? "woman" : "man") : context!.NpcKindNoun!.Trim();
          }
 
          // Merge in any third-party live variables (Extension Surface, Prompt Variables volet). Built-ins
@@ -5770,11 +5771,9 @@ namespace NpcMemoryService.Core.Prompts
             // from their NAME and got it wrong (a female companion voiced as "he"). Stated right beside the
             // name, before the role, like CouncilPromptBuilder already does for a seat. Synthetic flavour
             // witnesses carry no sex (IsFemale null) and keep the old, genderless rendering.
-            string sex = w.IsFemale == true
-               ? ", a woman"
-               : w.IsFemale == false
-                  ? ", a man"
-                  : "";
+            // races.json (CatWithFourEyes, Discord 26/11/2026; 2.9.0 left these saying man/woman): the race's noun when the host names one ("an elf woman").
+            string? witnessNoun = w.HeroStringId != null && context.WitnessKindNouns != null && context.WitnessKindNouns.TryGetValue(w.HeroStringId, out string? n) ? n : null;
+            string sex = w.IsFemale.HasValue ? ", " + KindPhrase(w.IsFemale.Value, witnessNoun) : "";
             sb.AppendLine($"- {w.Name}{sex} ({role}){persona}{presence}");
 
             // The witness's OWN memory: voice their reaction true to what THEY recall (a prior agreement, a

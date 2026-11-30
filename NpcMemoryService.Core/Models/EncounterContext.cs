@@ -1335,6 +1335,12 @@ namespace NpcMemoryService.Core.Models
       public string? PlayerKindNoun { get; init; }
 
       /// <summary>
+      ///   The race noun of each witness the host names one for, by hero id ("elf woman"); a witness missing here is "a woman" or
+      ///   "a man" as before. races.json (CatWithFourEyes, Discord 26/11/2026; 2.9.0 left these saying man/woman): the identity line named the elf while the witness list still said "a man".
+      /// </summary>
+      public IReadOnlyDictionary<string, string>? WitnessKindNouns { get; init; }
+
+      /// <summary>
       ///   Where the player stands beside this character, in rank and at arms, as one sentence or two (the host's
       ///   PlayerRungPolicy). Gabriel (28/10/2026): a villager is ruder to a nobody than to the head of a tier 3 house;
       ///   avalanche24 (28/10/2026): a weakling spoke to a master of arms as his better. Null when the host says nothing.

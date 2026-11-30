@@ -262,7 +262,7 @@ namespace NpcMemoryService.Core.Prompts
             // Bug fix: with no sex stated the model guessed one from the name alone and got it wrong, voicing a
             // male councillor as a woman. Stated right beside the name, before anything else, so it is the very
             // first fact read about this seat and can never be missed or overridden by a later clause.
-            sb.AppendLine("- " + member.Name.Trim() + ", " + DescribeSex(member.IsFemale) + ": "
+            sb.AppendLine("- " + member.Name.Trim() + ", " + PromptBuilder.KindPhrase(member.IsFemale, member.KindNoun) + ": "
                            + string.Join("; ", clauses));
 
             // Indented UNDER its own seat rather than folded into the clause list: a recall is a sentence or
@@ -300,8 +300,6 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("Call them " + name + " (or address them directly as \"you\") in every [SCENE] beat and every");
          sb.AppendLine("[SPEAKER] line. NEVER write \"the player\" in your output: it is a system label, not a name.");
       }
-
-      private static string DescribeSex(bool isFemale) => isFemale ? "a woman" : "a man";
 
       private static string FormatRegard(int regard)
          => (regard >= 0 ? "+" : string.Empty) + regard.ToString(System.Globalization.CultureInfo.InvariantCulture);
