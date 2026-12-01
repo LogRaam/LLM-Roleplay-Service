@@ -997,6 +997,16 @@ namespace NpcMemoryService.Core.Models
       public bool CaptiveVictimIsFemale { get; init; }
 
       /// <summary>
+      ///   Only meaningful with <see cref="CaptiveVictimName" /> set (opt-in): true when the captive companion is
+      ///   BONDED to the player -- she holds a deep regard or an intimacy memory of them (decided by the mod's
+      ///   CompanionBondPolicy from her own ledger). It turns her reactions from a stranger's into fear FOR the
+      ///   player and grief at their suffering, NEVER complicity; and it lets the captors, who NOTICE the two matter
+      ///   to each other, seize on the bond to punish harder. False: the plain co-victim scene, so a stock prompt is
+      ///   unchanged. The captor is told only that a bond is there to notice, never her private history.
+      /// </summary>
+      public bool CaptiveVictimBond { get; init; }
+
+      /// <summary>
       ///   The player's character is a woman (true) or a man (false); null when the host does not say. The action
       ///   interpreter writes the NPC's memory of the turn and knew the player only by name, so it guessed "he" for a
       ///   woman (Gabriel, 17/10/2026: "I pledged my eyes and ears to Fercread against the threat he described").

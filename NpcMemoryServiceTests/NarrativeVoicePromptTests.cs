@@ -46,14 +46,15 @@ namespace NpcMemoryServiceTests
                CaptiveIntent = CaptiveSceneIntent.PersonalDesire
             });
 
-      private static string BuildCompanionVictimPrompt()
+      private static string BuildCompanionVictimPrompt(bool bond = false)
          => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = true}.BuildSystemPrompt(
             Npc(), new WorldState {CurrentDay = 10},
             new EncounterContext {
                PlayerStatus = PlayerStatusVsNpc.Captive,
                CaptiveIntent = CaptiveSceneIntent.Domination,
                CaptiveVictimName = "Tezzeret",
-               CaptiveVictimIsFemale = false
+               CaptiveVictimIsFemale = false,
+               CaptiveVictimBond = bond
             });
 
       private static string BuildCaptorScenePrompt()
@@ -63,6 +64,22 @@ namespace NpcMemoryServiceTests
                IsCaptorScene = true,
                CaptiveIntent = CaptiveSceneIntent.Interrogation
             });
+
+      // Gabriel 01/12/2026: when the captive companion is bonded to the player (regard / intimacy), the scene turns
+      // personal -- her reactions are fear FOR the player (never complicity), and the captor NOTICES the bond and
+      // weaponizes it. Without a bond it is the plain co-victim scene, so the block must not appear.
+      [Test]
+      public void GIVEN_a_bonded_companion_victim_WHEN_built_THEN_the_bond_is_noticed_and_weaponized()
+      {
+         string bonded = BuildCompanionVictimPrompt(bond: true);
+
+         bonded.Should().Contain("THEY ARE BONDED");
+         bonded.Should().Contain("fear FOR the");
+         bonded.Should().Contain("NEVER as pleasure in their suffering");
+         bonded.Should().Contain("The bond is your sharpest tool");
+
+         BuildCompanionVictimPrompt().Should().NotContain("THEY ARE BONDED");
+      }
 
       // Gabriel's correction, in game, 2026-07-18. The ratified voice told the model to weave gestures,
       // speech AND scene into "one flow", so all three landed inside [DIALOGUE] and the violet narration

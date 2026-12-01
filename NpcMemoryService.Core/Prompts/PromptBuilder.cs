@@ -7592,6 +7592,19 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("point is the PLAYER: you are working on the companion to break the one who cares for them.");
          sb.AppendLine();
 
+         if (context.CaptiveVictimBond)
+         {
+            sb.AppendLine($"THEY ARE BONDED: {victim} and the player matter deeply to each other -- {subj} is drawn to them,");
+            sb.AppendLine($"with longing between them. In {poss} own voice ([WITNESS_REACTION]) this shows ONLY as fear FOR the");
+            sb.AppendLine($"player, grief and fury at seeing them used, pleas to take {obj} instead, straining toward them --");
+            sb.AppendLine($"NEVER as pleasure in their suffering and NEVER as willingness to see them forced. {subjCap} is a");
+            sb.AppendLine("victim who LOVES them, not a willing party. YOU, the captor, NOTICE the two matter to each other");
+            sb.AppendLine("(you read it in how they look and break for each other) and you SEIZE on it: hurt one to break the");
+            sb.AppendLine("other, make one watch, make one beg for the other, set them against or toward each other to shame");
+            sb.AppendLine("them both. The bond is your sharpest tool, and you use it.");
+            sb.AppendLine();
+         }
+
          if (coerced)
          {
             sb.AppendLine($"YOUR PURPOSE: You are forcing the PLAYER to harm {victim} with their own hands — to make");
