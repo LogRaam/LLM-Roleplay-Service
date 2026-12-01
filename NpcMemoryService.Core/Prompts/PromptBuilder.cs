@@ -5418,6 +5418,18 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("this scene is the captors', taken from them; the prisoner's own is refused.");
          }
 
+         if (context?.CaptiveSharedBeat == true)
+         {
+            string chief = string.IsNullOrWhiteSpace(context?.LeadCaptorName)
+               ? "the one who holds this prisoner"
+               : context!.LeadCaptorName;
+            sb.AppendLine("THIS IS A SHARED BEAT: you are NOT alone, and this is NOT a queue. The captors present (you and the");
+            sb.AppendLine("others named among the witnesses) all act on the prisoner AT THE SAME TIME this beat, each in their");
+            sb.AppendLine($"own manner and appetite -- several hands, mouths and bodies on them at once. {chief} leads, and the");
+            sb.AppendLine($"others take part with {chief}'s leave, never displacing {chief}. Name each one acting and give each a");
+            sb.AppendLine("distinct thing to do, woven into the same moment, not taken one after another.");
+         }
+
          switch (stage)
          {
             case CaptiveSceneStage.Intro:

@@ -264,6 +264,13 @@ namespace NpcMemoryService.Core.Models
       public string LeadCaptorName { get; init; }
 
       /// <summary>
+      ///   Opt-in: THIS beat is SHARED (<see cref="CaptiveSceneIntentRules" />-agnostic; drawn per beat by
+      ///   <c>CaptiveSharedBeatPolicy</c>), so the captors present all act on the prisoner AT ONCE, each in their own
+      ///   manner, rather than one taking a solo turn. False: the beat is focal (one actor leads), as before.
+      /// </summary>
+      public bool CaptiveSharedBeat { get; init; }
+
+      /// <summary>
       ///   True when the 1:1 conversation path may teach this NPC the appoint_governor action (2026-08-05, the
       ///   reference personal-command verb brought to BOTH pipelines). The host's own EncounterContextBuilder has
       ///   proven, via CalradiaRemembers.Logic.Assemblies.GovernorAppointmentPolicy.CanOfferAppointment (the same

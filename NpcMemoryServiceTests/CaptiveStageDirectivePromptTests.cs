@@ -177,6 +177,16 @@ namespace NpcMemoryServiceTests
          off.Should().NotContain("ONLY your spoken words as the captor, in quotation marks");
       }
 
+      // Shared beat (Gabriel 01/12/2026: "plusieurs NPC en meme temps [...] chaque beat partage"): when the beat is
+      // shared, the directive must tell the captors to act on the prisoner AT ONCE, each named, not in turn; off, the
+      // beat is focal and nothing shared is added.
+      [Test]
+      public void GIVEN_a_shared_beat_WHEN_it_renders_THEN_the_captors_act_at_once_each_named()
+      {
+         BuildCaptive(sharedBeat: true).Should().Contain("THIS IS A SHARED BEAT");
+         BuildCaptive().Should().NotContain("THIS IS A SHARED BEAT");
+      }
+
       // IsAbuse: every sexual intent is an abuse except Reward, the one where the captor deliberately gives pleasure.
       [Test]
       public void GIVEN_the_sexual_intents_WHEN_classified_THEN_only_reward_is_not_an_abuse()
@@ -206,14 +216,15 @@ namespace NpcMemoryServiceTests
                   LeanLevel = lean
                });
 
-      private static string BuildCaptive(bool novelNarration = false, bool abuseTakesOnly = false)
+      private static string BuildCaptive(bool novelNarration = false, bool abuseTakesOnly = false, bool sharedBeat = false)
          => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}
             .BuildSystemPrompt(Npc(), new WorldState {CurrentDay = 10},
                new EncounterContext {
                   PlayerStatus = PlayerStatusVsNpc.Captive,
                   CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
                   CaptiveNovelNarration = novelNarration,
-                  CaptiveAbuseTakesOnly = abuseTakesOnly
+                  CaptiveAbuseTakesOnly = abuseTakesOnly,
+                  CaptiveSharedBeat = sharedBeat
                });
 
       #endregion
