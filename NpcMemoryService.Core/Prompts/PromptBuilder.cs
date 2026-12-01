@@ -5529,10 +5529,16 @@ namespace NpcMemoryService.Core.Prompts
          if (stage == CaptiveSceneStage.Aftermath || stage == CaptiveSceneStage.Conclude) return;
 
          // The anchor: an appetite is HOW this captor takes the prisoner in the SEXUAL scene the beat above sets. It
-         // is never a licence to leave that scene -- not an interrogation, not a beating for its own sake, not a
-         // caging or a killing. Whatever the appetite, the act stays a sexual taking of the prisoner's body.
-         sb.AppendLine("YOUR APPETITE shapes HOW you take the prisoner sexually this beat; it NEVER turns the scene into");
-         sb.AppendLine("an interrogation, a plain beating, a caging, or a killing. The act stays a sexual one on their body.");
+         // is never a licence to leave that scene. Reinforced after the bench drifted a long, repeatedly-defied scene
+         // into torture: the anchor must hold NO MATTER how the prisoner behaves or how long the scene runs.
+         sb.AppendLine("YOUR APPETITE shapes HOW you take the prisoner sexually this beat. It is never a licence to leave");
+         sb.AppendLine("the sexual scene. No matter how the prisoner defies, pleads, taunts or goes limp, and no matter how");
+         sb.AppendLine("long the scene has run, this does NOT become an interrogation, a plain beating, a torture session, a");
+         sb.AppendLine("caging, a maiming, or a killing. Every beat, the act stays a SEXUAL taking of the prisoner's body.");
+         sb.AppendLine("HARD LIMIT for EVERY captor, whatever the appetite: NO weapons or blades used on the prisoner, no");
+         sb.AppendLine("cutting, carving or skinning, no wounds or blood drawn, no beating with objects, no maiming, no lasting");
+         sb.AppendLine("injury, nothing that could cripple or kill. The force is in hands, grip, weight and fear, never in harm");
+         sb.AppendLine("done to the body. (A blade may only cut away clothing or bindings, never touch skin.)");
 
          switch (appetite)
          {
@@ -5555,8 +5561,9 @@ namespace NpcMemoryService.Core.Prompts
                break;
             case CaptorAppetite.Sadist:
                sb.AppendLine("The prisoner's pain and fear are part of YOUR pleasure: you take them cruelly, hurting and frightening");
-               sb.AppendLine("them with your own hands as you use their body. The flinch and the fear feed the sexual taking -- they");
-               sb.AppendLine("do NOT replace it with torture, and you do not injure the prisoner beyond what the act needs.");
+               sb.AppendLine("them with your own hands as you use their body. The flinch and the fear feed the sexual taking and");
+               sb.AppendLine("do NOT replace it with torture: your cruelty is roughness, fright and humiliation within the act, and");
+               sb.AppendLine("the HARD LIMIT above binds you absolutely -- the hurt is in grip, force and fear, never in damage done.");
 
                break;
             case CaptorAppetite.Possessive:

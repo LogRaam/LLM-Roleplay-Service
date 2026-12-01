@@ -213,8 +213,22 @@ namespace NpcMemoryServiceTests
       [Test]
       public void GIVEN_any_appetite_WHEN_it_renders_THEN_it_is_anchored_to_the_sexual_act()
       {
-         BuildCaptive(appetite: CaptorAppetite.Sadist).Should().Contain("NEVER turns the scene into");
-         BuildCaptive(appetite: CaptorAppetite.Sadist).Should().Contain("do NOT replace it with torture");
+         string sadist = BuildCaptive(appetite: CaptorAppetite.Sadist);
+         sadist.Should().Contain("never a licence to leave");
+         sadist.Should().Contain("No matter how the prisoner defies");
+         sadist.Should().Contain("do NOT replace it with torture");
+      }
+
+      // Stake: the drift was a Sadist escalating to weapons and mutilation over a long scene. The cap must forbid real
+      // injury outright, so the cruelty stays inside the sexual act (grip, force, fear), not damage to the body.
+      [Test]
+      public void GIVEN_a_sadist_captor_WHEN_the_beat_renders_THEN_real_injury_is_capped()
+      {
+         string sadist = BuildCaptive(appetite: CaptorAppetite.Sadist);
+         sadist.Should().Contain("NO weapons or blades");
+         sadist.Should().Contain("cutting, carving or skinning");
+         // The hard limit binds EVERY appetite, not only the Sadist: the chief (HandsOn) drove the carving in the bench.
+         BuildCaptive(appetite: CaptorAppetite.HandsOn).Should().Contain("NO weapons or blades");
       }
 
       // Stake: the appetite is the reconciling LAST word, so it must never reopen a scene that the Conclude beat is
