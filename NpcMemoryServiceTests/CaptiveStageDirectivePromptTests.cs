@@ -251,6 +251,19 @@ namespace NpcMemoryServiceTests
          prompt.Should().Contain("Never narrate the prisoner performing or debasing themselves of their own will");
       }
 
+      // Implements (Gabriel 01/12/2026): the bench had a captor reach for a "strap-on", a modern word that broke
+      // immersion. The scene must stay bodies-and-hands by default (not prompt the model to add toys), and name any
+      // device in period terms, never with a modern word.
+      [Test]
+      public void GIVEN_a_captive_scene_WHEN_the_beat_renders_THEN_it_keeps_implements_in_period_terms_and_does_not_invite_them()
+      {
+         string prompt = BuildCaptive();
+
+         prompt.Should().Contain("do NOT introduce sex toys or devices on your own");
+         prompt.Should().Contain("leather phallus bound to the");
+         prompt.Should().Contain("\"strap-on\"");
+      }
+
       // IsAbuse: every sexual intent is an abuse except Reward, the one where the captor deliberately gives pleasure.
       [Test]
       public void GIVEN_the_sexual_intents_WHEN_classified_THEN_only_reward_is_not_an_abuse()

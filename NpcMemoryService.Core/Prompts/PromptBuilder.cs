@@ -5501,6 +5501,14 @@ namespace NpcMemoryService.Core.Prompts
          // never restart a scene that is meant to close. Unset renders nothing, so a stock scene is unchanged.
          AppendCaptorAppetite(sb, context, stage);
 
+         // Implements: keep the scene bodies-and-hands by DEFAULT, and name any device in period terms. Led by the
+         // "do not add one" clause on purpose (Gabriel 01/12/2026: a model told an object is allowed tends to add it
+         // every scene) -- the bench had a captor reach for a "strap-on", a modern word that also broke immersion.
+         sb.AppendLine("IMPLEMENTS: do NOT introduce sex toys or devices on your own. Hands, mouths and bodies are the");
+         sb.AppendLine("scene, and most captive scenes use no implement at all. Only if one genuinely fits an established");
+         sb.AppendLine("character does it appear, and then named in PERIOD terms (a carved or leather phallus bound to the");
+         sb.AppendLine("hips), NEVER a modern word like \"strap-on\", \"dildo\" or \"sex toy\".");
+
          sb.AppendLine($"INTENSITY THIS BEAT: {StageIntensity(stage)}/5 (how graphic and explicit to make the physical");
          sb.AppendLine("description this beat).");
 
