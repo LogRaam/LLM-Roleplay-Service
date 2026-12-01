@@ -228,6 +228,16 @@ namespace NpcMemoryService.Core.Models
       public CaptiveAggressorKind AggressorKind { get; init; } = CaptiveAggressorKind.Lead;
 
       /// <summary>
+      ///   An optional "what already happened this scene" note for a REPEAT captive act, so the beat continues from
+      ///   where the scene stands instead of restarting (re-undressing an already-stripped prisoner, acting as
+      ///   though nothing has happened after a climax). The host fills it from
+      ///   <c>CalradiaRemembers.Logic.Captivity.CaptiveSceneContinuityPolicy</c> only when its opt-in switch is on
+      ///   and an act has already finished; null or empty otherwise, and the prompt is then unchanged. Rendered
+      ///   inside the captive stage directive, which already gates on a Hardcore sexual player-captive scene.
+      /// </summary>
+      public string SceneContinuityNote { get; init; }
+
+      /// <summary>
       ///   True when the 1:1 conversation path may teach this NPC the appoint_governor action (2026-08-05, the
       ///   reference personal-command verb brought to BOTH pipelines). The host's own EncounterContextBuilder has
       ///   proven, via CalradiaRemembers.Logic.Assemblies.GovernorAppointmentPolicy.CanOfferAppointment (the same

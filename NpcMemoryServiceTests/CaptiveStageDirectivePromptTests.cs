@@ -90,6 +90,38 @@ namespace NpcMemoryServiceTests
          prompt.Should().NotContain("[/NARRATION]");
       }
 
+      // Repeat-act continuity: when the host fills SceneContinuityNote (a second act or later), the beat must
+      // carry it, so the model continues from where the scene stands instead of re-stripping an already-naked
+      // prisoner and acting as though nothing has happened (the 2026-08-14 rp_bench scene 4 flaw).
+      [Test]
+      public void GIVEN_a_scene_continuity_note_WHEN_the_beat_renders_THEN_it_is_carried_into_the_prompt()
+      {
+         string prompt = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = true}
+            .BuildSystemPrompt(Npc(), new WorldState {CurrentDay = 10},
+               new EncounterContext {
+                  PlayerStatus = PlayerStatusVsNpc.Captive,
+                  CaptiveIntent = CaptiveSceneIntent.Domination,
+                  SceneContinuityNote = "ZZTESTNOTE a full act has already taken place"
+               });
+
+         prompt.Should().Contain("ZZTESTNOTE a full act has already taken place");
+      }
+
+      // Why it is an optional field and not always-on: with no note set (the opening act, or the switch off) the
+      // beat carries nothing extra, so a stock captive prompt is byte-for-byte as before.
+      [Test]
+      public void GIVEN_no_scene_continuity_note_WHEN_the_beat_renders_THEN_nothing_extra_is_added()
+      {
+         string prompt = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = true}
+            .BuildSystemPrompt(Npc(), new WorldState {CurrentDay = 10},
+               new EncounterContext {
+                  PlayerStatus = PlayerStatusVsNpc.Captive,
+                  CaptiveIntent = CaptiveSceneIntent.Domination
+               });
+
+         prompt.Should().NotContain("ZZTESTNOTE");
+      }
+
       #region private
 
       private static NpcProfile Npc() => new() {

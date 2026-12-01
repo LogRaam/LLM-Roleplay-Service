@@ -5350,6 +5350,13 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("them, or why you are doing this, beat after beat — that is already established. Each beat is");
          sb.AppendLine("the PRESENT action and the prisoner's reaction, never a restatement of the past or your motives.");
 
+         // Repeat-act continuity (host fills SceneContinuityNote only on a second act or later, behind its opt-in
+         // switch; null otherwise, so a stock prompt is unchanged). It states what the scene has already made true
+         // so the beat continues instead of restarting the approach. It is true scene fact, not a pace instruction,
+         // so it does not fight the beat directive below.
+         if (!string.IsNullOrEmpty(context?.SceneContinuityNote))
+            sb.AppendLine(context.SceneContinuityNote);
+
          if (context?.ReactToPlayerIntervention == true)
          {
             sb.AppendLine("(The prisoner just resisted, pleaded, or spoke up. Acknowledge and answer it in character");
