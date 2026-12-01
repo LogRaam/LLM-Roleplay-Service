@@ -620,41 +620,56 @@ namespace NpcMemoryService.Core.LlmClient.OpenRouter
 
       private async Task<LlmResponse> SendOnceAsync(LlmRequest request, CancellationToken ct)
       {
-         // Enforce the timeout ourselves with a linked source, independent of HttpClient.Timeout (which the
-         // host sets high so this governs). A long prompt on a slow/reasoning model is the usual cause of the
-         // "A task was canceled" the player sees at the HttpClient default — now it is configurable + named.
-         int timeoutSeconds = _config.ResolveTimeoutSeconds();
-         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-         timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
+         // A TRANSPORT failure (a dropped or reset response stream: "Error while copying content to a stream", a
+         // connection reset) is transient and delivered NO usable reply, so it is retried a few times with a short
+         // backoff (Gabriel, 01/12/2026: such an error was killing a captive beat outright). NOT retried here: a
+         // caller cancellation (propagated), our own timeout (a slow model just times out again, handled below), an
+         // HTTP status error, or a parse failure -- those return at once. A retry may re-bill if the provider had
+         // already generated the (unreadable) completion, so it is bounded to a few attempts.
+         const int maxTransportAttempts = 3;
 
-         try
+         for (var attempt = 1;; attempt++)
          {
-            using HttpRequestMessage httpRequest = BuildHttpRequest(request);
-            using HttpResponseMessage? httpResponse = await _httpClient.SendAsync(httpRequest, timeoutCts.Token)
-                                                                       .ConfigureAwait(false);
+            // Enforce the timeout ourselves with a linked source, independent of HttpClient.Timeout (which the
+            // host sets high so this governs). A long prompt on a slow/reasoning model is the usual cause of the
+            // "A task was canceled" the player sees at the HttpClient default -- now it is configurable + named.
+            // A fresh source per attempt, so each retry gets the full timeout.
+            int timeoutSeconds = _config.ResolveTimeoutSeconds();
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
 
-            string? responseJson = await httpResponse.Content
-                                                     .ReadAsStringAsync()
-                                                     .ConfigureAwait(false);
+            try
+            {
+               using HttpRequestMessage httpRequest = BuildHttpRequest(request);
+               using HttpResponseMessage? httpResponse = await _httpClient.SendAsync(httpRequest, timeoutCts.Token)
+                                                                          .ConfigureAwait(false);
 
-            if (!httpResponse.IsSuccessStatusCode) return Failure($"HTTP {(int) httpResponse.StatusCode}: {responseJson}");
+               string? responseJson = await httpResponse.Content
+                                                        .ReadAsStringAsync()
+                                                        .ConfigureAwait(false);
 
-            return ParseResponse(responseJson);
-         }
-         catch (OperationCanceledException) when (ct.IsCancellationRequested)
-         {
-            throw; // the CALLER cancelled (the chat closed or was replaced) — propagate as before
-         }
-         catch (OperationCanceledException)
-         {
-            // OUR timeout fired (or HttpClient's) rather than a caller cancellation — turn it into a clear,
-            // actionable failure instead of the opaque "A task was canceled".
-            return Failure($"The model did not respond within {timeoutSeconds}s. Try a faster model, a shorter " +
-                           "message, or raise 'LLM Response Timeout' in Mods -> Mod Options -> Calradia Remembers.");
-         }
-         catch (Exception ex)
-         {
-            return Failure(ex.Message);
+               if (!httpResponse.IsSuccessStatusCode) return Failure($"HTTP {(int) httpResponse.StatusCode}: {responseJson}");
+
+               return ParseResponse(responseJson);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+               throw; // the CALLER cancelled (the chat closed or was replaced) -- propagate as before
+            }
+            catch (OperationCanceledException)
+            {
+               // OUR timeout fired (or HttpClient's) rather than a caller cancellation -- turn it into a clear,
+               // actionable failure instead of the opaque "A task was canceled". Not retried: a slow model times out again.
+               return Failure($"The model did not respond within {timeoutSeconds}s. Try a faster model, a shorter " +
+                              "message, or raise 'LLM Response Timeout' in Mods -> Mod Options -> Calradia Remembers.");
+            }
+            catch (Exception ex)
+            {
+               if (attempt >= maxTransportAttempts) return Failure(ex.Message);
+
+               // Short backoff, then retry the transport failure. Honours caller cancellation during the wait.
+               await Task.Delay(TimeSpan.FromMilliseconds(250 * attempt), ct).ConfigureAwait(false);
+            }
          }
       }
 
