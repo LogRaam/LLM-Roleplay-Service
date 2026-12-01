@@ -271,6 +271,14 @@ namespace NpcMemoryService.Core.Models
       public bool CaptiveSharedBeat { get; init; }
 
       /// <summary>
+      ///   The acting captor's own appetite this scene (drawn per captor at scene start by
+      ///   <c>CaptorAppetitePolicy</c>), so their character shapes how and whether they act (the lead's appetite is
+      ///   what makes "takes first" and "only watches" two draws). <see cref="CaptorAppetite.Unset" /> renders
+      ///   nothing, so a stock scene is unchanged.
+      /// </summary>
+      public CaptorAppetite CaptorAppetite { get; init; } = CaptorAppetite.Unset;
+
+      /// <summary>
       ///   True when the 1:1 conversation path may teach this NPC the appoint_governor action (2026-08-05, the
       ///   reference personal-command verb brought to BOTH pipelines). The host's own EncounterContextBuilder has
       ///   proven, via CalradiaRemembers.Logic.Assemblies.GovernorAppointmentPolicy.CanOfferAppointment (the same

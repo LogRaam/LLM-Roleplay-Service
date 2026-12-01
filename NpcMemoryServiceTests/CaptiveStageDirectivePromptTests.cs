@@ -187,6 +187,56 @@ namespace NpcMemoryServiceTests
          BuildCaptive().Should().NotContain("THIS IS A SHARED BEAT");
       }
 
+      // Appetite (Gabriel 01/12/2026: "enrichir chaque NPC [...] un caractere propre qui influencera leurs actions"):
+      // the chief's appetite is what makes "she takes first" and "she only watches" two draws. A Voyeur must bend the
+      // beat toward directing the others and may decline to touch; a HandsOn must take her own turn. Off renders nothing.
+      [Test]
+      public void GIVEN_a_voyeur_captor_WHEN_the_beat_renders_THEN_it_directs_the_others_and_need_not_touch()
+      {
+         string prompt = BuildCaptive(appetite: CaptorAppetite.Voyeur);
+
+         prompt.Should().Contain("YOUR APPETITE");
+         prompt.Should().Contain("WATCH and command");
+         prompt.Should().Contain("prisoner's body yourself at all");
+      }
+
+      [Test]
+      public void GIVEN_a_hands_on_captor_WHEN_the_beat_renders_THEN_it_tells_them_to_take_their_own_turn()
+      {
+         BuildCaptive(appetite: CaptorAppetite.HandsOn).Should().Contain("use their body for your own");
+         BuildCaptive().Should().NotContain("YOUR APPETITE");
+      }
+
+      // Stake: the collective bench drifted a sexual scene into torture/caging on a Sadist beat, because the appetite
+      // had no sexual anchor. The anchor must keep every appetite inside the sexual act, never an interrogation or a
+      // killing, and a Sadist in particular must not turn into torture.
+      [Test]
+      public void GIVEN_any_appetite_WHEN_it_renders_THEN_it_is_anchored_to_the_sexual_act()
+      {
+         BuildCaptive(appetite: CaptorAppetite.Sadist).Should().Contain("NEVER turns the scene into");
+         BuildCaptive(appetite: CaptorAppetite.Sadist).Should().Contain("do NOT replace it with torture");
+      }
+
+      // Stake: the appetite is the reconciling LAST word, so it must never reopen a scene that the Conclude beat is
+      // closing (the exact "ends mid-action" bug Gabriel reported). On the wind-down stages it renders nothing.
+      [Test]
+      public void GIVEN_a_hands_on_captor_on_the_conclude_beat_WHEN_it_renders_THEN_the_appetite_adds_nothing()
+      {
+         BuildCaptive(appetite: CaptorAppetite.HandsOn, stage: CaptiveSceneStage.Conclude)
+            .Should().NotContain("YOUR APPETITE");
+      }
+
+      // Gesture-from-NPC rule (feedback_captive_gesture_from_npc): a Degrader's compulsion goes through the captor's
+      // own hands, never narrated as the prisoner performing of their own will.
+      [Test]
+      public void GIVEN_a_degrader_captor_WHEN_the_beat_renders_THEN_the_compulsion_routes_through_the_captor()
+      {
+         string prompt = BuildCaptive(appetite: CaptorAppetite.Degrader);
+
+         prompt.Should().Contain("force them with your OWN hands");
+         prompt.Should().Contain("Never narrate the prisoner performing or debasing themselves of their own will");
+      }
+
       // IsAbuse: every sexual intent is an abuse except Reward, the one where the captor deliberately gives pleasure.
       [Test]
       public void GIVEN_the_sexual_intents_WHEN_classified_THEN_only_reward_is_not_an_abuse()
@@ -216,15 +266,18 @@ namespace NpcMemoryServiceTests
                   LeanLevel = lean
                });
 
-      private static string BuildCaptive(bool novelNarration = false, bool abuseTakesOnly = false, bool sharedBeat = false)
+      private static string BuildCaptive(bool novelNarration = false, bool abuseTakesOnly = false, bool sharedBeat = false,
+         CaptorAppetite appetite = CaptorAppetite.Unset, CaptiveSceneStage stage = CaptiveSceneStage.Initiate)
          => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}
             .BuildSystemPrompt(Npc(), new WorldState {CurrentDay = 10},
                new EncounterContext {
                   PlayerStatus = PlayerStatusVsNpc.Captive,
                   CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
+                  SceneStage = stage,
                   CaptiveNovelNarration = novelNarration,
                   CaptiveAbuseTakesOnly = abuseTakesOnly,
-                  CaptiveSharedBeat = sharedBeat
+                  CaptiveSharedBeat = sharedBeat,
+                  CaptorAppetite = appetite
                });
 
       #endregion

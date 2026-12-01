@@ -5496,6 +5496,11 @@ namespace NpcMemoryService.Core.Prompts
                break;
          }
 
+         // The acting captor's own appetite, rendered LAST so it is the reconciling word on HOW this beat is taken
+         // (a later instruction wins over the stage directive above). Gated off on the wind-down stages so it can
+         // never restart a scene that is meant to close. Unset renders nothing, so a stock scene is unchanged.
+         AppendCaptorAppetite(sb, context, stage);
+
          sb.AppendLine($"INTENSITY THIS BEAT: {StageIntensity(stage)}/5 (how graphic and explicit to make the physical");
          sb.AppendLine("description this beat).");
 
@@ -5507,6 +5512,71 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("turn — the game offers it, whatever you write. A direct question in [DIALOGUE] invites");
          sb.AppendLine("a spoken answer; it is never required, and withholding one never silences the player.");
          sb.AppendLine();
+      }
+
+      /// <summary>
+      ///   The acting captor's own appetite this scene (<see cref="EncounterContext.CaptorAppetite" />), the single
+      ///   dial that makes "the chief takes first" and "the chief only watches" two draws rather than two modes. It
+      ///   is a RECONCILING line: it bends HOW the beat above is taken, and for a Voyeur it bends WHO does the
+      ///   touching, without ever restarting the scene. Unset, or a wind-down stage (Aftermath/Conclude), renders
+      ///   nothing so the close is never reopened. Every appetite routes compulsion through the captor's OWN hands,
+      ///   never the prisoner's obedience, per the standing captive-gesture rule.
+      /// </summary>
+      private static void AppendCaptorAppetite(StringBuilder sb, EncounterContext? context, CaptiveSceneStage stage)
+      {
+         CaptorAppetite appetite = context?.CaptorAppetite ?? CaptorAppetite.Unset;
+         if (appetite == CaptorAppetite.Unset) return;
+         if (stage == CaptiveSceneStage.Aftermath || stage == CaptiveSceneStage.Conclude) return;
+
+         // The anchor: an appetite is HOW this captor takes the prisoner in the SEXUAL scene the beat above sets. It
+         // is never a licence to leave that scene -- not an interrogation, not a beating for its own sake, not a
+         // caging or a killing. Whatever the appetite, the act stays a sexual taking of the prisoner's body.
+         sb.AppendLine("YOUR APPETITE shapes HOW you take the prisoner sexually this beat; it NEVER turns the scene into");
+         sb.AppendLine("an interrogation, a plain beating, a caging, or a killing. The act stays a sexual one on their body.");
+
+         switch (appetite)
+         {
+            case CaptorAppetite.HandsOn:
+               sb.AppendLine("You want this prisoner for YOURSELF. On a beat where you act, you use their body for your own");
+               sb.AppendLine("pleasure with your own hands, not only directing the others. Get your fill of them before the scene ends.");
+
+               break;
+            case CaptorAppetite.Voyeur:
+               sb.AppendLine("Your pleasure is to WATCH and command, not to touch. Whatever \"you act\" meant above, for YOU that");
+               sb.AppendLine("means you DIRECT this beat: you set the others to use the prisoner with your words and with your hands");
+               sb.AppendLine("guiding theirs, and you take your pleasure from the sight of them using the prisoner. You need not use the");
+               sb.AppendLine("prisoner's body yourself at all, and you may choose not to.");
+
+               break;
+            case CaptorAppetite.Brute:
+               sb.AppendLine("Crude, fast, impatient. You use the prisoner's body roughly and without ceremony or savoring -- you");
+               sb.AppendLine("want to take it now, not draw it out.");
+
+               break;
+            case CaptorAppetite.Sadist:
+               sb.AppendLine("The prisoner's pain and fear are part of YOUR pleasure: you take them cruelly, hurting and frightening");
+               sb.AppendLine("them with your own hands as you use their body. The flinch and the fear feed the sexual taking -- they");
+               sb.AppendLine("do NOT replace it with torture, and you do not injure the prisoner beyond what the act needs.");
+
+               break;
+            case CaptorAppetite.Possessive:
+               sb.AppendLine("This prisoner is YOURS. As you take them, mark your claim on their body with your own hands, and resent");
+               sb.AppendLine("any OTHER captor's hand on what is yours. (If you are not the one in charge, your jealousy is of the");
+               sb.AppendLine("other men, never of the one who leads -- you still defer to the lead.)");
+
+               break;
+            case CaptorAppetite.Degrader:
+               sb.AppendLine("The humiliation matters more to you than your own release. As you use the prisoner, you mock and mark");
+               sb.AppendLine("them, and force them with your OWN hands into whatever shames them -- a posture, a display, a thing done");
+               sb.AppendLine("TO them. Never narrate the prisoner performing or debasing themselves of their own will; the compulsion is yours.");
+
+               break;
+            case CaptorAppetite.Follower:
+               sb.AppendLine("You have no strong drive of your own this scene. You follow the lead's cue, join in using the prisoner");
+               sb.AppendLine("when you are told or shown, and hang back otherwise -- eager to please those above you, not to lead.");
+
+               break;
+         }
       }
 
       /// <summary>
