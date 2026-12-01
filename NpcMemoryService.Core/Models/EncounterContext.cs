@@ -238,6 +238,32 @@ namespace NpcMemoryService.Core.Models
       public string SceneContinuityNote { get; init; }
 
       /// <summary>
+      ///   Opt-in (the "Voiced captive aggressors" switch): tell the captive scene to narrate the captors' actions
+      ///   in the THIRD person ("she", "he", by name) with speech quoted, and the prisoner alone in the second
+      ///   person ("you") so the player lives it from the inside, in place of the first-person captor actions the
+      ///   default contract allows. Null/false: the default captive voice, unchanged.
+      /// </summary>
+      public bool CaptiveNovelNarration { get; init; }
+
+      /// <summary>
+      ///   Opt-in: this captive beat is an ABUSE (<see cref="CaptiveSceneIntentRules.IsAbuse" />), so the captors
+      ///   take their OWN pleasure from the prisoner and the prisoner's release is denied, never a treat given to
+      ///   them. False: the stage directive says nothing either way (the default).
+      /// </summary>
+      public bool CaptiveAbuseTakesOnly { get; init; }
+
+      /// <summary>
+      ///   Opt-in: THIS turn is spoken by a stepped-up secondary aggressor in their OWN voice (not the lead captor
+      ///   narrating them), paired with <see cref="LeadCaptorName" />. The stage directive then tells them to act
+      ///   for their own appetite but with the lead's leave, fearing and never displacing the lead. False: the lead
+      ///   narrates the other, as before.
+      /// </summary>
+      public bool SpeakerIsSteppingUpAggressor { get; init; }
+
+      /// <summary>The lead captor's name, shown to a voiced stepped-up aggressor so they defer to them by name.</summary>
+      public string LeadCaptorName { get; init; }
+
+      /// <summary>
       ///   True when the 1:1 conversation path may teach this NPC the appoint_governor action (2026-08-05, the
       ///   reference personal-command verb brought to BOTH pipelines). The host's own EncounterContextBuilder has
       ///   proven, via CalradiaRemembers.Logic.Assemblies.GovernorAppointmentPolicy.CanOfferAppointment (the same

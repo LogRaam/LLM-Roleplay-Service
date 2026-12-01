@@ -122,6 +122,71 @@ namespace NpcMemoryServiceTests
          prompt.Should().NotContain("ZZTESTNOTE");
       }
 
+      // Voiced secondary aggressor (Gabriel 01/12/2026): when THIS turn is a stepped-up aggressor speaking in their
+      // own voice, the beat must frame them as a SUBORDINATE who fears and defers to the named lead and never
+      // displaces them, not as the owner. If this fails they usurp the chief (the rivalry the review rejected).
+      [Test]
+      public void GIVEN_a_stepping_up_aggressor_WHEN_the_beat_renders_THEN_it_is_a_subordinate_who_defers_to_the_named_lead()
+      {
+         string prompt = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}
+            .BuildSystemPrompt(Npc(), new WorldState {CurrentDay = 10},
+               new EncounterContext {
+                  PlayerStatus = PlayerStatusVsNpc.Captive,
+                  CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
+                  AggressorKind = CaptiveAggressorKind.AnotherSingle,
+                  SpeakerIsSteppingUpAggressor = true,
+                  LeadCaptorName = "Yrsa"
+               });
+
+         prompt.Should().Contain("YOU ARE NOT THE ONE IN CHARGE");
+         prompt.Should().Contain("Yrsa");
+         prompt.Should().Contain("FEAR and DEFER");
+         prompt.Should().NotContain("IT IS NOT YOU ACTING NOW"); // the lead-narrates-him block must NOT fire here
+      }
+
+      // Abuse direction (Gabriel 01/12/2026): an abuse beat must tell the captor to TAKE their own pleasure and
+      // refuse the prisoner's release; a fellation given to the prisoner reads as a reward, not an abuse.
+      [Test]
+      public void GIVEN_an_abuse_beat_WHEN_it_renders_THEN_the_captor_takes_and_the_prisoners_release_is_refused()
+      {
+         string prompt = BuildCaptive(abuseTakesOnly: true);
+
+         prompt.Should().Contain("THIS IS ABUSE, NOT A GIFT");
+         prompt.Should().ContainEquivalentOf("the prisoner's own is refused");
+      }
+
+      // And the converse: without the flag (e.g. a Reward intent, or the switch off), the beat says nothing either
+      // way, so a stock captive prompt is unchanged.
+      [Test]
+      public void GIVEN_no_abuse_flag_WHEN_the_beat_renders_THEN_nothing_about_refusing_release_is_added()
+      {
+         Build(playerIsFemale: false).Should().NotContain("THIS IS ABUSE, NOT A GIFT");
+      }
+
+      // Novel narration (Gabriel 01/12/2026: "la narration a la 3e personne plutot qu'a la premiere, sauf pour le
+      // joueur"): when on, [DIALOGUE] is quoted speech only and actions move to third-person [NARRATION]; off, the
+      // default first-person-captor contract is kept, so the goldens do not move.
+      [Test]
+      public void GIVEN_novel_narration_WHEN_the_captive_scene_renders_THEN_dialogue_is_quoted_speech_only()
+      {
+         string on = BuildCaptive(novelNarration: true);
+         on.Should().Contain("ONLY your spoken words as the captor, in quotation marks");
+
+         string off = Build(playerIsFemale: false);
+         off.Should().Contain("ONLY what you say aloud, plus the actions you visibly");
+         off.Should().NotContain("ONLY your spoken words as the captor, in quotation marks");
+      }
+
+      // IsAbuse: every sexual intent is an abuse except Reward, the one where the captor deliberately gives pleasure.
+      [Test]
+      public void GIVEN_the_sexual_intents_WHEN_classified_THEN_only_reward_is_not_an_abuse()
+      {
+         CaptiveSceneIntentRules.IsAbuse(CaptiveSceneIntent.PersonalDesire).Should().BeTrue();
+         CaptiveSceneIntentRules.IsAbuse(CaptiveSceneIntent.Domination).Should().BeTrue();
+         CaptiveSceneIntentRules.IsAbuse(CaptiveSceneIntent.Reward).Should().BeFalse();
+         CaptiveSceneIntentRules.IsAbuse(CaptiveSceneIntent.Reckoning).Should().BeFalse(); // not sexual at all
+      }
+
       #region private
 
       private static NpcProfile Npc() => new() {
@@ -139,6 +204,16 @@ namespace NpcMemoryServiceTests
                   CaptiveIntent = CaptiveSceneIntent.Domination,
                   AggressorKind = CaptiveAggressorKind.GroupTogether,
                   LeanLevel = lean
+               });
+
+      private static string BuildCaptive(bool novelNarration = false, bool abuseTakesOnly = false)
+         => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}
+            .BuildSystemPrompt(Npc(), new WorldState {CurrentDay = 10},
+               new EncounterContext {
+                  PlayerStatus = PlayerStatusVsNpc.Captive,
+                  CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
+                  CaptiveNovelNarration = novelNarration,
+                  CaptiveAbuseTakesOnly = abuseTakesOnly
                });
 
       #endregion

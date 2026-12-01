@@ -5373,6 +5373,26 @@ namespace NpcMemoryService.Core.Prompts
 
          switch (who)
          {
+            case CaptiveAggressorKind.AnotherSingle when context?.SpeakerIsSteppingUpAggressor == true:
+            {
+               // The stepped-up aggressor speaks in their OWN voice (not the lead narrating them), but as a
+               // subordinate: independent appetite, yet the lead's authority is intact (Gabriel 01/12/2026, "il
+               // faudrait quand meme que le chef soit respecte ou craint par ses subordonne(e)s").
+               string chief = string.IsNullOrWhiteSpace(context?.LeadCaptorName)
+                  ? "the one who holds this prisoner"
+                  : context!.LeadCaptorName;
+               sb.AppendLine($"IT IS YOU ACTING NOW, AND YOU ARE NOT THE ONE IN CHARGE: you are one of the band, and {chief} leads");
+               sb.AppendLine($"here. You step up to take YOUR OWN turn on the prisoner, for your own appetite and as your own");
+               sb.AppendLine($"distinct person, but only with {chief}'s leave. You FEAR and DEFER to {chief}: you never command,");
+               sb.AppendLine($"correct, shove aside, or overrule {chief}, and you never claim the prisoner as yours over {chief}. You");
+               sb.AppendLine($"take what you are allowed, as a subordinate who knows the prisoner is {chief}'s to grant.");
+               if (context?.CaptiveNovelNarration == true)
+                  sb.AppendLine("(The voice rules still hold: narrate YOURSELF in the third person too, like the rest of the scene,");
+               if (context?.CaptiveNovelNarration == true)
+                  sb.AppendLine("the prisoner as \"you\"; your distinct character is in HOW you act and speak, not a first-person voice.)");
+
+               break;
+            }
             case CaptiveAggressorKind.AnotherSingle:
                sb.AppendLine("IT IS NOT YOU ACTING NOW: at YOUR command, ANOTHER member of your band steps up and takes his");
                sb.AppendLine($"turn on the prisoner for HIS OWN pleasure, not merely to serve your dominance. Narrate him");
@@ -5388,6 +5408,15 @@ namespace NpcMemoryService.Core.Prompts
          }
 
          sb.AppendLine($"Match EVERY pronoun to the prisoner's actual sex: they are a {(prisonerIsFemale ? "woman" : "man")}.");
+
+         if (context?.CaptiveAbuseTakesOnly == true)
+         {
+            sb.AppendLine("THIS IS ABUSE, NOT A GIFT: you and your men take YOUR OWN pleasure from the prisoner's body -- their");
+            sb.AppendLine("mouth, their hands, their body, used to satisfy YOU. Do NOT pleasure the prisoner or bring them to");
+            sb.AppendLine("release; that would be a reward, and this is not one. If their body responds despite them, it is");
+            sb.AppendLine("denied, mocked, or turned against them as humiliation, never indulged to its finish. The release in");
+            sb.AppendLine("this scene is the captors', taken from them; the prisoner's own is refused.");
+         }
 
          switch (stage)
          {
@@ -7292,15 +7321,27 @@ namespace NpcMemoryService.Core.Prompts
       ///   narrates the whole scene from its own head, which reads wrong: the prisoner cannot see the lord think,
       ///   and this is the prisoner's story, not the lord's.
       /// </summary>
-      private static void AppendCaptiveVoiceAndPerspective(StringBuilder sb)
+      private static void AppendCaptiveVoiceAndPerspective(StringBuilder sb, EncounterContext? context = null)
       {
+         bool novel = context?.CaptiveNovelNarration == true;
          sb.AppendLine("VOICE & PERSPECTIVE (governs this whole scene):");
          sb.AppendLine("This is the PRISONER's story — the human player is the one living it, not you. Keep two voices");
          sb.AppendLine("strictly apart:");
-         sb.AppendLine("  • [DIALOGUE] is YOUR voice as the captor: ONLY what you say aloud, plus the actions you visibly");
-         sb.AppendLine("    take. You may speak and you may describe what you DO — but NEVER write your own private");
-         sb.AppendLine("    thoughts, feelings, motives, or inner reasoning. The prisoner cannot read your mind; reveal");
-         sb.AppendLine("    your state only through words, tone, and deeds, never through narrated interiority.");
+         if (novel)
+         {
+            // Gabriel 01/12/2026: "la narration [...] a la 3e personne plutot qu'a la premiere, sauf pour le joueur".
+            sb.AppendLine("  • [DIALOGUE] is ONLY your spoken words as the captor, in quotation marks, and nothing else. Do");
+            sb.AppendLine("    NOT narrate any action, gesture, or physical move in the first person here (\"I grip\", \"I step\"):");
+            sb.AppendLine("    EVERY action you take belongs in [NARRATION], in the third person. Never write your own private");
+            sb.AppendLine("    thoughts, feelings, or motives: the prisoner cannot read your mind.");
+         }
+         else
+         {
+            sb.AppendLine("  • [DIALOGUE] is YOUR voice as the captor: ONLY what you say aloud, plus the actions you visibly");
+            sb.AppendLine("    take. You may speak and you may describe what you DO \u2014 but NEVER write your own private");
+            sb.AppendLine("    thoughts, feelings, motives, or inner reasoning. The prisoner cannot read your mind; reveal");
+            sb.AppendLine("    your state only through words, tone, and deeds, never through narrated interiority.");
+         }
          sb.AppendLine("  • [NARRATION] is a NEUTRAL narrator — NOT you, and never taking your side. Write it");
          sb.AppendLine("    in the third person, following the scene as a novel would: your character by name");
          sb.AppendLine("    or \"he/she\", the prisoner by name or \"she/he\". The prisoner is \"you\" for what");
@@ -7322,7 +7363,10 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("    (seize their hand and put it where you want it; grip the chin and wrench the head up): that is");
          sb.AppendLine("    done TO them, and yours to narrate. Their own gestures go exactly as far as the player wrote,");
          sb.AppendLine("    never one movement further.");
-         sb.AppendLine("Put speech in [DIALOGUE]; put physical action and what the prisoner experiences in [NARRATION].");
+         if (novel)
+            sb.AppendLine("Put ONLY quoted speech in [DIALOGUE]; put EVERY action -- yours and your men's -- and what the prisoner experiences in [NARRATION], third person throughout except the prisoner, who is \"you\".");
+         else
+            sb.AppendLine("Put speech in [DIALOGUE]; put physical action and what the prisoner experiences in [NARRATION].");
          sb.AppendLine();
       }
 
@@ -7632,7 +7676,7 @@ namespace NpcMemoryService.Core.Prompts
             return;
          }
 
-         AppendCaptiveVoiceAndPerspective(sb);
+         AppendCaptiveVoiceAndPerspective(sb, context);
 
          // A brigand captor (faceless bandit OR a named nemesis of a bandit clan) speaks like the cutthroat he
          // is, whatever his profiled traits would otherwise make him. This overlays every intent below, so a

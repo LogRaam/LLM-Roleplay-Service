@@ -42,5 +42,15 @@ namespace NpcMemoryService.Core.Models
         /// <summary>True when this intent is a lord's talk with his prisoner: open at every content level, and it can end in freedom.</summary>
         public static bool IsAudience(CaptiveSceneIntent intent)
             => intent is CaptiveSceneIntent.Courtesy or CaptiveSceneIntent.Bargain or CaptiveSceneIntent.Parole or CaptiveSceneIntent.TornFriend;
+
+        /// <summary>
+        ///   True when this sexual scene is an ABUSE of the prisoner (the captors take their own pleasure, the
+        ///   prisoner's release is denied), as opposed to <see cref="CaptiveSceneIntent.Reward" />, the one sexual
+        ///   intent where the captor deliberately GIVES pleasure. Gabriel 01/12/2026: a prisoner being pleasured to
+        ///   release reads as a treat, not an abuse; only Reward should. Drives the captive stage directive's
+        ///   "captors take, the prisoner's release is denied" framing, so Reward is left out of it.
+        /// </summary>
+        public static bool IsAbuse(CaptiveSceneIntent intent)
+            => IsSexual(intent) && intent != CaptiveSceneIntent.Reward;
     }
 }
