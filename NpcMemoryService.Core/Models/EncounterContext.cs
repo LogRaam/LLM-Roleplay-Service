@@ -1007,6 +1007,15 @@ namespace NpcMemoryService.Core.Models
       public bool CaptiveVictimBond { get; init; }
 
       /// <summary>
+      ///   This turn is the captive COMPANION voicing her OWN beat (opt-in): the speaker is the companion held
+      ///   alongside the player, not a captor and not the player. The prompt then gives her a victim-POV directive
+      ///   (her fear, resistance, and -- with <see cref="CaptiveVictimBond" /> -- her bond to the player, never
+      ///   complicity) and skips all captor / consent / romantic teaching, so she is voiced as a person living the
+      ///   ordeal, not a willing party. False: no voiced-victim beat, so a stock prompt is unchanged.
+      /// </summary>
+      public bool CaptiveVictimVoicing { get; init; }
+
+      /// <summary>
       ///   The player's character is a woman (true) or a man (false); null when the host does not say. The action
       ///   interpreter writes the NPC's memory of the turn and knew the player only by name, so it guessed "he" for a
       ///   woman (Gabriel, 17/10/2026: "I pledged my eyes and ears to Fercread against the threat he described").

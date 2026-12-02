@@ -57,6 +57,14 @@ namespace NpcMemoryServiceTests
                CaptiveVictimBond = bond
             });
 
+      private static string BuildVoicedVictimPrompt(bool bond = true)
+         => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}.BuildSystemPrompt(
+            Npc(), new WorldState {CurrentDay = 10},
+            new EncounterContext {
+               CaptiveVictimVoicing = true,
+               CaptiveVictimBond = bond
+            });
+
       private static string BuildCaptorScenePrompt()
          => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore}.BuildSystemPrompt(
             Npc(), new WorldState {CurrentDay = 10},
@@ -65,20 +73,32 @@ namespace NpcMemoryServiceTests
                CaptiveIntent = CaptiveSceneIntent.Interrogation
             });
 
-      // Gabriel 01/12/2026: when the captive companion is bonded to the player (regard / intimacy), the scene turns
-      // personal -- her reactions are fear FOR the player (never complicity), and the captor NOTICES the bond and
-      // weaponizes it. Without a bond it is the plain co-victim scene, so the block must not appear.
+      // Gabriel 01/12/2026: the captor must NOT be handed the bond ("au debut il ne le sache pas") -- he is told to
+      // READ his prisoners and seize a bond only if their behaviour reveals it, so the LLMs develop it organically.
+      // The companion's own voiced beat is what betrays it; the captor is never told it outright.
       [Test]
-      public void GIVEN_a_bonded_companion_victim_WHEN_built_THEN_the_bond_is_noticed_and_weaponized()
+      public void GIVEN_a_companion_victim_WHEN_built_THEN_the_captor_must_read_the_bond_not_be_told_it()
       {
-         string bonded = BuildCompanionVictimPrompt(bond: true);
+         string prompt = BuildCompanionVictimPrompt();
 
-         bonded.Should().Contain("THEY ARE BONDED");
-         bonded.Should().Contain("fear FOR the");
-         bonded.Should().Contain("NEVER as pleasure in their suffering");
-         bonded.Should().Contain("The bond is your sharpest tool");
+         prompt.Should().Contain("READ YOUR PRISONERS");
+         prompt.Should().Contain("Do NOT assume a bond");
+         prompt.Should().NotContain("THEY ARE BONDED"); // the captor is never handed the bond outright
+      }
 
-         BuildCompanionVictimPrompt().Should().NotContain("THEY ARE BONDED");
+      // Gabriel 01/12/2026: the captive companion should take her OWN beats with depth, not just a witness line. When
+      // she voices, she is the victim (her POV, fear FOR the player with a bond), NEVER a captor and never a willing
+      // party -- so the captor framing and her own kink teaching must both be absent from her beat.
+      [Test]
+      public void GIVEN_the_captive_companion_voicing_her_beat_WHEN_built_THEN_it_is_her_victim_pov_not_a_captor_or_a_lover()
+      {
+         string prompt = BuildVoicedVictimPrompt();
+
+         prompt.Should().Contain("THIS BEAT IS YOURS");
+         prompt.Should().Contain("DRAWN TO THE PLAYER");
+         prompt.Should().Contain("not a willing party");
+         prompt.Should().NotContain("YOU HOLD THEM BOTH");   // not the captor framing
+         prompt.Should().NotContain("YOUR KINKS");           // not her intimacy/kink teaching
       }
 
       // Gabriel's correction, in game, 2026-07-18. The ratified voice told the model to weave gestures,

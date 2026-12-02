@@ -7592,18 +7592,16 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("point is the PLAYER: you are working on the companion to break the one who cares for them.");
          sb.AppendLine();
 
-         if (context.CaptiveVictimBond)
-         {
-            sb.AppendLine($"THEY ARE BONDED: {victim} and the player matter deeply to each other -- {subj} is drawn to them,");
-            sb.AppendLine($"with longing between them. In {poss} own voice ([WITNESS_REACTION]) this shows ONLY as fear FOR the");
-            sb.AppendLine($"player, grief and fury at seeing them used, pleas to take {obj} instead, straining toward them --");
-            sb.AppendLine($"NEVER as pleasure in their suffering and NEVER as willingness to see them forced. {subjCap} is a");
-            sb.AppendLine("victim who LOVES them, not a willing party. YOU, the captor, NOTICE the two matter to each other");
-            sb.AppendLine("(you read it in how they look and break for each other) and you SEIZE on it: hurt one to break the");
-            sb.AppendLine("other, make one watch, make one beg for the other, set them against or toward each other to shame");
-            sb.AppendLine("them both. The bond is your sharpest tool, and you use it.");
-            sb.AppendLine();
-         }
+         // Emergent, not told (Gabriel 01/12/2026: "au debut il ne le sache pas [...] laisser les LLM developper
+         // sans donner d'indices pour voir si le comportement du compagnon trahirait quelque chose et que le LLM des
+         // captors saisirait l'opportunite"). The captor is NOT handed the bond; he is told to READ the prisoners and
+         // seize a bond only if their behaviour reveals it. The companion's own voiced beats (AppendVoicedVictimDirective,
+         // which DOES carry the bond) are what betray it; this captor reads that and pounces.
+         sb.AppendLine($"READ YOUR PRISONERS: you do not know yet what {victim} and the player are to each other. Watch how");
+         sb.AppendLine($"they react -- a flinch when the other is hurt, a plea, a look held too long, who they strain toward.");
+         sb.AppendLine("IF their behaviour betrays that one matters to the other, THAT is your lever: seize it, and make each");
+         sb.AppendLine("pay through the other. Do NOT assume a bond; earn it from what you see, then use it without mercy.");
+         sb.AppendLine();
 
          if (coerced)
          {
@@ -7643,6 +7641,35 @@ namespace NpcMemoryService.Core.Prompts
          AppendNoRecycledPhraseRule(sb);
          AppendPhysicalContinuityRule(sb);
          AppendPlayerAttemptVerdict(sb, context);
+      }
+
+      /// <summary>
+      ///   The captive COMPANION voicing her OWN beat (<see cref="EncounterContext.CaptiveVictimVoicing" />): she was
+      ///   taken alongside the player and is held at the captors' mercy, NOT a captor and not the player. This is her
+      ///   POV -- what is done to her and how she lives it -- so she can take the lead like any background NPC, with
+      ///   more depth than a witness line (Gabriel 01/12/2026). With a bond her fear is FOR the player, never
+      ///   complicity. Replaces the captor framing for her turn (its caller returns before the consent/kink teaching).
+      /// </summary>
+      private static void AppendVoicedVictimDirective(StringBuilder sb, EncounterContext context)
+      {
+         sb.AppendLine("YOU ARE THE PRISONER'S COMPANION, TAKEN WITH THEM -- THIS BEAT IS YOURS:");
+         sb.AppendLine("You were seized alongside the player and are held at the captors' mercy, bound and used or");
+         sb.AppendLine("threatened like them. You are NOT a captor and NOT in charge: you cannot free yourself or end this.");
+         sb.AppendLine("Write YOUR own beat this turn -- what is done to you, and how you resist, flinch, weep, curse, plead");
+         sb.AppendLine("or go still, true to who you are. You are a person with a will, not scenery.");
+         sb.AppendLine("VOICE: narrate yourself in the THIRD person (by name or she/he), the PLAYER as \"you\". Your spoken");
+         sb.AppendLine("words go in [DIALOGUE]; what you DO and what is done to you, in [NARRATION]. You may speak to the");
+         sb.AppendLine("player -- a plea, a word of defiance, a reassurance -- but you cannot act for them or voice their mind.");
+
+         if (context.CaptiveVictimBond)
+         {
+            sb.AppendLine("YOU ARE DRAWN TO THE PLAYER: your fear is as much FOR them as for yourself. You strain toward them,");
+            sb.AppendLine("you would take their pain to spare them, you grieve and rage at seeing them used. NEVER pleasure in");
+            sb.AppendLine("their suffering, NEVER willingness to be forced or to see them forced: you are a captive who loves");
+            sb.AppendLine("them, not a willing party. Your longing shows as protectiveness and anguish, never as consent.");
+         }
+
+         sb.AppendLine();
       }
 
       /// <summary>
@@ -9067,6 +9094,16 @@ namespace NpcMemoryService.Core.Prompts
 
       private void AppendIntimacyConsentRules(StringBuilder sb, NpcProfile npc, EncounterContext? context)
       {
+         // The captive COMPANION is voicing her OWN beat (not a captor, not a lover): her victim-POV directive
+         // replaces all captor / consent / romantic logic, and returning here keeps the kink and intimacy teaching
+         // below out of her mouth, so she is never written as a willing party (Gabriel 01/12/2026).
+         if (context?.CaptiveVictimVoicing == true)
+         {
+            AppendVoicedVictimDirective(sb, context);
+
+            return;
+         }
+
          // Before the Off gate: a captor's talk is no intimacy, and it runs at every content level.
          if (context?.PlayerStatus == PlayerStatusVsNpc.Captive && CaptiveSceneIntentRules.IsAudience(context.CaptiveIntent))
          {
