@@ -95,6 +95,7 @@ namespace NpcMemoryServiceTests
          prompt.Should().Contain("TWO PRISONERS BEFORE YOU");
          prompt.Should().Contain("or on BOTH");
          prompt.Should().Contain("READ YOUR PRISONERS");
+         prompt.Should().Contain("THE BEAT TO PERFORM"); // the full collective stage directive runs with a companion present (exclusion lifted)
          prompt.Should().Contain("YOUR PURPOSE IS YOURS"); // objectives vary (interrogate / ransom / spoils for the men), not only torture
          prompt.Should().Contain("spoils");
          prompt.Should().NotContain("working on the companion to break"); // not the directed companion framing

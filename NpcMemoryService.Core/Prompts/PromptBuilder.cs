@@ -5611,7 +5611,13 @@ namespace NpcMemoryService.Core.Prompts
          if (context.IsCaptorScene) return false;
          if (AdultLevel < AdultContentLevel.Hardcore) return false;
          if (context.PlayerStatus != PlayerStatusVsNpc.Captive) return false;
-         if (!string.IsNullOrEmpty(context.CaptiveVictimName)) return false;
+
+         // A companion held alongside the player USED to turn the whole collective machinery off (the scene fell to
+         // the separate, poorer companion-victim path). In the OPEN scene the companion is a participant INSIDE the
+         // calibrated collective scene, so the stage directive runs with her present (Gabriel 01/12/2026: "ca ne
+         // devrait pas etre different, il y a une qualite [...] qu'il faut preserver"). The directed companion scene
+         // (no CaptiveOpenBothTargets) still takes the dedicated path.
+         if (!string.IsNullOrEmpty(context.CaptiveVictimName) && !context.CaptiveOpenBothTargets) return false;
 
          return CaptiveSceneIntentRules.IsSexual(context.CaptiveIntent);
       }
