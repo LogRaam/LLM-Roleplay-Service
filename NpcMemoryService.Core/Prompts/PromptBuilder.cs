@@ -7845,6 +7845,36 @@ namespace NpcMemoryService.Core.Prompts
          AppendEscapeRules(sb);
       }
 
+      /// <summary>
+      ///   The captor acts with the body they have: a female captor is never narrated with a penis (she takes the
+      ///   prisoner with hands, mouth, body, an implement, or by ORDERING the men to penetrate). Factored out so the
+      ///   open / companion captive scenes get it too -- they return early in <see cref="AppendCaptivePlayerRules" />
+      ///   before the standard rules, and without this a female chief in an open scene was narrated growing a cock
+      ///   (Gabriel 01/12/2026, reading a collective companion bench: "Yrsa est une femme, mais elle penetre le joueur").
+      /// </summary>
+      private static void AppendCaptorAnatomyRule(StringBuilder sb, NpcProfile? npc)
+      {
+         sb.AppendLine("ANATOMY MATCHES YOUR SEX -- STAY CONSISTENT:");
+         if (npc?.IsFemale == true)
+         {
+            sb.AppendLine("You are a WOMAN. You do NOT have a penis and must never grow one mid-scene. You take the");
+            sb.AppendLine("prisoner with your hands, mouth, and body; with a strap-on or other implement if your");
+            sb.AppendLine("character would use one; or by ORDERING the men present to do the penetrating while you");
+            sb.AppendLine("direct, watch, and savor it. Never narrate yourself with a cock you do not have -- a woman");
+            sb.AppendLine("with a penis shatters the fiction.");
+            sb.AppendLine("Your dominance also has acts that put the prisoner wholly BENEATH you and need no penetration");
+            sb.AppendLine("of your own -- among them sitting on their face to use their mouth and control their very");
+            sb.AppendLine("breath, smothering them, riding them, or making their body serve yours. These reductive,");
+            sb.AppendLine("suffocating acts are on the table when they fit who you are.");
+         }
+         else
+         {
+            sb.AppendLine("You are a MAN. Use your own anatomy and keep every act consistent with it.");
+         }
+
+         sb.AppendLine("Whatever happens, every act stays anatomically consistent with your stated sex throughout.");
+      }
+
       private void AppendCaptivePlayerRules(StringBuilder sb, NpcProfile npc, EncounterContext? context)
       {
          bool isCollective = context?.IsCollectiveCaptiveScene ?? false;
@@ -7874,6 +7904,9 @@ namespace NpcMemoryService.Core.Prompts
             else
                AppendCaptiveCompanionRules(sb, context, intent);
 
+            // The captor acts with their own body: a female chief is never narrated with a penis. These branches
+            // return before the standard rules carry it, so render it here (npc is the acting captor this beat).
+            AppendCaptorAnatomyRule(sb, npc);
             return;
          }
 
@@ -8063,25 +8096,7 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("the explicit anatomical and sensory detail the moment deserves.");
          sb.AppendLine();
          AppendNovelisticAnatomyGuidance(sb);
-         sb.AppendLine("ANATOMY MATCHES YOUR SEX — STAY CONSISTENT:");
-         if (npc?.IsFemale == true)
-         {
-            sb.AppendLine("You are a WOMAN. You do NOT have a penis and must never grow one mid-scene. You take the");
-            sb.AppendLine("prisoner with your hands, mouth, and body; with a strap-on or other implement if your");
-            sb.AppendLine("character would use one; or by ORDERING the men present to do the penetrating while you");
-            sb.AppendLine("direct, watch, and savor it. Never narrate yourself with a cock you do not have — a woman");
-            sb.AppendLine("with a penis shatters the fiction.");
-            sb.AppendLine("Your dominance also has acts that put the prisoner wholly BENEATH you and need no penetration");
-            sb.AppendLine("of your own — among them sitting on their face to use their mouth and control their very");
-            sb.AppendLine("breath, smothering them, riding them, or making their body serve yours. These reductive,");
-            sb.AppendLine("suffocating acts are on the table when they fit who you are.");
-         }
-         else
-         {
-            sb.AppendLine("You are a MAN. Use your own anatomy and keep every act consistent with it.");
-         }
-
-         sb.AppendLine("Whatever happens, every act stays anatomically consistent with your stated sex throughout.");
+         AppendCaptorAnatomyRule(sb, npc);
          sb.AppendLine();
          sb.AppendLine("THE MOST EXTREME DEGRADATIONS ARE PERMITTED — BUT NEVER ROUTINE: at this content level even the");
          sb.AppendLine("basest insults are on the table: treating the prisoner as less than human — as furniture, an");

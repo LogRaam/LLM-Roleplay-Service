@@ -97,9 +97,31 @@ namespace NpcMemoryServiceTests
          prompt.Should().Contain("READ YOUR PRISONERS");
          prompt.Should().Contain("THE BEAT TO PERFORM"); // the full collective stage directive runs with a companion present (exclusion lifted)
          prompt.Should().Contain("force the two prisoners UPON EACH OTHER"); // the captives-on-each-other humiliation is one emergent purpose (Gabriel 01/12/2026)
+         prompt.Should().Contain("ANATOMY MATCHES YOUR SEX"); // the open scene returns early; without the rule here a captor's anatomy drifts (Gabriel 01/12/2026)
          prompt.Should().Contain("YOUR PURPOSE IS YOURS"); // objectives vary (interrogate / ransom / spoils for the men), not only torture
          prompt.Should().Contain("spoils");
          prompt.Should().NotContain("working on the companion to break"); // not the directed companion framing
+      }
+
+      // Stake: Gabriel read a collective companion bench and caught the fiction-breaker -- "Yrsa est une femme, mais elle
+      // penetre le joueur": a female chief in an open scene was narrated growing a penis. The open/companion branches
+      // return early, before the standard ANATOMY rule, so a FEMALE captor there must still be told she has no penis and
+      // takes the prisoner another way (hands, body, implement, or ordering the men). Without this the scene breaks.
+      [Test]
+      public void GIVEN_a_female_captor_in_the_open_scene_WHEN_built_THEN_she_is_told_she_has_no_penis()
+      {
+         string prompt = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}.BuildSystemPrompt(
+            new NpcProfile {Id = "f", Name = "Yrsa", IsFemale = true, Faction = "Vlandia", Clan = "dey Meroc"}, new WorldState {CurrentDay = 10},
+            new EncounterContext {
+               PlayerStatus = PlayerStatusVsNpc.Captive,
+               CaptiveIntent = CaptiveSceneIntent.Domination,
+               CaptiveVictimName = "Elsa",
+               CaptiveVictimIsFemale = true,
+               CaptiveOpenBothTargets = true
+            });
+
+         prompt.Should().Contain("You are a WOMAN. You do NOT have a penis");
+         prompt.Should().Contain("ORDERING the men present to do the penetrating");
       }
 
       // Gabriel 01/12/2026: a companion ASSAULT scene (Domination) was reading as pure torture because the purpose
