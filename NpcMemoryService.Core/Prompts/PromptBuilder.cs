@@ -5501,6 +5501,18 @@ namespace NpcMemoryService.Core.Prompts
          // never restart a scene that is meant to close. Unset renders nothing, so a stock scene is unchanged.
          AppendCaptorAppetite(sb, context, stage);
 
+         // The watching band must stay ALIVE. On a non-shared beat the other captors only look on, and a silent
+         // audience turns the scene into the lead's monologue -- the witness reactions had thinned to almost none
+         // (Gabriel 02/12/2026, reading a collective run). Gated on OTHER captors being present and off on a shared
+         // beat (where they all already act), so a solo captive scene is unchanged.
+         if (!(context?.CaptiveSharedBeat ?? false) && context?.Witnesses != null && context.Witnesses.Any(w => !w.IsCaptiveVictim))
+         {
+            sb.AppendLine("THE WATCHING BAND IS ALIVE: the other captors looking on are not silent furniture. Keep them present --");
+            sb.AppendLine("often (not every beat, and never all at once) ONE of them REACTS in their own [WITNESS_REACTION]: a");
+            sb.AppendLine("jeer, crude encouragement, their own hunger, a coarse joke, true to that one. The prisoner should feel");
+            sb.AppendLine("the crowd around the act, never a monologue.");
+         }
+
          // Implements: keep the scene bodies-and-hands by DEFAULT, and name any device in period terms. Led by the
          // "do not add one" clause on purpose (Gabriel 01/12/2026: a model told an object is allowed tends to add it
          // every scene) -- the bench had a captor reach for a "strap-on", a modern word that also broke immersion.

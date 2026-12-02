@@ -293,6 +293,36 @@ namespace NpcMemoryServiceTests
                   LeanLevel = lean
                });
 
+      // Stake: Gabriel read a collective run (02/12/2026) and the witness reactions had thinned to almost none -- the
+      // other captors stood as silent furniture while the lead monologued. With other captors present, the beat must
+      // keep the band alive and reacting; a solo scene (no band) must NOT carry the nudge, and a shared beat (where they
+      // all already act) must not either.
+      [Test]
+      public void GIVEN_a_captive_beat_with_a_watching_band_WHEN_built_THEN_the_band_is_told_to_react()
+      {
+         string prompt = BuildCaptiveWithBand(sharedBeat: false);
+         prompt.Should().Contain("THE WATCHING BAND IS ALIVE");
+      }
+
+      [Test]
+      public void GIVEN_a_shared_beat_WHEN_built_THEN_the_watching_band_nudge_is_absent()
+         => BuildCaptiveWithBand(sharedBeat: true).Should().NotContain("THE WATCHING BAND IS ALIVE");
+
+      [Test]
+      public void GIVEN_a_solo_captive_beat_with_no_band_WHEN_built_THEN_the_watching_band_nudge_is_absent()
+         => BuildCaptive().Should().NotContain("THE WATCHING BAND IS ALIVE");
+
+      private static string BuildCaptiveWithBand(bool sharedBeat)
+         => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}
+            .BuildSystemPrompt(Npc(), new WorldState {CurrentDay = 10},
+               new EncounterContext {
+                  PlayerStatus = PlayerStatusVsNpc.Captive,
+                  CaptiveIntent = CaptiveSceneIntent.PersonalDesire,
+                  SceneStage = CaptiveSceneStage.Initiate,
+                  CaptiveSharedBeat = sharedBeat,
+                  Witnesses = new List<WitnessEntry> {new() {Name = "One of the brigands", IsFemale = false, RelationToNpc = "one of your band"}}
+               });
+
       private static string BuildCaptive(bool novelNarration = false, bool abuseTakesOnly = false, bool sharedBeat = false,
          CaptorAppetite appetite = CaptorAppetite.Unset, CaptiveSceneStage stage = CaptiveSceneStage.Initiate)
          => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}
