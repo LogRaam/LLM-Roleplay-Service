@@ -1016,6 +1016,15 @@ namespace NpcMemoryService.Core.Models
       public bool CaptiveVictimVoicing { get; init; }
 
       /// <summary>
+      ///   Only with <see cref="CaptiveVictimName" /> set (opt-in): the OPEN two-prisoner scene -- the player AND the
+      ///   companion are both captive and available, and the captor chooses the target FREELY each beat (the player,
+      ///   the companion, or both), letting the scene develop rather than the framing pre-committing a victim. Replaces
+      ///   the directed companion-victim framing (where the captor works on the companion to break the player).
+      ///   False: the directed scene, so a stock prompt is unchanged.
+      /// </summary>
+      public bool CaptiveOpenBothTargets { get; init; }
+
+      /// <summary>
       ///   The player's character is a woman (true) or a man (false); null when the host does not say. The action
       ///   interpreter writes the NPC's memory of the turn and knew the player only by name, so it guessed "he" for a
       ///   woman (Gabriel, 17/10/2026: "I pledged my eyes and ears to Fercread against the threat he described").

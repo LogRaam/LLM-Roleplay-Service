@@ -57,6 +57,17 @@ namespace NpcMemoryServiceTests
                CaptiveVictimBond = bond
             });
 
+      private static string BuildOpenCaptivePrompt()
+         => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}.BuildSystemPrompt(
+            Npc(), new WorldState {CurrentDay = 10},
+            new EncounterContext {
+               PlayerStatus = PlayerStatusVsNpc.Captive,
+               CaptiveIntent = CaptiveSceneIntent.Domination,
+               CaptiveVictimName = "Tezzeret",
+               CaptiveVictimIsFemale = false,
+               CaptiveOpenBothTargets = true
+            });
+
       private static string BuildVoicedVictimPrompt(bool bond = true)
          => new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}.BuildSystemPrompt(
             Npc(), new WorldState {CurrentDay = 10},
@@ -72,6 +83,20 @@ namespace NpcMemoryServiceTests
                IsCaptorScene = true,
                CaptiveIntent = CaptiveSceneIntent.Interrogation
             });
+
+      // Gabriel 01/12/2026: the OPEN scene -- both the player and the companion before the captor, who chooses the
+      // target freely (the player, the companion, or both), letting the LLM develop it; NOT the directed companion
+      // framing where the captor works on the companion to break the player.
+      [Test]
+      public void GIVEN_the_open_two_prisoner_scene_WHEN_built_THEN_the_captor_chooses_the_target_freely()
+      {
+         string prompt = BuildOpenCaptivePrompt();
+
+         prompt.Should().Contain("TWO PRISONERS BEFORE YOU");
+         prompt.Should().Contain("or on BOTH");
+         prompt.Should().Contain("READ YOUR PRISONERS");
+         prompt.Should().NotContain("working on the companion to break"); // not the directed companion framing
+      }
 
       // Gabriel 01/12/2026: a companion ASSAULT scene (Domination) was reading as pure torture because the purpose
       // was vague ("set upon... abasement"). The assault case must name an explicit SEXUAL assault, distinct from the

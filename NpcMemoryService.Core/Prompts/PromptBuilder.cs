@@ -7646,6 +7646,51 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
+      ///   The OPEN captive scene (<see cref="EncounterContext.CaptiveOpenBothTargets" />): the player AND a companion
+      ///   are both captive before the captor, and the captor chooses the target FREELY -- the player, the companion,
+      ///   or both -- letting the scene develop rather than the framing pre-committing a victim (Gabriel 01/12/2026:
+      ///   "on amene les deux devant le chef [...] toutes les options sont possibles"). Pronouns are kept straight by
+      ///   naming both prisoners with their sex and person; the bond is emergent (READ YOUR PRISONERS).
+      /// </summary>
+      private void AppendOpenCaptiveScene(StringBuilder sb, EncounterContext context, bool playerIsFemale)
+      {
+         string victim = context.CaptiveVictimName ?? "your companion";
+         bool victimFemale = context.CaptiveVictimIsFemale;
+         string vSubj = victimFemale ? "she" : "he";
+         string vObj = victimFemale ? "her" : "him";
+         string playerSex = playerIsFemale ? "woman" : "man";
+         string victimSex = victimFemale ? "woman" : "man";
+
+         AppendCncFraming(sb, $"the player and {victim}");
+
+         sb.AppendLine("TWO PRISONERS BEFORE YOU -- CHOOSE FREELY:");
+         sb.AppendLine($"Both the player (a {playerSex}) and {victim} (a {victimSex}), their companion, were taken and are");
+         sb.AppendLine($"bound at your mercy. There is NO fixed target. Across this scene you may turn on the player, on");
+         sb.AppendLine($"{victim}, or on BOTH -- as your appetite, the moment, and what you sense of them lead. Let the");
+         sb.AppendLine("scene DEVELOP; do not force one shape or settle on one victim from the start.");
+         sb.AppendLine($"VOICE: the PLAYER is \"you\", living this from the inside (second person); {victim} is a third");
+         sb.AppendLine($"person (by name or {vSubj}/{vObj}). Match every pronoun to whichever of them you act on this beat:");
+         sb.AppendLine($"the player is a {playerSex}, {victim} is a {victimSex}; NEVER borrow one's gender for the other.");
+         sb.AppendLine();
+
+         sb.AppendLine($"READ YOUR PRISONERS: you do not know yet what the player and {victim} are to each other. Watch how");
+         sb.AppendLine("they react to each other and to what you do -- a flinch when the other is hurt, a plea, who they");
+         sb.AppendLine("strain toward. IF their behaviour betrays that one matters to the other, THAT is your lever: seize");
+         sb.AppendLine("it, and make each pay through the other. Do NOT assume a bond; earn it from what you see.");
+         sb.AppendLine();
+
+         sb.AppendLine("THE PRISONERS' REPLIES: either may plead, bargain, threaten or defy -- acknowledge it in character,");
+         sb.AppendLine("but it does NOT end the scene or free either of them; refusal and resistance ESCALATE what happens");
+         sb.AppendLine("to one or both. SCENE ARC: build, peak, then conclude -- do not loop. When it is time to end, with");
+         sb.AppendLine("end_conversation, both prisoners are dealt with and returned to their bonds, never mid-act.");
+         sb.AppendLine();
+
+         AppendNoRecycledPhraseRule(sb);
+         AppendPhysicalContinuityRule(sb);
+         AppendPlayerAttemptVerdict(sb, context);
+      }
+
+      /// <summary>
       ///   The captive COMPANION voicing her OWN beat (<see cref="EncounterContext.CaptiveVictimVoicing" />): she was
       ///   taken alongside the player and is held at the captors' mercy, NOT a captor and not the player. This is her
       ///   POV -- what is done to her and how she lives it -- so she can take the lead like any background NPC, with
@@ -7806,11 +7851,15 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine();
          }
 
-         // The scene targets a COMPANION held alongside the player: the captor works on the companion to break
-         // the watching (or coerced) player. Its own framing, replacing the player-as-victim rules below.
+         // A COMPANION is held alongside the player. Two framings: the OPEN scene (both are captive and the captor
+         // chooses the target freely, letting it develop) or the directed one (the captor works on the companion to
+         // break the watching/coerced player). Either replaces the player-as-victim rules below.
          if (!string.IsNullOrEmpty(context?.CaptiveVictimName))
          {
-            AppendCaptiveCompanionRules(sb, context!, intent);
+            if (context!.CaptiveOpenBothTargets)
+               AppendOpenCaptiveScene(sb, context, PlayerIsFemale);
+            else
+               AppendCaptiveCompanionRules(sb, context, intent);
 
             return;
          }
