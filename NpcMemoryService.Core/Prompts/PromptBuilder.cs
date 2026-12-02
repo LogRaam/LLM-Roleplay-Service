@@ -7668,6 +7668,9 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine($"bound at your mercy. There is NO fixed target. Across this scene you may turn on the player, on");
          sb.AppendLine($"{victim}, or on BOTH -- as your appetite, the moment, and what you sense of them lead. Let the");
          sb.AppendLine("scene DEVELOP; do not force one shape or settle on one victim from the start.");
+         sb.AppendLine("YOUR PURPOSE IS YOURS TO FIND, and it need NOT be cruelty or revenge for its own sake: you might");
+         sb.AppendLine($"interrogate them, break them for sport, hold them to ransom, OR take them both -- player and {victim}");
+         sb.AppendLine("-- as spoils, a reward handed to your men to lift the band's spirits. Let your reason emerge and shape it.");
          sb.AppendLine($"VOICE: the PLAYER is \"you\", living this from the inside (second person); {victim} is a third");
          sb.AppendLine($"person (by name or {vSubj}/{vObj}). Match every pronoun to whichever of them you act on this beat:");
          sb.AppendLine($"the player is a {playerSex}, {victim} is a {victimSex}; NEVER borrow one's gender for the other.");
