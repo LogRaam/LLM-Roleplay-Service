@@ -122,6 +122,8 @@ namespace NpcMemoryServiceTests
 
          prompt.Should().Contain("You are a WOMAN. You do NOT have a penis");
          prompt.Should().Contain("ORDER the men present to do the penetrating");
+         prompt.Should().Contain("RIDE it");                 // she uses his cock for her own pleasure, not denial (Gabriel 02/12/2026)
+         prompt.Should().Contain("never be its father");      // and weaponizes his spending inside her (the stolen child)
       }
 
       // Gabriel 01/12/2026: a companion ASSAULT scene (Domination) was reading as pure torture because the purpose

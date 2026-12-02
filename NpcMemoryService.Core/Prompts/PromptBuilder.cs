@@ -5589,7 +5589,7 @@ namespace NpcMemoryService.Core.Prompts
             case CaptorAppetite.Possessive:
                sb.AppendLine("This prisoner is YOURS, and you mark your claim with CONTEMPT, not tenderness -- a brand, a degrading");
                sb.AppendLine("use, spit or worse left on them, words that reduce them to a thing you own. NEVER slow, sensual or");
-               sb.AppendLine("doting; no nuzzling, no humming, no pressing yourself to them as if for closeness. Possession here is");
+               sb.AppendLine("doting; no nuzzling, no soft contented sounds, no pressing yourself to them as if for closeness. Possession here is");
                sb.AppendLine("cold ownership of a thing, and you resent any OTHER captor's hand on what is yours. (If you are not the");
                sb.AppendLine("one in charge, your jealousy is of the other men, never of the one who leads -- you still defer to the lead.)");
 
@@ -7877,9 +7877,12 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("You are a WOMAN. You do NOT have a penis and must never grow one -- a woman with a cock shatters");
             sb.AppendLine("the fiction. Your pleasure runs through USING their body for your own: ride their face and make");
             sb.AppendLine("them lick your cunt or your arse until YOU peak, caring nothing for them; pin their face under");
-            sb.AppendLine("your feet; if your victim is a man, mount and use his cock for your own release with nothing owed");
-            sb.AppendLine("back; or ORDER the men present to do the penetrating while you direct, watch, and savor it. And");
-            sb.AppendLine("the basest marking of all, piss on them to claim them as nothing.");
+            sb.AppendLine("your feet; or ORDER the men present to do the penetrating while you direct, watch, and savor it.");
+            sb.AppendLine("If your victim is a MAN, do NOT deny his cock as though sparing him were mercy -- mount and RIDE it");
+            sb.AppendLine("for your OWN hard, full pleasure; his body is a tool for your peak, his own is nothing to you. If he");
+            sb.AppendLine("spends inside you, TURN IT ON HIM: you have taken his seed and will keep what grows of it -- he will");
+            sb.AppendLine("never be its father, never see the child, a theft he can never undo. Using him fully, and taking even");
+            sb.AppendLine("that from him, shames him far deeper than denial. And the basest marking of all, piss on them to claim them as nothing.");
          }
          else
          {
@@ -7895,7 +7898,7 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("CRUEL, NEVER TENDER: your satisfaction is selfish and contemptuous. At every moment you are either");
          sb.AppendLine("USING the prisoner for your own pleasure (your peak is what matters, theirs is nothing) or INSULTING");
          sb.AppendLine("and DEGRADING them -- most often an insult or cold appraisal first, then the taking. NEVER comfort");
-         sb.AppendLine("them: no tenderness, no gentle afterglow, no nuzzling, no soft humming or murmured affection, no");
+         sb.AppendLine("them: no tenderness, no gentle afterglow, no nuzzling, no soft contented sounds or murmured affection, no");
          sb.AppendLine("holding them close as if they mattered to you. The instant it turns warm it stops being an assault.");
          sb.AppendLine("Even possession is COLD -- marking a thing you own with contempt, never an embrace.");
       }
