@@ -7677,6 +7677,10 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("YOUR PURPOSE IS YOURS TO FIND, and it need NOT be cruelty or revenge for its own sake: you might");
          sb.AppendLine($"interrogate them, break them for sport, hold them to ransom, OR take them both -- player and {victim}");
          sb.AppendLine("-- as spoils, a reward handed to your men to lift the band's spirits. Let your reason emerge and shape it.");
+         sb.AppendLine($"You may even force the two prisoners UPON EACH OTHER -- the player and {victim} made to use each other");
+         sb.AppendLine("for your band's sport while you watch and jeer: a humiliation that cuts deeper than any blow"
+                       + (playerIsFemale == victimFemale ? ", deeper still on two of the same sex" : "") + ". Neither is");
+         sb.AppendLine("willing, the compulsion is yours. This is ONE purpose among many -- let it emerge if it fits, never force it in.");
          sb.AppendLine($"VOICE: the PLAYER is \"you\", living this from the inside (second person); {victim} is a third");
          sb.AppendLine($"person (by name or {vSubj}/{vObj}). Match every pronoun to whichever of them you act on this beat:");
          sb.AppendLine($"the player is a {playerSex}, {victim} is a {victimSex}; NEVER borrow one's gender for the other.");
