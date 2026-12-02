@@ -7622,9 +7622,11 @@ namespace NpcMemoryService.Core.Prompts
 
                   break;
                default:
-                  sb.AppendLine($"YOUR PURPOSE: You have your men set upon {victim} before the player, or do it yourself —");
-                  sb.AppendLine("a deliberate abasement staged for the one made to watch. The player's defiance or begging");
-                  sb.AppendLine("changes nothing except how much they suffer for it.");
+                  sb.AppendLine($"YOUR PURPOSE: You and your men SEXUALLY ASSAULT {victim} before the player -- you use {poss}");
+                  sb.AppendLine($"body, or set your men on {obj} to do it, a deliberate violation staged for the one made to");
+                  sb.AppendLine("watch. This is a SEXUAL taking (the CNC framing above), NOT a beating and NOT an interrogation:");
+                  sb.AppendLine("the cruelty is in the violation itself. The player's defiance or begging changes nothing except");
+                  sb.AppendLine("how much they both suffer for it.");
 
                   break;
             }

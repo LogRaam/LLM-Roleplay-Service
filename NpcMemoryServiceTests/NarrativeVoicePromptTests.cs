@@ -73,6 +73,19 @@ namespace NpcMemoryServiceTests
                CaptiveIntent = CaptiveSceneIntent.Interrogation
             });
 
+      // Gabriel 01/12/2026: a companion ASSAULT scene (Domination) was reading as pure torture because the purpose
+      // was vague ("set upon... abasement"). The assault case must name an explicit SEXUAL assault, distinct from the
+      // torture case, so the scene is a violation and not an interrogation.
+      [Test]
+      public void GIVEN_a_companion_assault_scene_WHEN_built_THEN_the_purpose_is_an_explicit_sexual_assault()
+      {
+         string prompt = BuildCompanionVictimPrompt();
+
+         prompt.Should().Contain("SEXUALLY ASSAULT");
+         prompt.Should().Contain("SEXUAL taking");
+         prompt.Should().Contain("NOT a beating and NOT an interrogation");
+      }
+
       // Gabriel 01/12/2026: the captor must NOT be handed the bond ("au debut il ne le sache pas") -- he is told to
       // READ his prisoners and seize a bond only if their behaviour reveals it, so the LLMs develop it organically.
       // The companion's own voiced beat is what betrays it; the captor is never told it outright.
