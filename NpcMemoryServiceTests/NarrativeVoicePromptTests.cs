@@ -121,7 +121,7 @@ namespace NpcMemoryServiceTests
             });
 
          prompt.Should().Contain("You are a WOMAN. You do NOT have a penis");
-         prompt.Should().Contain("ORDERING the men present to do the penetrating");
+         prompt.Should().Contain("ORDER the men present to do the penetrating");
       }
 
       // Gabriel 01/12/2026: a companion ASSAULT scene (Domination) was reading as pure torture because the purpose
@@ -163,6 +163,32 @@ namespace NpcMemoryServiceTests
          prompt.Should().Contain("not a willing party");
          prompt.Should().NotContain("YOU HOLD THEM BOTH");   // not the captor framing
          prompt.Should().NotContain("YOUR KINKS");           // not her intimacy/kink teaching
+      }
+
+      // Stake: the collective-bench companion-voice context carries a CaptiveVictimName (she names herself in the
+      // scene), which USED to route her beat into the captor-companion assault rules and the captor anatomy/register
+      // rule addressed to her -- telling the VICTIM she sexually assaults the prisoner and has no penis to grow
+      // (Gabriel 01/12/2026, routing caught via the advisor). A voiced victim must get ONLY her victim directive, never
+      // any captor rule, whatever else her context carries.
+      [Test]
+      public void GIVEN_a_voiced_victim_WHOSE_context_also_names_her_WHEN_built_THEN_no_captor_rule_reaches_her()
+      {
+         string prompt = new PromptBuilder {AdultLevel = AdultContentLevel.Hardcore, PlayerIsFemale = false}.BuildSystemPrompt(
+            Npc(), new WorldState {CurrentDay = 10},
+            new EncounterContext {
+               PlayerStatus = PlayerStatusVsNpc.Captive,
+               CaptiveIntent = CaptiveSceneIntent.Domination,
+               CaptiveVictimVoicing = true,
+               CaptiveVictimBond = true,
+               CaptiveVictimName = "Elsa",
+               CaptiveVictimIsFemale = true
+            });
+
+         prompt.Should().Contain("THIS BEAT IS YOURS");          // her victim directive is there
+         prompt.Should().NotContain("ANATOMY MATCHES YOUR SEX"); // but no captor anatomy/register rule
+         prompt.Should().NotContain("SEXUALLY ASSAULT");         // nor the directed-companion captor rules
+         prompt.Should().NotContain("READ YOUR PRISONERS");      // nor the open-scene captor framing
+         prompt.Should().NotContain("CRUEL, NEVER TENDER");      // nor the captor register
       }
 
       // Gabriel's correction, in game, 2026-07-18. The ratified voice told the model to weave gestures,

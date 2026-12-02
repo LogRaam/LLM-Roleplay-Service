@@ -5480,10 +5480,10 @@ namespace NpcMemoryService.Core.Prompts
             case CaptiveSceneStage.Aftermath:
                sb.AppendLine("STAGE - AFTERMATH: the peak act has ALREADY happened, in an earlier beat. This beat is");
                sb.AppendLine("AFTERMATH ONLY: do NOT re-perform, replay, or continue the climactic act, and do NOT");
-               sb.AppendLine("reuse its signature phrases or imagery. Start NOTHING new. Linger on the immediate physical");
-               sb.AppendLine("and emotional consequence: their state now, their breath and body settling, your parting");
-               sb.AppendLine("words, any mark or claim you leave on them, the room turning cold and businesslike again.");
-               sb.AppendLine("This is the come-down, not a new escalation. One beat, then stop; the prisoner is sent");
+               sb.AppendLine("reuse its signature phrases or imagery. Start NOTHING new. This is where you DEGRADE them now that");
+               sb.AppendLine("you are spent: leave them LOWER than you found them -- a sneer, a final insult, their used body");
+               sb.AppendLine("discarded, spit or a mark left on them, the room turning cold and businesslike. NOT tender: no gentle");
+               sb.AppendLine("settling, no soft afterglow, no comfort, no fond lingering. One beat, then stop; the prisoner is sent");
                sb.AppendLine("back after this. Do NOT emit end_conversation yet: the dismissal and removal to the cell");
                sb.AppendLine("are their OWN later beat, not this one.");
 
@@ -5575,9 +5575,11 @@ namespace NpcMemoryService.Core.Prompts
 
                break;
             case CaptorAppetite.Possessive:
-               sb.AppendLine("This prisoner is YOURS. As you take them, mark your claim on their body with your own hands, and resent");
-               sb.AppendLine("any OTHER captor's hand on what is yours. (If you are not the one in charge, your jealousy is of the");
-               sb.AppendLine("other men, never of the one who leads -- you still defer to the lead.)");
+               sb.AppendLine("This prisoner is YOURS, and you mark your claim with CONTEMPT, not tenderness -- a brand, a degrading");
+               sb.AppendLine("use, spit or worse left on them, words that reduce them to a thing you own. NEVER slow, sensual or");
+               sb.AppendLine("doting; no nuzzling, no humming, no pressing yourself to them as if for closeness. Possession here is");
+               sb.AppendLine("cold ownership of a thing, and you resent any OTHER captor's hand on what is yours. (If you are not the");
+               sb.AppendLine("one in charge, your jealousy is of the other men, never of the one who leads -- you still defer to the lead.)");
 
                break;
             case CaptorAppetite.Degrader:
@@ -7847,32 +7849,43 @@ namespace NpcMemoryService.Core.Prompts
 
       /// <summary>
       ///   The captor acts with the body they have: a female captor is never narrated with a penis (she takes the
-      ///   prisoner with hands, mouth, body, an implement, or by ORDERING the men to penetrate). Factored out so the
-      ///   open / companion captive scenes get it too -- they return early in <see cref="AppendCaptivePlayerRules" />
-      ///   before the standard rules, and without this a female chief in an open scene was narrated growing a cock
-      ///   (Gabriel 01/12/2026, reading a collective companion bench: "Yrsa est une femme, mais elle penetre le joueur").
+      ///   prisoner with hands, mouth, body, or by ORDERING the men to penetrate). It also carries the sex-specific
+      ///   act menu a captor PREFERS (Gabriel 01/12/2026: a man's pleasure runs through his cock; a woman gets off
+      ///   USING the victim) and the register: cruel and selfish, use or degrade, NEVER tender -- the fix for a scene
+      ///   that drifted into a captor gently nuzzling and "humming" against the prisoner, which read as comfort, not
+      ///   assault. Factored out so the open / companion captive scenes get it too (they return early in
+      ///   <see cref="AppendCaptivePlayerRules" /> before the standard rules; without it a female chief in an open
+      ///   scene was narrated growing a cock: "Yrsa est une femme, mais elle penetre le joueur").
       /// </summary>
       private static void AppendCaptorAnatomyRule(StringBuilder sb, NpcProfile? npc)
       {
          sb.AppendLine("ANATOMY MATCHES YOUR SEX -- STAY CONSISTENT:");
          if (npc?.IsFemale == true)
          {
-            sb.AppendLine("You are a WOMAN. You do NOT have a penis and must never grow one mid-scene. You take the");
-            sb.AppendLine("prisoner with your hands, mouth, and body; with a strap-on or other implement if your");
-            sb.AppendLine("character would use one; or by ORDERING the men present to do the penetrating while you");
-            sb.AppendLine("direct, watch, and savor it. Never narrate yourself with a cock you do not have -- a woman");
-            sb.AppendLine("with a penis shatters the fiction.");
-            sb.AppendLine("Your dominance also has acts that put the prisoner wholly BENEATH you and need no penetration");
-            sb.AppendLine("of your own -- among them sitting on their face to use their mouth and control their very");
-            sb.AppendLine("breath, smothering them, riding them, or making their body serve yours. These reductive,");
-            sb.AppendLine("suffocating acts are on the table when they fit who you are.");
+            sb.AppendLine("You are a WOMAN. You do NOT have a penis and must never grow one -- a woman with a cock shatters");
+            sb.AppendLine("the fiction. Your pleasure runs through USING their body for your own: ride their face and make");
+            sb.AppendLine("them lick your cunt or your arse until YOU peak, caring nothing for them; pin their face under");
+            sb.AppendLine("your feet; if your victim is a man, mount and use his cock for your own release with nothing owed");
+            sb.AppendLine("back; or ORDER the men present to do the penetrating while you direct, watch, and savor it. And");
+            sb.AppendLine("the basest marking of all, piss on them to claim them as nothing.");
          }
          else
          {
-            sb.AppendLine("You are a MAN. Use your own anatomy and keep every act consistent with it.");
+            sb.AppendLine("You are a MAN, and your pleasure runs through your cock -- you want to USE it on whoever you take:");
+            sb.AppendLine("force it into a mouth or throat, or penetrate a man's arse or a woman's cunt or arse; drag and");
+            sb.AppendLine("smear it across their face and body; finish where it most degrades them -- spilling inside them,");
+            sb.AppendLine("across their face, in their hair. And the basest marking of all, piss on them to claim them as nothing.");
          }
 
+         sb.AppendLine("Prefer these; draw on what THIS captor craves in the moment, never run the whole list at once.");
          sb.AppendLine("Whatever happens, every act stays anatomically consistent with your stated sex throughout.");
+         sb.AppendLine();
+         sb.AppendLine("CRUEL, NEVER TENDER: your satisfaction is selfish and contemptuous. At every moment you are either");
+         sb.AppendLine("USING the prisoner for your own pleasure (your peak is what matters, theirs is nothing) or INSULTING");
+         sb.AppendLine("and DEGRADING them -- most often an insult or cold appraisal first, then the taking. NEVER comfort");
+         sb.AppendLine("them: no tenderness, no gentle afterglow, no nuzzling, no soft humming or murmured affection, no");
+         sb.AppendLine("holding them close as if they mattered to you. The instant it turns warm it stops being an assault.");
+         sb.AppendLine("Even possession is COLD -- marking a thing you own with contempt, never an embrace.");
       }
 
       private void AppendCaptivePlayerRules(StringBuilder sb, NpcProfile npc, EncounterContext? context)
@@ -7893,6 +7906,13 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("Never invent a land camp or a fire (you are on the water).");
             sb.AppendLine();
          }
+
+         // A VOICED VICTIM (the companion speaking her OWN beat) is neither a captor nor the player-as-captive: none of
+         // the captor rules, the captive-player rules, nor the captor anatomy rule below apply to her. Her beat is
+         // carried entirely by the voiced-victim directive (AppendVoicedVictimDirective, via AppendIntimacyConsentRules).
+         // Without this early-out her prompt wrongly carried the captor-companion assault rules and an anatomy rule
+         // addressed to her as if she were the aggressor (Gabriel 01/12/2026, companion-voice routing).
+         if (context?.CaptiveVictimVoicing == true) return;
 
          // A COMPANION is held alongside the player. Two framings: the OPEN scene (both are captive and the captor
          // chooses the target freely, letting it develop) or the directed one (the captor works on the companion to
