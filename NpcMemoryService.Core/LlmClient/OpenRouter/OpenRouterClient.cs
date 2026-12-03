@@ -237,6 +237,16 @@ namespace NpcMemoryService.Core.LlmClient.OpenRouter
          }
       }
 
+      /// <summary>The message of an error envelope, whether the server wrote it as a string or as an object with a message.</summary>
+      internal static string ServerErrorText(JToken? error)
+      {
+         if (error == null || error.Type == JTokenType.Null) return string.Empty;
+         if (error.Type == JTokenType.String) return (error.Value<string>() ?? string.Empty).Trim();
+         string? message = error["message"]?.Type == JTokenType.String ? error["message"]!.Value<string>() : null;
+
+         return (message ?? error.ToString(Newtonsoft.Json.Formatting.None)).Trim();
+      }
+
       private static LlmResponse Failure(string message) => new() {Content = string.Empty, IsSuccess = false, ErrorMessage = message};
 
       private static bool IsLengthTruncated(string? finishReason)
@@ -294,6 +304,12 @@ namespace NpcMemoryService.Core.LlmClient.OpenRouter
                if (reasoningText.Length > 0)
                   return Failure($"The model produced only reasoning text and no reply (finish_reason: {cutReason ?? "unknown"}). " +
                                  "Lower the Reasoning Effort in Mod Options, or use a model that reasons less.");
+
+               // An error envelope sent with HTTP 200 (LM Studio and other local servers do this, LICH.ab 03/12/2026):
+               // the server's own words name the cause (a context too small, a model not loaded), so the player
+               // sees them instead of a bare "no message content".
+               string serverError = ServerErrorText(root["error"]);
+               if (serverError.Length > 0) return Failure($"The server answered with an error: {serverError}");
 
                return Failure("Response contained no message content.");
             }

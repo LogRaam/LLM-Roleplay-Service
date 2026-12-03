@@ -111,12 +111,38 @@ namespace NpcMemoryServiceTests
       }
 
       // Guards the fix does not overreach: a body with neither content nor reasoning is a genuine
-      // upstream error envelope, not a reasoning-only reply, and must keep failing loudly with the
-      // original message instead of being swallowed into a false empty success.
+      // upstream error envelope, not a reasoning-only reply, and must keep failing loudly instead of
+      // being swallowed into a false empty success. Since 03/12/2026 (LICH.ab, LM Studio answered
+      // HTTP 200 with an error and the player saw only "no message content") the server's own words
+      // are shown.
       [Test]
-      public void GIVEN_an_error_body_without_content_or_reasoning_WHEN_parsing_THEN_it_stays_the_original_hard_failure()
+      public void GIVEN_an_error_body_without_content_or_reasoning_WHEN_parsing_THEN_it_fails_with_the_servers_message()
       {
          const string body = "{\"error\":{\"message\":\"upstream exploded\"}}";
+
+         LlmResponse response = OpenRouterClient.ParseResponse(body);
+
+         response.IsSuccess.Should().BeFalse();
+         response.ErrorMessage.Should().Be("The server answered with an error: upstream exploded");
+      }
+
+      // Local servers often write the error as a bare string rather than an object.
+      [Test]
+      public void GIVEN_an_error_written_as_a_string_WHEN_parsing_THEN_its_text_is_shown()
+      {
+         const string body = "{\"error\":\"The number of tokens to keep from the initial prompt is greater than the context length.\"}";
+
+         LlmResponse response = OpenRouterClient.ParseResponse(body);
+
+         response.IsSuccess.Should().BeFalse();
+         response.ErrorMessage.Should().Be("The server answered with an error: The number of tokens to keep from the initial prompt is greater than the context length.");
+      }
+
+      // A body with no content and no error at all keeps the plain message.
+      [Test]
+      public void GIVEN_a_body_with_no_content_and_no_error_WHEN_parsing_THEN_it_stays_the_plain_failure()
+      {
+         const string body = "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":null},\"finish_reason\":\"stop\"}]}";
 
          LlmResponse response = OpenRouterClient.ParseResponse(body);
 
