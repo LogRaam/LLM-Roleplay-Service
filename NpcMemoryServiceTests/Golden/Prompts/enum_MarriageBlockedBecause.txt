@@ -91,7 +91,7 @@ Available actions:
 - extort: The PLAYER demands coin with a hold over this NPC: a secret, or their lands.
 - expose_secret: The PLAYER tells this NPC a hidden affair.
 - reconcile_with: This NPC makes peace with someone present.
-- accept_refusal: This NPC accepts the PLAYER's plain no to her advances.
+- accept_refusal: This NPC gives the PLAYER up for good after a final no to her advances.
 - assault_npc: The PLAYER beats this NPC down, here and now. They are hurt and out of the fight, never dead. The player is the aggressor and this NPC is the victim.
 - kill_npc: The PLAYER takes this NPC's life, here and now. Only ever possible when the player has opted in through the mod options; the game re-checks that and every other guard before it lands, and the attempt may simply fail.
 - turn_nemesis: A tracked nemesis the player holds prisoner is spared, freed, sworn into the player's clan and party, and their vendetta closed for good.
@@ -815,7 +815,7 @@ Available actions:
 - extort: The PLAYER demands coin with a hold over this NPC: a secret, or their lands.
 - expose_secret: The PLAYER tells this NPC a hidden affair.
 - reconcile_with: This NPC makes peace with someone present.
-- accept_refusal: This NPC accepts the PLAYER's plain no to her advances.
+- accept_refusal: This NPC gives the PLAYER up for good after a final no to her advances.
 - assault_npc: The PLAYER beats this NPC down, here and now. They are hurt and out of the fight, never dead. The player is the aggressor and this NPC is the victim.
 - kill_npc: The PLAYER takes this NPC's life, here and now. Only ever possible when the player has opted in through the mod options; the game re-checks that and every other guard before it lands, and the attempt may simply fail.
 - turn_nemesis: A tracked nemesis the player holds prisoner is spared, freed, sworn into the player's clan and party, and their vendetta closed for good.
@@ -1541,7 +1541,7 @@ Available actions:
 - extort: The PLAYER demands coin with a hold over this NPC: a secret, or their lands.
 - expose_secret: The PLAYER tells this NPC a hidden affair.
 - reconcile_with: This NPC makes peace with someone present.
-- accept_refusal: This NPC accepts the PLAYER's plain no to her advances.
+- accept_refusal: This NPC gives the PLAYER up for good after a final no to her advances.
 - assault_npc: The PLAYER beats this NPC down, here and now. They are hurt and out of the fight, never dead. The player is the aggressor and this NPC is the victim.
 - kill_npc: The PLAYER takes this NPC's life, here and now. Only ever possible when the player has opted in through the mod options; the game re-checks that and every other guard before it lands, and the attempt may simply fail.
 - turn_nemesis: A tracked nemesis the player holds prisoner is spared, freed, sworn into the player's clan and party, and their vendetta closed for good.
@@ -2267,7 +2267,7 @@ Available actions:
 - extort: The PLAYER demands coin with a hold over this NPC: a secret, or their lands.
 - expose_secret: The PLAYER tells this NPC a hidden affair.
 - reconcile_with: This NPC makes peace with someone present.
-- accept_refusal: This NPC accepts the PLAYER's plain no to her advances.
+- accept_refusal: This NPC gives the PLAYER up for good after a final no to her advances.
 - assault_npc: The PLAYER beats this NPC down, here and now. They are hurt and out of the fight, never dead. The player is the aggressor and this NPC is the victim.
 - kill_npc: The PLAYER takes this NPC's life, here and now. Only ever possible when the player has opted in through the mod options; the game re-checks that and every other guard before it lands, and the attempt may simply fail.
 - turn_nemesis: A tracked nemesis the player holds prisoner is spared, freed, sworn into the player's clan and party, and their vendetta closed for good.
@@ -2993,7 +2993,7 @@ Available actions:
 - extort: The PLAYER demands coin with a hold over this NPC: a secret, or their lands.
 - expose_secret: The PLAYER tells this NPC a hidden affair.
 - reconcile_with: This NPC makes peace with someone present.
-- accept_refusal: This NPC accepts the PLAYER's plain no to her advances.
+- accept_refusal: This NPC gives the PLAYER up for good after a final no to her advances.
 - assault_npc: The PLAYER beats this NPC down, here and now. They are hurt and out of the fight, never dead. The player is the aggressor and this NPC is the victim.
 - kill_npc: The PLAYER takes this NPC's life, here and now. Only ever possible when the player has opted in through the mod options; the game re-checks that and every other guard before it lands, and the attempt may simply fail.
 - turn_nemesis: A tracked nemesis the player holds prisoner is spared, freed, sworn into the player's clan and party, and their vendetta closed for good.
@@ -3720,7 +3720,7 @@ Available actions:
 - extort: The PLAYER demands coin with a hold over this NPC: a secret, or their lands.
 - expose_secret: The PLAYER tells this NPC a hidden affair.
 - reconcile_with: This NPC makes peace with someone present.
-- accept_refusal: This NPC accepts the PLAYER's plain no to her advances.
+- accept_refusal: This NPC gives the PLAYER up for good after a final no to her advances.
 - assault_npc: The PLAYER beats this NPC down, here and now. They are hurt and out of the fight, never dead. The player is the aggressor and this NPC is the victim.
 - kill_npc: The PLAYER takes this NPC's life, here and now. Only ever possible when the player has opted in through the mod options; the game re-checks that and every other guard before it lands, and the attempt may simply fail.
 - turn_nemesis: A tracked nemesis the player holds prisoner is spared, freed, sworn into the player's clan and party, and their vendetta closed for good.
@@ -4454,7 +4454,7 @@ Available actions:
 - extort: The PLAYER demands coin with a hold over this NPC: a secret, or their lands.
 - expose_secret: The PLAYER tells this NPC a hidden affair.
 - reconcile_with: This NPC makes peace with someone present.
-- accept_refusal: This NPC accepts the PLAYER's plain no to her advances.
+- accept_refusal: This NPC gives the PLAYER up for good after a final no to her advances.
 - assault_npc: The PLAYER beats this NPC down, here and now. They are hurt and out of the fight, never dead. The player is the aggressor and this NPC is the victim.
 - kill_npc: The PLAYER takes this NPC's life, here and now. Only ever possible when the player has opted in through the mod options; the game re-checks that and every other guard before it lands, and the attempt may simply fail.
 - turn_nemesis: A tracked nemesis the player holds prisoner is spared, freed, sworn into the player's clan and party, and their vendetta closed for good.

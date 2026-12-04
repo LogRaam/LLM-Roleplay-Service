@@ -568,9 +568,9 @@ namespace NpcMemoryService.Core.Actions
                antiPatterns: new[] {"mere courtesy, or only the other forgiving"},
                new GameActionParam("target", "who")),
             Spec("accept_refusal",
-               "This NPC accepts the PLAYER's plain no to her advances.",
-               tells: new[] {"a plain, final no from the player, accepted"},
-               antiPatterns: new[] {"'not now', teasing, or her pressing on"}),
+               "This NPC gives the PLAYER up for good after a final no to her advances.",
+               tells: new[] {"she will not ask again"},
+               antiPatterns: new[] {"a no only for now ('not tonight'), or she says she will wait or try again"}),
             Spec("assault_npc",
                "The PLAYER beats this NPC down, here and now. They are hurt and out of the fight, never dead. The player is the aggressor and this NPC is the victim.",
                tells: new[] {

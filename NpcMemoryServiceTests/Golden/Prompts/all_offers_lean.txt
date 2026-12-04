@@ -68,7 +68,7 @@ Available actions:
 - extort: The PLAYER demands coin with a hold over this NPC: a secret, or their...
 - expose_secret: The PLAYER tells this NPC a hidden affair.
 - reconcile_with: This NPC makes peace with someone present.
-- accept_refusal: This NPC accepts the PLAYER's plain no to her advances.
+- accept_refusal: This NPC gives the PLAYER up for good after a final no to her advances.
 - assault_npc: The PLAYER beats this NPC down, here and now.
 - kill_npc: The PLAYER takes this NPC's life, here and now.
 - turn_nemesis: A tracked nemesis the player holds prisoner is spared, freed, sworn into...
