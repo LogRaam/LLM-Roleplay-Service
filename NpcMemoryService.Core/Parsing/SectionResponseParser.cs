@@ -181,7 +181,11 @@ namespace NpcMemoryService.Core.Parsing
          int narrationIndex = text.IndexOf($"[{NarrationTag}]", StringComparison.OrdinalIgnoreCase);
          int dialogueIndex = text.IndexOf($"[{DialogueTag}]", StringComparison.OrdinalIgnoreCase);
 
-         return narrationIndex >= 0 && dialogueIndex >= 0 && narrationIndex < dialogueIndex;
+         // No [DIALOGUE] tag: the narration leads when it opens the reply and untagged speech follows it. A narration
+         // alone has nothing to lead.
+         if (dialogueIndex < 0) return SpeechAfterLeadingNarration(text) != null;
+
+         return narrationIndex >= 0 && narrationIndex < dialogueIndex;
       }
 
       private static int ClampNonNegative(int? value)
@@ -261,6 +265,13 @@ namespace NpcMemoryService.Core.Parsing
             ? text.Substring(0, cut)
             : text;
 
+         // whiskeypatt (Discord 04/12/2026, DeepSeek V4.1 Flash): "only the narrator shows". The prompt asks an
+         // opening turn to put its [NARRATION] FIRST, and a model that then forgets the [DIALOGUE] tag writes its
+         // speech AFTER the closed narration. Nothing stood before the first tag, so the speech was dropped and only
+         // the narration was drawn. When nothing precedes a leading, closed [NARRATION], the untagged text after it
+         // (up to the next section) is the speech.
+         if (string.IsNullOrWhiteSpace(fallback)) fallback = SpeechAfterLeadingNarration(text) ?? fallback;
+
          // Detection only, never rewriting: meta-reasoning is not speech. A VALID closed [DIALOGUE] anywhere
          // in the reply means this fallback never runs anyway (ExtractDialogue takes that branch first), but
          // the guard is spelled out so the rule reads as "never touch a valid [DIALOGUE]".
@@ -270,6 +281,23 @@ namespace NpcMemoryService.Core.Parsing
             return string.Empty;
 
          return fallback;
+      }
+
+      /// <summary>
+      ///   The untagged text after a closed [NARRATION] that opens the reply, up to the next section boundary, or
+      ///   null when the reply does not open with a closed narration. Only for a reply with no [DIALOGUE] tag at all.
+      /// </summary>
+      private static string? SpeechAfterLeadingNarration(string text)
+      {
+         Match lead = Regex.Match(text, $@"^\s*\[{NarrationTag}\].*?\[/{NarrationTag}\]",
+            RegexOptions.Singleline | RegexOptions.IgnoreCase);
+         if (!lead.Success) return null;
+
+         string after = TrimAtFirstSection(text.Substring(lead.Index + lead.Length));
+
+         return string.IsNullOrWhiteSpace(after)
+            ? null
+            : after;
       }
 
       /// <summary>
