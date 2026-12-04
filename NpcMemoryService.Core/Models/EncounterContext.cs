@@ -2037,6 +2037,19 @@ namespace NpcMemoryService.Core.Models
       /// </summary>
       public string? PlayerSpouseName { get; init; }
 
+      /// <summary>
+      ///   Temptation pillar (Gabriel 03/12/2026): what this NPC, who wants the MARRIED player, is after (a consort beside
+      ///   the marriage, or a hidden lover who will later ask to be chosen). Decided by the host once per conversation from
+      ///   her traits and culture (TemptationIntentPolicy). None, the default, renders nothing: the shipped game is unchanged.
+      /// </summary>
+      public TemptationGoal TemptationGoal { get; init; }
+
+      /// <summary>
+      ///   Temptation pillar: how she goes about it, from her temperament (what he would lose, her body, being known, his
+      ///   pride). Read only when <see cref="TemptationGoal" /> is set.
+      /// </summary>
+      public TemptationTactic TemptationTactic { get; init; }
+
       public PlayerStatusVsNpc PlayerStatus { get; init; } = PlayerStatusVsNpc.Unknown;
 
       /// <summary>

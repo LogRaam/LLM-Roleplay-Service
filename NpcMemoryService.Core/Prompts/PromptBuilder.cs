@@ -7131,6 +7131,55 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
+      ///   Temptation (Gabriel 03/12/2026, ROADMAP): an NPC who wants the MARRIED player and means to act on it. Not a
+      ///   one-off request like <see cref="AppendOwnAim" />: a standing desire, so she looks for openings all through the
+      ///   conversation ("un NPC qui veut le joueur peut trouver des opportunites pour orienter la conversation vers ses
+      ///   objectifs"), with her goal (a consort beside the marriage, or a hidden lover who will ask to be chosen) and the
+      ///   tactic her temperament picks. Guards: the player is free to refuse and a plain refusal holds for the
+      ///   conversation; she may insinuate about the spouse but never invent a fact about her (NPCs never lie). Off with
+      ///   romance switched off, as the romantic register itself is.
+      /// </summary>
+      private void AppendTemptation(StringBuilder sb, EncounterContext? context)
+      {
+         if (context == null || context.TemptationGoal == TemptationGoal.None) return;
+         if (AdultLevel == AdultContentLevel.Off) return;
+
+         string spouse = string.IsNullOrWhiteSpace(context.PlayerSpouseName) ? "their spouse" : context.PlayerSpouseName!.Trim();
+         string goal = context.TemptationGoal == TemptationGoal.Consort
+            ? $"Your custom and your nature let you share the player: you mean to become a partner beside {spouse}, a second or even a third in their life, openly bound to them, not to drive {spouse} out."
+            : $"You will not share the player: you want them as your lover, in secret for now, and in time you mean them to choose you over {spouse}.";
+         string how = TemptationTacticLine(context.TemptationTactic);
+
+         if (context.LeanLevel == LeanPromptLevel.Lean)
+         {
+            sb.AppendLine($"WHAT YOU WANT OF THE PLAYER: you want them for yourself, though they are married to {spouse}. {goal} {how} Turn the talk toward it when an opening comes, never every line. They may refuse you. Never invent a fact about {spouse}.");
+            sb.AppendLine();
+            return;
+         }
+
+         sb.AppendLine("WHAT YOU WANT OF THE PLAYER (your own desire, and you mean to act on it):");
+         sb.AppendLine($"You want the player for yourself, and you know they are married to {spouse}. You do not pretend otherwise.");
+         sb.AppendLine(goal);
+         if (!string.IsNullOrEmpty(how)) sb.AppendLine(how);
+         sb.AppendLine("Look for your openings and take them: a moment alone, their weariness, a word about their marriage, the moment");
+         sb.AppendLine("they mean to leave. When the talk gives you a way in, turn it toward what you want; when it does not, let it be");
+         sb.AppendLine("and keep your dignity. Never force it into every line.");
+         sb.AppendLine("They are free to refuse you. Persuade, never force. If they refuse you plainly, take it for now: you may be");
+         sb.AppendLine("hurt, cool or proud about it, but you do not press again in this conversation.");
+         sb.AppendLine($"Never lie: you may tease, insinuate or argue about {spouse} and the marriage, but never invent a fact about {spouse}.");
+         sb.AppendLine();
+      }
+
+      // One line per tactic, each an argument or a manner, never a claim about the spouse (NPCs never lie).
+      private static string TemptationTacticLine(TemptationTactic tactic) => tactic switch {
+         TemptationTactic.WhatTheyWouldLose => "Your way is to make them weigh what they give up: what they will wonder about for the rest of their life if they walk away from you.",
+         TemptationTactic.Body => "Your way is your nearness and your body: you let them feel what they would be leaving.",
+         TemptationTactic.Intimacy => "Your way is to be the one who knows them: you listen, you remember what they told you, and you let them wonder whether anyone at home understands them so well.",
+         TemptationTactic.Pride => "Your way is to sting their pride: someone like them should take what they want, not heel to a vow.",
+         _ => ""
+      };
+
+      /// <summary>
       ///   Bastards: when this NPC is the mother of a still-hidden child of the player's, teach her to raise it
       ///   in conversation in her own register — extort (mercenary), long (fond), reproach (resentful), or ask
       ///   for the child's keep (pragmatic). Adult-gated; the mechanic (silence bought with gold) runs through
