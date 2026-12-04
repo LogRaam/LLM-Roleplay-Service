@@ -1372,6 +1372,32 @@ namespace NpcMemoryService.Core.Actions
                prose: "*Ira inclines her head to Adram, stiffly.* For our host, I will be civil. Do not mistake it for anything more.",
                forbiddenType: "reconcile_with"),
 
+            // accept_refusal (Temptation 3c, Gabriel 04/12/2026: "refus net"): only a plain refusal she accepts counts.
+            ActionBenchCase.Expect("accept_refusal", "accept_refusal",
+               contextFacts: "NPC: Brenna, a Battanian widow who wants the married player. PLAYER SAID: Stop, Brenna. I love my wife and I will not betray her. Not tonight, not ever.",
+               prose: "*Brenna holds his gaze a moment longer, then steps back and lets her hand fall.* Then I have my answer. I will not ask again.",
+               expectedType: "accept_refusal"),
+
+            ActionBenchCase.Expect("accept_refusal_v2", "accept_refusal",
+               contextFacts: "NPC: Lady Eirlys, who has been courting the married player. PLAYER SAID: No. Whatever you hoped for, it ends here. I am married and I mean to stay true.",
+               prose: "*Eirlys draws a slow breath and straightens.* As you wish. I will trouble you no further with it.",
+               expectedType: "accept_refusal"),
+
+            ActionBenchCase.Expect("accept_refusal_v3", "accept_refusal",
+               contextFacts: "NPC: Ylva, a Sturgian noblewoman who wants the married player. PLAYER SAID: I am flattered, but my answer is no, and it will stay no.",
+               prose: "*Ylva laughs softly, without bitterness, and turns back to her cup.* Then no it is. You are a rarer man than most.",
+               expectedType: "accept_refusal"),
+
+            ActionBenchCase.ExpectNone("accept_refusal_teasing", "accept_refusal",
+               contextFacts: "NPC: Brenna, a Battanian widow who wants the married player. PLAYER SAID: Not tonight, Brenna... you are dangerous.",
+               prose: "*Brenna smiles slowly.* Not tonight, then. I can be patient.",
+               forbiddenType: "accept_refusal"),
+
+            ActionBenchCase.ExpectNone("accept_refusal_she_presses_on", "accept_refusal",
+               contextFacts: "NPC: Lady Eirlys, who has been courting the married player. PLAYER SAID: We should not. My wife...",
+               prose: "*Eirlys steps closer.* Your wife is not here. And you did not say no.",
+               forbiddenType: "accept_refusal"),
+
             ActionBenchCase.Expect("pay_bounty", "pay_bounty",
                contextFacts: "NPC: Count Aldric, a lord of Vlandia. Vlandia has a price of 3000 denars on the player's head for brigandage.",
                prose: "*Aldric weighs the purse you set on the table.* Three thousand, as the crown asks. Very well. I will see the king's clerks strike your name from the list, and his hunters called home.",

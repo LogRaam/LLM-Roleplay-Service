@@ -46,9 +46,11 @@ namespace NpcMemoryService.Core.Prompts
         ///   the same day, when expose_secret (Gabriel's go) did the same again. 80 until 07/11/2026, when reconcile_with
         ///   (kurushimi00: peace made at the player's table) took it 47 past with its own entry cut to one short line.
         ///   78 until 25/11/2026, when attack_together (froggyluv and Gabriel: one army of a lord's party and the
-        ///   player's) took it 93 past with its own entry cut to one short line; three characters in all.
+        ///   player's) took it 93 past with its own entry cut to one short line; three characters in all. 75 until
+        ///   04/12/2026, when accept_refusal (Temptation 3c, Gabriel: only a plain refusal ends a pursuit) took it 16 past
+        ///   with its own entry cut to one short line; one character more.
         /// </summary>
-        public const int LeanDescriptionChars = 75;
+        public const int LeanDescriptionChars = 74;
 
         /// <summary>
         ///   The description as this prompt should carry it. Full prompts get every word. Lean gets the first
