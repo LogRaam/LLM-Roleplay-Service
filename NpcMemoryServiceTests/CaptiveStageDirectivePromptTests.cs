@@ -3,7 +3,8 @@
 // directive is how that machine speaks to the model: it is appended last, at the highest recency, and only
 // when the machine is actually running. Three defects lived in it. The collective directives hard-coded a
 // female prisoner, so a MALE captive player was narrated with the wrong sex from the moment the band joined
-// in. "Advance the act every single turn" contradicted the machine's own opening stages ("do NOT begin any
+// in (since 05/12/2026, lpsalce/Gabriel, the deeper fix: the prisoner is "you" in the narration, never a gendered
+// pronoun at all, so neither sex can be forced on them). "Advance the act every single turn" contradicted the machine's own opening stages ("do NOT begin any
 // physical act yet"), leaving two authorities on pacing and letting the model obey whichever it read last.
 // And the Lean format contract never mentioned [NARRATION] although the captive rules require it, which
 // asked the smallest models for a block their own contract did not teach.
@@ -22,27 +23,34 @@ namespace NpcMemoryServiceTests
    [TestFixture]
    public class CaptiveStageDirectivePromptTests
    {
-      // M5, the reported shape of the bug: a male prisoner must never be referred to as "her". The band
-      // directives are the only place the prisoner's sex was assumed rather than read.
+      // M5, the reported shape of the bug: a male prisoner must never be referred to as "her". Deepened 05/12/2026
+      // (lpsalce/Gabriel): the prisoner is "you" in the narration, so NO gendered pronoun is forced on them, male or
+      // female. The band directives name no pronoun for the prisoner now; "you" is the only word for them.
       [Test]
-      public void GIVEN_a_male_captive_player_WHEN_the_beat_renders_THEN_no_female_pronoun_is_forced_on_him()
+      public void GIVEN_a_male_captive_player_WHEN_the_beat_renders_THEN_the_prisoner_is_you_and_no_pronoun_is_forced()
       {
          string prompt = Build(playerIsFemale: false);
 
-         prompt.Should().Contain("they are a man");
+         prompt.Should().Contain("TAKE YOU TOGETHER");
+         prompt.Should().Contain("The prisoner is \"you\", never a gendered pronoun");
+         prompt.Should().Contain("The prisoner is a man");
          prompt.Should().NotContain("using her");
+         prompt.Should().NotContain("using him");
          prompt.Should().NotContain("TAKE HER TOGETHER");
+         prompt.Should().NotContain("TAKE HIM TOGETHER");
       }
 
-      // The other half of the same rule: a female prisoner keeps the wording she always had, so the fix is a
-      // correction and not a regression for the case that already worked.
+      // The other half of the same rule: a female prisoner is "you" too, never "her" in the narration. The scene
+      // still knows her sex (to word the captors' own pronouns), but the band takes "you", not "her".
       [Test]
-      public void GIVEN_a_female_captive_player_WHEN_the_beat_renders_THEN_the_feminine_wording_is_kept()
+      public void GIVEN_a_female_captive_player_WHEN_the_beat_renders_THEN_the_prisoner_is_you_not_her()
       {
          string prompt = Build(playerIsFemale: true);
 
-         prompt.Should().Contain("they are a woman");
-         prompt.Should().Contain("using her");
+         prompt.Should().Contain("TAKE YOU TOGETHER");
+         prompt.Should().Contain("Narrate them using you");
+         prompt.Should().Contain("The prisoner is a woman");
+         prompt.Should().NotContain("using her");
       }
 
       // M6: the beat directive must claim pacing authority explicitly, because the per-intent ESCALATION

@@ -5338,6 +5338,12 @@ namespace NpcMemoryService.Core.Prompts
          CaptiveAggressorKind who = context?.AggressorKind ?? CaptiveAggressorKind.Lead;
 
          sb.AppendLine("THE BEAT TO PERFORM THIS TURN — DO ONLY THIS, THEN STOP:");
+         // lpsalce/Gabriel 05/12/2026: the governing contract (prisoner = "you") sits early and the model drifted back
+         // to third person for the prisoner here, mid-paragraph. This one blunt line at the beat's own recency holds it.
+         sb.AppendLine("THE PRISONER IS \"you\" IN EVERY LINE YOU WRITE THIS BEAT, their body too (your mouth, your hands, "
+            + (prisonerIsFemale ? "your cunt" : "your cock")
+            + ", your arse, your skin). NEVER \"the prisoner\", \"he/she\", \"him/her\" or a name for them: those words are"
+            + " only ever for your men. Your own deeds and your men's stay third person.");
          // Audit M6(b): the per-intent ESCALATION paragraphs above predate this machine and still carry their
          // own tempo ("after 2-3 conversational exchanges, move"). Rather than dilute five blocks of
          // characterization, this one line settles which authority wins, and it sits here because this block
@@ -5367,9 +5373,9 @@ namespace NpcMemoryService.Core.Prompts
          // Whose aggression this is, and only relevant once the band joins in. Audit M5: these directives used to
          // hard-code a female prisoner ("using her", "TAKE HER"), so a MALE captive player was narrated with
          // the wrong sex throughout the scene the moment the band joined in. This block only ever describes
-         // the PLAYER (a companion-victim scene is excluded by ShouldAppendCaptiveStageDirective), so the
-         // player's own sex is the authority.
-         string them = prisonerIsFemale ? "her" : "him";
+         // the PLAYER (a companion-victim scene is excluded by ShouldAppendCaptiveStageDirective). The prisoner is
+         // narrated as "you" (Gabriel 05/12/2026, after lpsalce), so an act of the band on them is written "using you",
+         // never a gendered pronoun; prisonerIsFemale survives only to word the captors' own references correctly.
 
          switch (who)
          {
@@ -5396,18 +5402,18 @@ namespace NpcMemoryService.Core.Prompts
             case CaptiveAggressorKind.AnotherSingle:
                sb.AppendLine("IT IS NOT YOU ACTING NOW: at YOUR command, ANOTHER member of your band steps up and takes his");
                sb.AppendLine($"turn on the prisoner for HIS OWN pleasure, not merely to serve your dominance. Narrate him");
-               sb.AppendLine($"using {them} to satisfy himself while you watch, direct, or hold {them} down.");
+               sb.AppendLine("using you to satisfy himself while you watch, direct, or hold you down.");
 
                break;
             case CaptiveAggressorKind.GroupTogether:
-               sb.AppendLine($"AT YOUR COMMAND, THE REMAINING MEN TAKE {(prisonerIsFemale ? "HER" : "HIM")} TOGETHER NOW, all at once, for THEIR OWN");
-               sb.AppendLine($"pleasure. Narrate them using {them} to satisfy themselves (every opening, hands, mouths,");
+               sb.AppendLine("AT YOUR COMMAND, THE REMAINING MEN TAKE YOU TOGETHER NOW, all at once, for THEIR OWN");
+               sb.AppendLine("pleasure. Narrate them using you to satisfy themselves (every opening, hands, mouths,");
                sb.AppendLine("positions) at the same time while you watch or join in.");
 
                break;
          }
 
-         sb.AppendLine($"Match EVERY pronoun to the prisoner's actual sex: they are a {(prisonerIsFemale ? "woman" : "man")}.");
+         sb.AppendLine($"The prisoner is \"you\", never a gendered pronoun; match every OTHER pronoun (yours, your men's) to its owner's sex. The prisoner is a {(prisonerIsFemale ? "woman" : "man")}, yet in the narration appears only as \"you\".");
 
          if (context?.CaptiveAbuseTakesOnly == true)
          {
@@ -7517,7 +7523,7 @@ namespace NpcMemoryService.Core.Prompts
          }
          sb.AppendLine("  • [NARRATION] is a NEUTRAL narrator — NOT you, and never taking your side. Write it");
          sb.AppendLine("    in the third person, following the scene as a novel would: your character by name");
-         sb.AppendLine("    or \"he/she\", the prisoner by name or \"she/he\". The prisoner is \"you\" for what");
+         sb.AppendLine("    or \"he/she\". The PRISONER is NEVER a name and NEVER \"he/she\", \"him/her\" or \"the prisoner\": ALWAYS \"you\", for what");
          sb.AppendLine("    reaches them and for what their body endures — what is done to them, what they");
          sb.AppendLine("    see and hear, and above all what they PHYSICALLY FEEL: the pain, the strain, the");
          sb.AppendLine("    cold, the involuntary responses of a body this is being done to. Render those");
