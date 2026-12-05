@@ -7076,7 +7076,9 @@ namespace NpcMemoryService.Core.Prompts
                       || (context.CaptorKnowsPlayerName && !string.IsNullOrWhiteSpace(PlayerName));
          if (knows)
          {
-            string house = string.IsNullOrWhiteSpace(PlayerClanName) ? "" : " of " + PlayerClanName;
+            string house = string.IsNullOrWhiteSpace(PlayerClanName) || HouseInNamePolicy.NameCarriesHouse(PlayerName, PlayerClanName)
+               ? ""
+               : " of " + PlayerClanName;
             sb.AppendLine($"You know this prisoner: {PlayerName}{house} ({KindPhrase(PlayerIsFemale, context.PlayerKindNoun)}). "
                           + "You had their name before this, or they have given it to you, so use it and their house as you please.");
             if (!string.IsNullOrWhiteSpace(context.PlayerAppearance))
@@ -9608,7 +9610,11 @@ namespace NpcMemoryService.Core.Prompts
          else if (hasName)
             sb.AppendLine($"Name: {PlayerName} \u2014 address them by this name when it feels natural.");
          sb.AppendLine($"Gender: {(PlayerIsFemale ? "female" : "male")}");
-         if (hasClan)
+         // whiskeypatt (04/12/2026): a name that already ends with the house ("Drake Ashborne", clan "Ashborne") was
+         // doubled by the model into "Drake Ashborne Ashborne", then worse as it copied itself (HouseInNamePolicy).
+         if (hasClan && hasName && HouseInNamePolicy.NameCarriesHouse(PlayerName, PlayerClanName))
+            sb.AppendLine($"Clan: {PlayerClanName} (already the last word of their name: never repeat it after the name)");
+         else if (hasClan)
             sb.AppendLine($"Clan: {PlayerClanName}");
          if (hasAppearance)
          {
