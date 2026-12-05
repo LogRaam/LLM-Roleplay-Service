@@ -246,6 +246,12 @@ namespace NpcMemoryService.Core.Models
       public bool CaptiveNovelNarration { get; init; }
 
       /// <summary>
+      ///   How the captive scene is staged (Gabriel 05/12/2026): the opening framing, and for Blindfolded a scene-long
+      ///   rule that the prisoner sees nothing. None (the default) leaves the scene as it was.
+      /// </summary>
+      public CaptiveSceneSetup CaptiveSetup { get; init; }
+
+      /// <summary>
       ///   Opt-in: this captive beat is an ABUSE (<see cref="CaptiveSceneIntentRules.IsAbuse" />), so the captors
       ///   take their OWN pleasure from the prisoner and the prisoner's release is denied, never a treat given to
       ///   them. False: the stage directive says nothing either way (the default).

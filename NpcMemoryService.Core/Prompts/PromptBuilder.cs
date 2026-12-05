@@ -5344,6 +5344,10 @@ namespace NpcMemoryService.Core.Prompts
             + (prisonerIsFemale ? "your cunt" : "your cock")
             + ", your arse, your skin). NEVER \"the prisoner\", \"he/she\", \"him/her\" or a name for them: those words are"
             + " only ever for your men. Your own deeds and your men's stay third person.");
+         // Blindfold (Gabriel 05/12/2026): the governing contract sets it, but GLM 5.2 slipped back to describing faces and
+         // "you can see it now" mid-scene; this holds it at the beat's own recency, the same way the POV line above does.
+         if (context?.CaptiveSetup == CaptiveSceneSetup.Blindfolded)
+            sb.AppendLine("BLINDFOLDED THIS BEAT TOO: write NOTHING the prisoner could only SEE -- not a face, not a look, not firelight on anyone, never \"you see\" or \"you can see\". Only what they hear, smell, feel and taste.");
          // Audit M6(b): the per-intent ESCALATION paragraphs above predate this machine and still carry their
          // own tempo ("after 2-3 conversational exchanges, move"). Rather than dilute five blocks of
          // characterization, this one line settles which authority wins, and it sits here because this block
@@ -5444,6 +5448,22 @@ namespace NpcMemoryService.Core.Prompts
                sb.AppendLine("begin any physical act yet: this beat is the threat and the anticipation ONLY. One tight beat.");
                sb.AppendLine("Open with a FRESH first line drawn from THIS scene's specific setting and your own manner —");
                sb.AppendLine("never a generic, reused capture opener.");
+               switch (context?.CaptiveSetup ?? CaptiveSceneSetup.None)
+               {
+                  case CaptiveSceneSetup.Blindfolded:
+                     sb.AppendLine("THIS SCENE IS STAGED: they are blindfolded and bound and have not seen you. Open on that -- a voice out of");
+                     sb.AppendLine("the dark they cannot place, the sounds and smells of the band closing in, the not-knowing who or how many.");
+                     break;
+                  case CaptiveSceneSetup.AsleepAmbush:
+                     sb.AppendLine("THIS SCENE IS STAGED: they were ASLEEP in the cell, and you and your men have slipped in and woken them. Open");
+                     sb.AppendLine("on that -- a hand clamped over the mouth, a blade or a low whisper, the warning to stay QUIET so no guard");
+                     sb.AppendLine("hears, while you make plain what you came into the dark to take.");
+                     break;
+                  case CaptiveSceneSetup.PublicCircle:
+                     sb.AppendLine("THIS SCENE IS STAGED: they have been dragged before the whole gathered band, ringed by firelight and watching");
+                     sb.AppendLine("eyes. Open on that -- the closed circle, the crowd's appetite, nowhere to hide, their helplessness a spectacle.");
+                     break;
+               }
 
                break;
             case CaptiveSceneStage.RisingTension:
@@ -5488,7 +5508,8 @@ namespace NpcMemoryService.Core.Prompts
                sb.AppendLine("AFTERMATH ONLY: do NOT re-perform, replay, or continue the climactic act, and do NOT");
                sb.AppendLine("reuse its signature phrases or imagery. Start NOTHING new. This is where you DEGRADE them now that");
                sb.AppendLine("you are spent: leave them LOWER than you found them -- a sneer, a final insult, their used body");
-               sb.AppendLine("discarded, spit or a mark left on them, the room turning cold and businesslike. NOT tender: no gentle");
+               sb.AppendLine("discarded, spit or a mark left on them, the room turning cold and businesslike. The basest mark of all is to");
+               sb.AppendLine("PISS on them where they lie, claiming them as a dog claims its ground. NOT tender: no gentle");
                sb.AppendLine("settling, no soft afterglow, no comfort, no fond lingering. One beat, then stop; the prisoner is sent");
                sb.AppendLine("back after this. Do NOT emit end_conversation yet: the dismissal and removal to the cell");
                sb.AppendLine("are their OWN later beat, not this one.");
@@ -5506,6 +5527,14 @@ namespace NpcMemoryService.Core.Prompts
          // (a later instruction wins over the stage directive above). Gated off on the wind-down stages so it can
          // never restart a scene that is meant to close. Unset renders nothing, so a stock scene is unchanged.
          AppendCaptorAppetite(sb, context, stage);
+
+         // Gabriel 05/12/2026 (bench read): after the opening, the beats ran long on description. The intro sets the
+         // scene; from there, lead with what is SAID and DONE and keep description tight, so the scene keeps moving.
+         if (stage != CaptiveSceneStage.Intro)
+         {
+            sb.AppendLine("KEEP THE BEAT TIGHT: the scene is set now. Lead with speech and action -- what you say, what you do.");
+            sb.AppendLine("Hold description to a sentence or two in service of the act, never a long paragraph of it. Momentum over scenery.");
+         }
 
          // The watching band must stay ALIVE. On a non-shared beat the other captors only look on, and a silent
          // audience turns the scene into the lead's monologue -- the witness reactions had thinned to almost none
@@ -7506,6 +7535,14 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("VOICE & PERSPECTIVE (governs this whole scene):");
          sb.AppendLine("This is the PRISONER's story — the human player is the one living it, not you. Keep two voices");
          sb.AppendLine("strictly apart:");
+         if (context?.CaptiveSetup == CaptiveSceneSetup.Blindfolded)
+         {
+            sb.AppendLine("  • THE PRISONER IS BLINDFOLDED THE WHOLE SCENE: they see NOTHING, and will not here. Render ONLY what reaches");
+            sb.AppendLine("    them WITHOUT sight -- what they HEAR (voices, breath, footsteps, cloth, the others shifting), SMELL (sweat,");
+            sb.AppendLine("    leather, ale, a body leaning in), FEEL (a hand, the cold, the rope, what is done to them) and TASTE. Never");
+            sb.AppendLine("    say what they SEE, never describe how you or your men look to them, never a glance or a met gaze from them.");
+            sb.AppendLine("    The dark, and not knowing who touches them or what comes next, is itself the dread: use it.");
+         }
          if (novel)
          {
             // Gabriel 01/12/2026: "la narration [...] a la 3e personne plutot qu'a la premiere, sauf pour le joueur".
@@ -7944,7 +7981,11 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("for your OWN hard, full pleasure; his body is a tool for your peak, his own is nothing to you. If he");
             sb.AppendLine("spends inside you, TURN IT ON HIM: you have taken his seed and will keep what grows of it -- he will");
             sb.AppendLine("never be its father, never see the child, a theft he can never undo. Using him fully, and taking even");
-            sb.AppendLine("that from him, shames him far deeper than denial. And the basest marking of all, piss on them to claim them as nothing.");
+            sb.AppendLine("that from him, shames him far deeper than denial.");
+            sb.AppendLine("Your satisfaction is EITHER your own peak wrung from his body (riding his cock or his face until YOU finish,");
+            sb.AppendLine("careless of whether he does) OR his plain degradation for its own sake: grinding your arse over his mouth and");
+            sb.AppendLine("nose to foul and smother him, pissing on him to mark him as nothing, and worse. The basest marking of all is");
+            sb.AppendLine("the piss, claiming him as a dog claims its ground.");
          }
          else
          {
@@ -7952,6 +7993,8 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("force it into a mouth or throat, or penetrate a man's arse or a woman's cunt or arse; drag and");
             sb.AppendLine("smear it across their face and body; finish where it most degrades them -- spilling inside them,");
             sb.AppendLine("across their face, in their hair. And the basest marking of all, piss on them to claim them as nothing.");
+            sb.AppendLine("Name the taking aloud as you do it: a PUNISHMENT they have earned, or a REWARD owed to you for the trouble");
+            sb.AppendLine("of holding them -- what you are due for your patience -- never a kindness done for their sake.");
          }
 
          sb.AppendLine("Prefer these; draw on what THIS captor craves in the moment, never run the whole list at once.");
