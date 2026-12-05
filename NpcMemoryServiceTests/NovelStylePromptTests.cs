@@ -79,11 +79,49 @@ namespace NpcMemoryServiceTests
          string prompt = Build(true, new EncounterContext {LeanLevel = LeanPromptLevel.Lean}, female: true);
 
          prompt.Should().Contain("speech in double quotes, your own gestures in plain third-person prose, no asterisks");
-         prompt.Should().Contain("Brief gestures in plain third-person prose (never \"I\", no asterisks), speech in quotes:");
+         prompt.Should().Contain("Brief gestures in plain third-person prose (never \"I\", no asterisks), speech in quotes; the player is always \"you\" in them:");
          prompt.Should().Contain("\nShe sets down her cup and studies you a moment.");
          prompt.Should().NotContain("*She sets down her cup");
          prompt.Should().NotContain("*She glances away, toward the hearth.*");
       }
+
+      // STAKE: lpsalce (Nexus, 04/12/2026): "Now (Novel): Ulvirinja [...] holds it out to Freya. Wanted: [...] holds it out
+      // to you." Measured 05/12/2026 on the real prompt: the narration named the player, or made them "them" or "the pair",
+      // in some replies of both models tried; with this rule, none did.
+      [Test]
+      public void GIVEN_novel_style_WHEN_a_full_prompt_is_built_THEN_the_player_is_always_you_in_the_narration()
+      {
+         string prompt = Build(true, new EncounterContext {LeanLevel = LeanPromptLevel.Full});
+
+         prompt.Should().Contain("THE PLAYER IS ALWAYS \"YOU\" in your gestures and narration: never their name");
+         prompt.Should().Contain("never \"them\" or \"the pair\"");
+      }
+
+      // STAKE: lpsalce: companions reacting inside the reply "still use asterisks and refer to the player in the third
+      // person". Measured 05/12/2026: 6 of 6 witness lines starred (Grok 4.20), 5 of 6 (DeepSeek V4.1 Flash); taught this
+      // way, none of 12.
+      [Test]
+      public void GIVEN_novel_style_and_a_witness_WHEN_built_THEN_the_witness_reaction_is_taught_as_prose_with_the_player_as_you()
+      {
+         string prompt = Build(true, new EncounterContext {LeanLevel = LeanPromptLevel.Full, Witnesses = Witness()});
+
+         prompt.Should().Contain("text: a gesture as plain prose in the third person (the witness's name or \"he/she\", NO asterisks)");
+         prompt.Should().Contain("In a gesture the player is \"you\", never their name.");
+         prompt.Should().NotContain("text: a gesture/expression *in asterisks*");
+      }
+
+      // STAKE: a Roleplay player keeps the starred witness gesture they have always had: only Novel changes.
+      [Test]
+      public void GIVEN_roleplay_style_and_a_witness_WHEN_built_THEN_the_witness_reaction_keeps_its_asterisks()
+      {
+         string prompt = Build(false, new EncounterContext {LeanLevel = LeanPromptLevel.Full, Witnesses = Witness()});
+
+         prompt.Should().Contain("text: a gesture/expression *in asterisks*, OR a brief spoken line in quotes, OR both");
+         prompt.Should().NotContain("THE PLAYER IS ALWAYS");
+      }
+
+      private static IReadOnlyList<WitnessEntry> Witness()
+         => new List<WitnessEntry> {new() {Name = "Brynja", RelationToNpc = "the player's companion", IsPlayerCompanion = true}};
 
       // STAKE: the default is Roleplay; a player who never touched the setting must read exactly today's teaching.
       [Test]

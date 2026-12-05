@@ -109,7 +109,7 @@ namespace NpcMemoryService.Core.Prompts
          Section("appreciation_note", PromptZone.Prefix, (b, sb, s) => AppendAppreciationNote(sb, s.Context)),
          Section("standing_accords", PromptZone.Prefix, (b, sb, s) => AppendStandingAccords(sb, s.Context, s.Lean)),
          Section("player_letters", PromptZone.Prefix, (b, sb, s) => AppendPlayerLetters(sb, s.Npc, s.World.CurrentDay)),
-         Section("witnesses", PromptZone.Prefix, (b, sb, s) => AppendWitnesses(sb, s.Context, s.Lean)),
+         Section("witnesses", PromptZone.Prefix, (b, sb, s) => AppendWitnesses(sb, s.Context, s.Lean, b.NovelStyleApplies(s.Context))),
          Section("brought_captives", PromptZone.Prefix, (b, sb, s) => b.AppendBroughtCaptives(sb, s.Context, s.Lean)),
          Section("recruitment", PromptZone.Prefix, (b, sb, s) => AppendRecruitment(sb, s.Context)),
          Section("mercenary_offer", PromptZone.Prefix, (b, sb, s) => AppendMercenaryOffer(sb, s.Context)),

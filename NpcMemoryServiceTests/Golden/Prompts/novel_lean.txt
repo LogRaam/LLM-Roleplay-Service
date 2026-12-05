@@ -126,7 +126,7 @@ DIALOGUE STYLE:
   or expressing strong emotion. Take your time when the moment warrants it.
 - Brief one or two sentences only for trivial confirmations or quick questions.
 
-Brief gestures in plain third-person prose (never "I", no asterisks), speech in quotes:
+Brief gestures in plain third-person prose (never "I", no asterisks), speech in quotes; the player is always "you" in them:
   He glances away, toward the hearth.
   "That is a question for another day."
 Use them sparingly — they should serve the moment, not slow it down.

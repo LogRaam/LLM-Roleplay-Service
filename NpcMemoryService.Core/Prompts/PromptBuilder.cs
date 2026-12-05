@@ -5878,7 +5878,7 @@ namespace NpcMemoryService.Core.Prompts
       ///   player has requested a private audience, instructs the NPC to decide and
       ///   signal acceptance or refusal via <c>[ACTION] type: request_privacy</c>.
       /// </summary>
-      private static void AppendWitnesses(StringBuilder sb, EncounterContext? context, LeanPromptLevel lean)
+      private static void AppendWitnesses(StringBuilder sb, EncounterContext? context, LeanPromptLevel lean, bool novel = false)
       {
          if (context?.Witnesses == null || context.Witnesses.Count == 0) return;
 
@@ -5985,7 +5985,12 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("When a witness reacts visibly, emit one block per reacting witness:");
             sb.AppendLine("[WITNESS_REACTION]");
             sb.AppendLine("name: WitnessName (exactly as listed above)");
-            sb.AppendLine("text: a gesture/expression *in asterisks*, OR a brief spoken line in quotes, OR both");
+            // lpsalce (Nexus, 04/12/2026): in the novel style, companions reacting inside the reply "still use asterisks and
+            // refer to the player in the third person". Measured 05/12: 6 of 6 witness lines starred (Grok 4.20), 5 of 6
+            // (DeepSeek V4.1 Flash), because this line taught asterisks whatever the style.
+            sb.AppendLine(novel
+               ? "text: a gesture as plain prose in the third person (the witness's name or \"he/she\", NO asterisks), OR a brief spoken line in quotes, OR both. In a gesture the player is \"you\", never their name."
+               : "text: a gesture/expression *in asterisks*, OR a brief spoken line in quotes, OR both");
             sb.AppendLine("[/WITNESS_REACTION]");
             sb.AppendLine("Each witness reacts TRUE TO THEIR OWN CHARACTER (see their descriptor above):");
             sb.AppendLine("an aloof witness stays guarded and terse; a warm one is openly expressive;");
@@ -8470,7 +8475,7 @@ namespace NpcMemoryService.Core.Prompts
          bool novel = NovelStyleApplies(context);
          if (novel)
             sb.AppendLine(context?.LeanLevel == LeanPromptLevel.Lean
-               ? "Brief gestures in plain third-person prose (never \"I\", no asterisks), speech in quotes:"
+               ? "Brief gestures in plain third-person prose (never \"I\", no asterisks), speech in quotes; the player is always \"you\" in them:"
                : "You may weave brief gestures into your dialogue, as plain third-person prose, when they add color:");
          else
             sb.AppendLine(context?.LeanLevel == LeanPromptLevel.Lean
@@ -8551,6 +8556,12 @@ namespace NpcMemoryService.Core.Prompts
                ? "    She rises abruptly, worry crossing her face. \"Speak. You are frightening me.\""
                : "    He rises abruptly, worry crossing his face. \"Speak. You are frightening me.\"");
             sb.AppendLine("- Write only YOUR character: never the player's words, thoughts or actions. They write their own.");
+            // lpsalce (Nexus, 04/12/2026): "Now (Novel): Ulvirinja [...] holds it out to Freya. Wanted: [...] holds it out to
+            // you." Nothing forbade naming the player; measured 05/12, the narration named them or made them "them", "the
+            // pair", "the stranger" in some replies of every model tried.
+            sb.AppendLine("- THE PLAYER IS ALWAYS \"YOU\" in your gestures and narration: never their name, never \"he\" or");
+            sb.AppendLine("  \"she\", never \"the stranger\" or \"the traveller\". The player with others is \"the two of you\" or");
+            sb.AppendLine("  \"you and\" a name, never \"them\" or \"the pair\". Everyone else stays in the third person.");
          }
          else
          {
