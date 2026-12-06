@@ -728,3 +728,8 @@ ACTION CHECKLIST, BEFORE YOU FINISH THIS REPLY:
 ===== BoundToTable ===== (same as None)
 ===== DarkCell ===== (same as None)
 ===== GamblingStake ===== (same as None)
+===== ChiefsLesson ===== (same as None)
+===== ColdOpen ===== (same as None)
+===== MarkingRitual ===== (same as None)
+===== Suspended ===== (same as None)
+===== ForcedOnCompanion ===== (same as None)

@@ -5350,6 +5350,8 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("NO SIGHT THIS BEAT TOO: write NOTHING the prisoner could only SEE -- not a face, not a look, not firelight on anyone, never \"you see\" or \"you can see\". Only what they hear, smell, feel and taste.");
          if (context?.CaptiveSetup == CaptiveSceneSetup.BoundToTable)
             sb.AppendLine("BOUND TO THE TABLE THIS BEAT TOO: they stay bent face-down over it, wrists and ankles tied, unable to rise, turn, or see behind them. Act on them in that fixed position.");
+         if (context?.CaptiveSetup == CaptiveSceneSetup.Suspended)
+            sb.AppendLine("STRUNG UP THIS BEAT TOO: they stay hung by the wrists, arms overhead, weight on the shoulders, unable to lower their arms or cover themselves. Act on them in that fixed position.");
          // Audit M6(b): the per-intent ESCALATION paragraphs above predate this machine and still carry their
          // own tempo ("after 2-3 conversational exchanges, move"). Rather than dilute five blocks of
          // characterization, this one line settles which authority wins, and it sits here because this block
@@ -5476,6 +5478,28 @@ namespace NpcMemoryService.Core.Prompts
                   case CaptiveSceneSetup.GamblingStake:
                      sb.AppendLine("THIS SCENE IS STAGED: they were wagered and LOST at dice among the band. Open on that -- the winner claiming his");
                      sb.AppendLine("prize, the others grudging him the first turn and pressing for theirs, the prisoner a thing played for.");
+                     break;
+                  case CaptiveSceneSetup.ChiefsLesson:
+                     sb.AppendLine("THIS SCENE IS STAGED: you mean to use the prisoner before your OWN men, to show them what you are and what a");
+                     sb.AppendLine("lord is worth in your hands. Open on that -- a lesson for the band as much as for the prisoner, your authority");
+                     sb.AppendLine("the real subject, the prisoner the proof of it.");
+                     break;
+                  case CaptiveSceneSetup.ColdOpen:
+                     sb.AppendLine("THIS SCENE IS STAGED: there is no band here, only you. Open quiet and unhurried -- methodical, transactional, the");
+                     sb.AppendLine("dread of a calm voice and no witnesses rather than a crowd's appetite. Take your time; no one is watching but you.");
+                     break;
+                  case CaptiveSceneSetup.MarkingRitual:
+                     sb.AppendLine("THIS SCENE IS STAGED: you are CLAIMING the prisoner as property -- a collar, a brand, a mark set on them to say");
+                     sb.AppendLine("they are yours. Open on that cold possessive rite, the marking itself the point, their person signed over to you.");
+                     break;
+                  case CaptiveSceneSetup.Suspended:
+                     sb.AppendLine("THIS SCENE IS STAGED: they hang by the wrists, arms drawn above the head, their weight on their shoulders, feet");
+                     sb.AppendLine("barely on the ground. Open on that -- the strain already in their arms, how open and unable to cover themselves they are.");
+                     break;
+                  case CaptiveSceneSetup.ForcedOnCompanion:
+                     sb.AppendLine("THIS SCENE IS STAGED: their bound COMPANION is here too, at your mercy. You mean to make the PRISONER act against");
+                     sb.AppendLine("that companion. Open on that bind -- name the choice you are forcing, the companion's fear, what you will do yourself");
+                     sb.AppendLine("if the prisoner refuses.");
                      break;
                }
 
@@ -7564,6 +7588,19 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("    below the waist, bent over the edge. They cannot rise, turn, close their legs, or see behind them, where the");
             sb.AppendLine("    band waits its turn. Narrate from that fixed, helpless position -- the wood against them, the strain, hands");
             sb.AppendLine("    arriving from behind where they cannot see. They are not moved from it until the scene ends.");
+         }
+         if (context?.CaptiveSetup == CaptiveSceneSetup.Suspended)
+         {
+            sb.AppendLine("  • THE PRISONER HANGS BY THE WRISTS THE WHOLE SCENE: arms drawn above the head, their weight on their shoulders,");
+            sb.AppendLine("    feet barely to the ground. They cannot lower their arms, cover themselves, or move away. Narrate from that");
+            sb.AppendLine("    strung-up, exposed position -- the pull in the shoulders, the helplessness of hands that cannot reach.");
+         }
+         if (context?.CaptiveSetup == CaptiveSceneSetup.ForcedOnCompanion)
+         {
+            sb.AppendLine("  • YOUR AIM THIS WHOLE SCENE: the prisoner's bound companion is here, and you mean to force the PRISONER to use or");
+            sb.AppendLine("    hurt them. Put the demand and the stakes -- do it, or you and your men will, and crueler -- and savour the bind");
+            sb.AppendLine("    of harming the one they care for. The companion may plead, flinch, or steel themselves. But the player's own");
+            sb.AppendLine("    hands are the player's: NEVER narrate what the prisoner DOES to the companion. You present the choice; they make it.");
          }
          if (novel)
          {

@@ -36,6 +36,28 @@ namespace NpcMemoryService.Core.Models
       DarkCell,
 
       /// <summary>The prisoner was lost at dice among the band; the winner claims the first turn, the others grumble for theirs.</summary>
-      GamblingStake
+      GamblingStake,
+
+      /// <summary>The chief uses the prisoner before her own men, to assert her authority: "this is what we do to a lord".</summary>
+      ChiefsLesson,
+
+      /// <summary>A lone captor, no band: methodical, unhurried, transactional. The dread of quiet rather than of a crowd.</summary>
+      ColdOpen,
+
+      /// <summary>The prisoner is being CLAIMED as property, marked with a collar or a brand: a cold possessive ritual.</summary>
+      MarkingRitual,
+
+      /// <summary>
+      ///   The prisoner is suspended by the wrists, arms drawn above the head, the weight on them, feet barely on the
+      ///   ground. A scene-long position: they cannot lower their arms, cover themselves, or move away.
+      /// </summary>
+      Suspended,
+
+      /// <summary>
+      ///   The prisoner is taken WITH a bonded companion who is also captive; the captor's aim is to COERCE the player
+      ///   into using or hurting the companion. Needs a companion present. The demand and the companion's reaction are
+      ///   played; whether the player complies is the player's own choice (the scene never narrates what the player does).
+      /// </summary>
+      ForcedOnCompanion
    }
 }
