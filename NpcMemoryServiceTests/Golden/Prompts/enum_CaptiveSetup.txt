@@ -725,3 +725,6 @@ ACTION CHECKLIST, BEFORE YOU FINISH THIS REPLY:
 ===== PublicCircle ===== (same as None)
 ===== Blindfolded ===== (same as None)
 ===== AsleepAmbush ===== (same as None)
+===== BoundToTable ===== (same as None)
+===== DarkCell ===== (same as None)
+===== GamblingStake ===== (same as None)

@@ -21,6 +21,21 @@ namespace NpcMemoryService.Core.Models
       Blindfolded,
 
       /// <summary>The prisoner was asleep; the captors slipped into the cell and woke him, warning him to keep quiet.</summary>
-      AsleepAmbush
+      AsleepAmbush,
+
+      /// <summary>
+      ///   The prisoner is bound face-down over a table, wrists and ankles lashed to the legs, stripped below the waist,
+      ///   the band waiting their turn behind him. A scene-long fixed position; he cannot rise, turn, or see behind him.
+      /// </summary>
+      BoundToTable,
+
+      /// <summary>
+      ///   A pitch-dark cell: the prisoner sees nothing, not by a blindfold but by the dark. Same scene-long no-sight rule
+      ///   as Blindfolded (everything by sound, smell, touch), diegetically.
+      /// </summary>
+      DarkCell,
+
+      /// <summary>The prisoner was lost at dice among the band; the winner claims the first turn, the others grumble for theirs.</summary>
+      GamblingStake
    }
 }

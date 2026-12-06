@@ -5344,10 +5344,12 @@ namespace NpcMemoryService.Core.Prompts
             + (prisonerIsFemale ? "your cunt" : "your cock")
             + ", your arse, your skin). NEVER \"the prisoner\", \"he/she\", \"him/her\" or a name for them: those words are"
             + " only ever for your men. Your own deeds and your men's stay third person.");
-         // Blindfold (Gabriel 05/12/2026): the governing contract sets it, but GLM 5.2 slipped back to describing faces and
-         // "you can see it now" mid-scene; this holds it at the beat's own recency, the same way the POV line above does.
-         if (context?.CaptiveSetup == CaptiveSceneSetup.Blindfolded)
-            sb.AppendLine("BLINDFOLDED THIS BEAT TOO: write NOTHING the prisoner could only SEE -- not a face, not a look, not firelight on anyone, never \"you see\" or \"you can see\". Only what they hear, smell, feel and taste.");
+         // No-sight setups (Gabriel 05/12/2026): the governing contract sets it, but GLM 5.2 slipped back to describing
+         // faces and "you can see it now" mid-scene; this holds it at the beat's own recency, like the POV line above.
+         if (context?.CaptiveSetup is CaptiveSceneSetup.Blindfolded or CaptiveSceneSetup.DarkCell)
+            sb.AppendLine("NO SIGHT THIS BEAT TOO: write NOTHING the prisoner could only SEE -- not a face, not a look, not firelight on anyone, never \"you see\" or \"you can see\". Only what they hear, smell, feel and taste.");
+         if (context?.CaptiveSetup == CaptiveSceneSetup.BoundToTable)
+            sb.AppendLine("BOUND TO THE TABLE THIS BEAT TOO: they stay bent face-down over it, wrists and ankles tied, unable to rise, turn, or see behind them. Act on them in that fixed position.");
          // Audit M6(b): the per-intent ESCALATION paragraphs above predate this machine and still carry their
          // own tempo ("after 2-3 conversational exchanges, move"). Rather than dilute five blocks of
          // characterization, this one line settles which authority wins, and it sits here because this block
@@ -5462,6 +5464,18 @@ namespace NpcMemoryService.Core.Prompts
                   case CaptiveSceneSetup.PublicCircle:
                      sb.AppendLine("THIS SCENE IS STAGED: they have been dragged before the whole gathered band, ringed by firelight and watching");
                      sb.AppendLine("eyes. Open on that -- the closed circle, the crowd's appetite, nowhere to hide, their helplessness a spectacle.");
+                     break;
+                  case CaptiveSceneSetup.BoundToTable:
+                     sb.AppendLine("THIS SCENE IS STAGED: they are already bound face-down over a table, wrists and ankles to its legs, stripped below");
+                     sb.AppendLine("the waist, the band lined up behind them. Open on that -- the helpless position, the cold air, the waiting turns.");
+                     break;
+                  case CaptiveSceneSetup.DarkCell:
+                     sb.AppendLine("THIS SCENE IS STAGED: the cell is pitch dark and they see nothing. Open on that -- a voice in the black, the scrape");
+                     sb.AppendLine("of the door, bodies they hear and smell but cannot see, the dread of not knowing who has come or how many.");
+                     break;
+                  case CaptiveSceneSetup.GamblingStake:
+                     sb.AppendLine("THIS SCENE IS STAGED: they were wagered and LOST at dice among the band. Open on that -- the winner claiming his");
+                     sb.AppendLine("prize, the others grudging him the first turn and pressing for theirs, the prisoner a thing played for.");
                      break;
                }
 
@@ -7535,13 +7549,21 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("VOICE & PERSPECTIVE (governs this whole scene):");
          sb.AppendLine("This is the PRISONER's story — the human player is the one living it, not you. Keep two voices");
          sb.AppendLine("strictly apart:");
-         if (context?.CaptiveSetup == CaptiveSceneSetup.Blindfolded)
+         if (context?.CaptiveSetup is CaptiveSceneSetup.Blindfolded or CaptiveSceneSetup.DarkCell)
          {
-            sb.AppendLine("  • THE PRISONER IS BLINDFOLDED THE WHOLE SCENE: they see NOTHING, and will not here. Render ONLY what reaches");
-            sb.AppendLine("    them WITHOUT sight -- what they HEAR (voices, breath, footsteps, cloth, the others shifting), SMELL (sweat,");
-            sb.AppendLine("    leather, ale, a body leaning in), FEEL (a hand, the cold, the rope, what is done to them) and TASTE. Never");
-            sb.AppendLine("    say what they SEE, never describe how you or your men look to them, never a glance or a met gaze from them.");
-            sb.AppendLine("    The dark, and not knowing who touches them or what comes next, is itself the dread: use it.");
+            string why = context?.CaptiveSetup == CaptiveSceneSetup.DarkCell ? "the cell is pitch dark" : "they are blindfolded";
+            sb.AppendLine($"  • THE PRISONER SEES NOTHING THE WHOLE SCENE ({why}): render ONLY what reaches them WITHOUT sight -- what");
+            sb.AppendLine("    they HEAR (voices, breath, footsteps, cloth, the others shifting), SMELL (sweat, leather, ale, a body leaning");
+            sb.AppendLine("    in), FEEL (a hand, the cold, the rope, what is done to them) and TASTE. Never say what they SEE, never");
+            sb.AppendLine("    describe how you or your men look to them, never a glance or a met gaze from them. The dark, and not");
+            sb.AppendLine("    knowing who touches them or what comes next, is itself the dread: use it.");
+         }
+         if (context?.CaptiveSetup == CaptiveSceneSetup.BoundToTable)
+         {
+            sb.AppendLine("  • THE PRISONER IS BOUND FACE-DOWN OVER A TABLE THE WHOLE SCENE: wrists and ankles lashed to its legs, stripped");
+            sb.AppendLine("    below the waist, bent over the edge. They cannot rise, turn, close their legs, or see behind them, where the");
+            sb.AppendLine("    band waits its turn. Narrate from that fixed, helpless position -- the wood against them, the strain, hands");
+            sb.AppendLine("    arriving from behind where they cannot see. They are not moved from it until the scene ends.");
          }
          if (novel)
          {
