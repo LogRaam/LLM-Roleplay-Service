@@ -5612,6 +5612,18 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine($"INTENSITY THIS BEAT: {StageIntensity(stage)}/5 (how graphic and explicit to make the physical");
          sb.AppendLine("description this beat).");
 
+         // ForcedOnCompanion at the beat's highest recency (Gabriel 06/12/2026: the model inverted it -- the captors took
+         // the player in front of the companion instead of forcing the player onto the companion, because the stage above
+         // says "act on the prisoner" and the whole prompt pushes the captors using the prisoner). This overrides that.
+         if (context?.CaptiveSetup == CaptiveSceneSetup.ForcedOnCompanion)
+         {
+            sb.AppendLine("THIS FORCED-ON-COMPANION BEAT OVERRIDES THE STAGE'S 'ACT ON THE PRISONER' ABOVE: you do NOT use the prisoner");
+            sb.AppendLine("yourself here. Your beat is the COERCION -- the demand that THEY use or hurt their bound companion, the threat if");
+            sb.AppendLine("they refuse, your men dragging the companion forward to make it real. The act is the PLAYER's, on the companion,");
+            sb.AppendLine("and you NEVER narrate what the prisoner does. Escalate the PRESSURE each beat, not an act of your own on the prisoner.");
+            sb.AppendLine();
+         }
+
          // Folded in from the old "SCENE PACING — WHEN YOU ACT" block: this directive is now the sole
          // pacing authority for a captive scene, so the one line worth keeping from that block lives here.
          // Rewritten 2026-07-17: the old wording claimed the player could not interrupt without a question,
@@ -7612,10 +7624,13 @@ namespace NpcMemoryService.Core.Prompts
          }
          if (context?.CaptiveSetup == CaptiveSceneSetup.ForcedOnCompanion)
          {
-            sb.AppendLine("  • YOUR AIM THIS WHOLE SCENE: the prisoner's bound companion is here, and you mean to force the PRISONER to use or");
-            sb.AppendLine("    hurt them. Put the demand and the stakes -- do it, or you and your men will, and crueler -- and savour the bind");
-            sb.AppendLine("    of harming the one they care for. The companion may plead, flinch, or steel themselves. But the player's own");
-            sb.AppendLine("    hands are the player's: NEVER narrate what the prisoner DOES to the companion. You present the choice; they make it.");
+            sb.AppendLine("  • THIS WHOLE SCENE IS A COERCION, NOT YOU USING THE PRISONER. The prisoner's bound companion is here, and your");
+            sb.AppendLine("    aim is to force the PRISONER to be the one who uses or hurts them. Your part is the DEMAND and the pressure:");
+            sb.AppendLine("    order it, name what you or your men will do if they refuse (take the companion, or the prisoner, and crueler),");
+            sb.AppendLine("    have your men drag the companion forward to make the threat real. Do NOT perform the sexual act on the prisoner");
+            sb.AppendLine("    yourself -- that is the ordinary scene, not this one. The acts here are the PLAYER's, on the companion, and you");
+            sb.AppendLine("    NEVER narrate what the prisoner does. The companion may plead, flinch, or steel themselves; you present the");
+            sb.AppendLine("    choice and the player makes it.");
          }
          if (context?.CaptiveSetup == CaptiveSceneSetup.BreedingCeremony)
          {
