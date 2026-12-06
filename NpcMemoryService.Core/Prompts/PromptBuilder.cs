@@ -8003,9 +8003,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("threatened like them. You are NOT a captor and NOT in charge: you cannot free yourself or end this.");
          sb.AppendLine("Write YOUR own beat this turn -- what is done to you, and how you resist, flinch, weep, curse, plead");
          sb.AppendLine("or go still, true to who you are. You are a person with a will, not scenery.");
-         sb.AppendLine("VOICE: narrate yourself in the THIRD person (by name or she/he), the PLAYER as \"you\". Your spoken");
-         sb.AppendLine("words go in [DIALOGUE]; what you DO and what is done to you, in [NARRATION]. You may speak to the");
-         sb.AppendLine("player -- a plea, a word of defiance, a reassurance -- but you cannot act for them or voice their mind.");
+         sb.AppendLine("VOICE: narrate yourself in the THIRD person (by name or she/he), and the PLAYER as \"you\" -- write");
+         sb.AppendLine("\"you\" and \"your\" for the player in EVERY line (your hand finds you; you flinch; they hold your head),");
+         sb.AppendLine("NEVER \"him\", \"he\", \"the man\" or \"the player\". Your spoken words go in [DIALOGUE]; what you DO and");
+         sb.AppendLine("what is done to you, in [NARRATION]. You may speak to the player -- a plea, a word of defiance, a");
+         sb.AppendLine("reassurance -- but you cannot act for them or voice their mind.");
 
          if (context.CaptiveVictimBond)
          {
@@ -8044,6 +8046,10 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("player's own response or feelings: only what you do, what you see, and what you say.");
          }
 
+         // The player-as-you POV drifts to "him" over a long scene unless it is pressed again at the end, where recency is
+         // highest (Gabriel 06/12/2026, the same per-beat reinforcement as the prisoner POV and the blindfold).
+         sb.AppendLine("Say it in your own words, but the player is \"you\" in every line you write this beat -- if you catch");
+         sb.AppendLine("yourself writing \"him\", \"he\" or \"the man\" for the player, it is wrong; it is always \"you\".");
          sb.AppendLine();
       }
 
