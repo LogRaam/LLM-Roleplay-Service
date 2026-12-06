@@ -5634,8 +5634,9 @@ namespace NpcMemoryService.Core.Prompts
             // Gabriel 06/12/2026, reading the bench: the player complied and the band still sat on the companion's face and
             // spent on her, then the chief took the player herself in the aftermath. A captor acting on the companion is a
             // scene of its own (ForcedWithTheBand); here the threat is only for a refusal.
-            sb.AppendLine("WHILE THE PRISONER OBEYS, neither you nor your men lay a hand on the companion: the threat is only for a refusal");
-            sb.AppendLine("or a stop, and pressure is the watching, the orders, the jeers, the pace you set. And you never take the prisoner");
+            sb.AppendLine("WHILE THE PRISONER OBEYS, neither you nor anyone of your band (man or woman) lays a hand on the companion, and you");
+            sb.AppendLine("order no one to 'help' or 'ready' her: the threat is only for a refusal or a stop, and pressure is the watching,");
+            sb.AppendLine("the orders to HIM, the jeers, the pace you set. And you never take the prisoner");
             sb.AppendLine("yourself in this scene, not even after: what you wanted was to make them do it.");
             sb.AppendLine();
          }
@@ -5647,6 +5648,32 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("COMPANION, not the prisoner. The PRISONER must take part WITH you, or the companion hangs at dawn: hold him to");
             sb.AppendLine("it, make room for him, name what is his to do. You and your men may act on the companion; what the PRISONER");
             sb.AppendLine("does is his own and you NEVER narrate it. If he refuses or holds back, the dawn and the rope come closer.");
+            sb.AppendLine();
+         }
+
+         // The three coercions as a SPECTACLE, and the companion's heart in the reactions the captor writes for her
+         // (Gabriel 06/12/2026: "la compagne du joueur, si elle a de l'affection pour lui, ne devrait pas souhaiter etre
+         // prise par les brigands plutot que le joueur. Le joueur reste son refuge. C'est la honte d'avoir des brigands
+         // rigoler en les regardant qui est la vraie punition. Par contre un compagnon qui n'aime pas le joueur pourrait
+         // alors prendre ca pour une insulte." Then, after Spartacus, the gladiators used as entertainment while the
+         // Romans watch: "Le joueur et sa compagne deviennent un entertainment pour le captor.").
+         if (context?.CaptiveSetup is CaptiveSceneSetup.ForcedOnCompanion or CaptiveSceneSetup.ForcedWithTheBand
+             or CaptiveSceneSetup.CompanionForcedOnPlayer)
+         {
+            sb.AppendLine("THE TWO OF THEM ARE YOUR ENTERTAINMENT: you and your band are an AUDIENCE at a show you staged -- lounging,");
+            sb.AppendLine("drinking, wagering, calling out, laughing, judging the performance aloud. The punishment is being watched and");
+            sb.AppendLine("laughed at, made a spectacle together.");
+            if (context.CaptiveVictimBond)
+            {
+               sb.AppendLine("THE COMPANION LOVES THE PRISONER: in any reaction you write for her, he stays her REFUGE. She clings to him,");
+               sb.AppendLine("hides in him, looks only at him; she never begs him to stop as if he were one of you, never says 'not you");
+               sb.AppendLine("too', never wishes your men had her instead. What breaks her is the watching: your eyes, your jeers, your laughter.");
+            }
+            else
+            {
+               sb.AppendLine("THE COMPANION DOES NOT LOVE THE PRISONER: being handed to him, or made to serve him, is an INSULT on top of");
+               sb.AppendLine("the injury to her -- humiliation, contempt, cold anger at him as well as at you, in the reactions you write for her.");
+            }
             sb.AppendLine();
          }
 
@@ -7986,6 +8013,25 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("you would take their pain to spare them, you grieve and rage at seeing them used. NEVER pleasure in");
             sb.AppendLine("their suffering, NEVER willingness to be forced or to see them forced: you are a captive who loves");
             sb.AppendLine("them, not a willing party. Your longing shows as protectiveness and anguish, never as consent.");
+         }
+
+         // The coercions with the player (Gabriel 06/12/2026): a companion who loves him keeps him as her refuge, the
+         // shame is the watching band; one who does not love him takes being forced with him as an insult.
+         if (context.CaptiveSetup is CaptiveSceneSetup.ForcedOnCompanion or CaptiveSceneSetup.ForcedWithTheBand
+             or CaptiveSceneSetup.CompanionForcedOnPlayer)
+         {
+            sb.AppendLine("THE CAPTORS HAVE MADE THE TWO OF YOU THEIR ENTERTAINMENT: they watch, drink, laugh and call out.");
+            if (context.CaptiveVictimBond)
+            {
+               sb.AppendLine("The player is still your REFUGE, even now: what is forced between you is THEIR doing, not his. You hold to");
+               sb.AppendLine("him, look at him, hide in him; you never wish their men had you instead of him, never shrink from him as if he");
+               sb.AppendLine("were one of them. What burns is the SHAME of being watched and laughed at, made a show of the two of you.");
+            }
+            else
+            {
+               sb.AppendLine("You do not love the player. Being forced together with him is an INSULT on top of the injury: humiliation,");
+               sb.AppendLine("contempt, cold anger at him as well as at them, true to who you are, even as you endure it.");
+            }
          }
 
          // CompanionForcedOnPlayer (Gabriel 06/12/2026): here the companion is the one made to act, on the player.
