@@ -61,6 +61,8 @@ namespace NpcMemoryService.Core.Knowledge
             // news on that day; told then as what he last heard, at the reach his station had.
             if (bearer.IsCutOff && !bearer.NewsStoppedOnCaptureDay) return KnowledgeDepth.None;
 
+            // A ruler keeps the widest net of all (CatWithFourEyes, Discord 04/12/2026; Gabriel 06/12/2026: "go").
+            if (bearer.IsRuler) return KnowledgeDepth.Deep;
             if (bearer.IsLord || bearer.OwnHouseIsPlayerHouse) return KnowledgeDepth.Knowing;
             if (bearer.IsNotable) return KnowledgeDepth.Ordinary;
 
@@ -85,7 +87,7 @@ namespace NpcMemoryService.Core.Knowledge
             if (depth == KnowledgeDepth.None) return;
 
             bool fromBeforeTheCell = context.Bearer?.IsCutOff == true;
-            AppendHeadline(sb, news.Headline, lean, fromBeforeTheCell);
+            AppendHeadline(sb, news.Headline, lean, fromBeforeTheCell, OfStanding(context.Bearer));
             AppendTidings(sb, Reaching(news.Tidings, depth, lean), lean, fromBeforeTheCell);
         }
 
@@ -101,7 +103,8 @@ namespace NpcMemoryService.Core.Knowledge
             int room = depth switch {
                 KnowledgeDepth.Slight => 1,
                 KnowledgeDepth.Ordinary => 3,
-                _ => 5
+                KnowledgeDepth.Knowing => 5,
+                _ => 7
             };
 
             // A BOUNDED ALLOWANCE in Compact, and it is a budget rule rather than a depth rule - a lord's
@@ -129,7 +132,15 @@ namespace NpcMemoryService.Core.Knowledge
         ///   The great news, which reaches everyone. Kept word for word from the block it replaces, because
         ///   this prose has been tuned in play and the migration was meant to move it, not rewrite it.
         /// </summary>
-        private static void AppendHeadline(StringBuilder sb, string? headline, bool lean, bool fromBeforeTheCell)
+        /// <summary>
+        ///   Someone whose business the realm's great news is: a ruler, a lord, the player's own house. Everyone else hears it
+        ///   too, and does not open on it: "both titled noble and town artisan care about similar things as first topics in
+        ///   talks" (CatWithFourEyes, Discord, 04/12/2026).
+        /// </summary>
+        private static bool OfStanding(KnowledgeBearer? bearer)
+            => bearer != null && (bearer.IsRuler || bearer.IsLord || bearer.OwnHouseIsPlayerHouse);
+
+        private static void AppendHeadline(StringBuilder sb, string? headline, bool lean, bool fromBeforeTheCell, bool ofStanding)
         {
             if (string.IsNullOrWhiteSpace(headline)) return;
 
@@ -146,10 +157,16 @@ namespace NpcMemoryService.Core.Knowledge
             sb.AppendLine("THE TALK OF ALL THE REALM:");
             sb.AppendLine(headline);
 
-            if (!lean)
+            if (!lean && ofStanding)
             {
                 sb.AppendLine("This is the great news of the moment — you may bring it up as the weighty matter it is,");
                 sb.AppendLine("as anyone of standing would, with your own reading of what it means.");
+            }
+            else if (!lean)
+            {
+                sb.AppendLine("This is the great news of the moment, and you have heard it as everyone has; it is the");
+                sb.AppendLine("business of lords, so you do not open on it yourself: you speak of it when it touches you or");
+                sb.AppendLine("when the talk turns to it, with your own reading of what it means.");
             }
 
             sb.AppendLine();

@@ -45,6 +45,7 @@ namespace NpcMemoryServiceTests
       private static readonly RealmNewsPack Pack = new();
 
       private static KnowledgeBearer Lord() => new() {IsLord = true, HasHouse = true};
+      private static KnowledgeBearer Ruler() => new() {IsRuler = true, IsLord = true, HasHouse = true};
       private static KnowledgeBearer Headman() => new() {IsNotable = true, HoldsASeat = true};
       private static KnowledgeBearer Villager() => new();
 
@@ -185,6 +186,27 @@ namespace NpcMemoryServiceTests
          Pack.DepthFor(Headman()).Should().Be(KnowledgeDepth.Ordinary);
          Pack.DepthFor(Villager()).Should().Be(KnowledgeDepth.Slight);
          Pack.DepthFor(null).Should().Be(KnowledgeDepth.None);
+      }
+
+      // THE REPORT (CatWithFourEyes, Discord, 04/12/2026): rulers have "full access to things happening in the world - they
+      // have intelligence networks and know about things more". A ruler hears more than a lord.
+      [Test]
+      public void GIVEN_the_same_world_WHEN_a_ruler_and_a_lord_are_asked_THEN_the_ruler_has_heard_more()
+      {
+         Pack.DepthFor(Ruler()).Should().Be(KnowledgeDepth.Deep);
+         Items(Render(Ruler())).Should().BeGreaterThan(Items(Render(Lord())));
+      }
+
+      // THE REPORT: "both titled noble and town artisan care about similar things as first topics in talks". A headman
+      // hears that the realm went to war as surely as a lord, and is no longer invited to open on it.
+      [Test]
+      public void GIVEN_a_war_declared_WHEN_a_lord_or_a_headman_is_asked_THEN_only_the_lord_is_invited_to_raise_it()
+      {
+         Render(Lord()).Should().Contain("you may bring it up as the weighty matter it is");
+         string headman = Render(Headman());
+         headman.Should().Contain("Vlandia has declared war on Sturgia.");
+         headman.Should().NotContain("you may bring it up");
+         headman.Should().Contain("you do not open on it yourself");
       }
 
       // A companion of the player's house hears as a lord does: their house IS the player's, and it keeps the

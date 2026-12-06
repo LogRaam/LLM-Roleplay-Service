@@ -22,6 +22,12 @@ namespace NpcMemoryService.Core.Knowledge
         /// <summary>A lord or lady: someone with a house, a standing, and business at court.</summary>
         public bool IsLord { get; init; }
 
+        /// <summary>
+        ///   Rules a realm. A rung above any lord in what word reaches them: "rulers / clan leaders ... full access to
+        ///   things happening in the world - they have intelligence networks" (CatWithFourEyes, Discord, 04/12/2026).
+        /// </summary>
+        public bool IsRuler { get; init; }
+
         /// <summary>One of the player's own companions. Their house IS the player's house.</summary>
         public bool IsPlayerCompanion { get; init; }
 
