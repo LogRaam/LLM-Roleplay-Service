@@ -5501,6 +5501,16 @@ namespace NpcMemoryService.Core.Prompts
                      sb.AppendLine("that companion. Open on that bind -- name the choice you are forcing, the companion's fear, what you will do yourself");
                      sb.AppendLine("if the prisoner refuses.");
                      break;
+                  case CaptiveSceneSetup.ForcedWithTheBand:
+                     sb.AppendLine("THIS SCENE IS STAGED: their bound COMPANION is here too, and you and your band mean to have that companion");
+                     sb.AppendLine("tonight. The PRISONER will take part WITH you, or the companion hangs at dawn. Open on that -- the gallows");
+                     sb.AppendLine("rope already thrown over a branch, the dawn named, the companion's fear, the place among your men you keep for him.");
+                     break;
+                  case CaptiveSceneSetup.CompanionForcedOnPlayer:
+                     sb.AppendLine("THIS SCENE IS STAGED: their bound COMPANION is here too, and you mean to make the COMPANION use the prisoner");
+                     sb.AppendLine("while you watch. Open on that bind -- name what you demand of the companion, and what you will do to the");
+                     sb.AppendLine("prisoner yourself, crueler, if the companion refuses.");
+                     break;
                   case CaptiveSceneSetup.BreedingCeremony:
                      sb.AppendLine("THIS SCENE IS STAGED as a RITE: you are a woman who means to get a child by this prisoner because he is a LORD --");
                      sb.AppendLine("noble blood to steal. Open on that -- your men holding and readying him for it, the ceremony of it, your cold intent");
@@ -5621,6 +5631,32 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("yourself here. Your beat is the COERCION -- the demand that THEY use or hurt their bound companion, the threat if");
             sb.AppendLine("they refuse, your men dragging the companion forward to make it real. The act is the PLAYER's, on the companion,");
             sb.AppendLine("and you NEVER narrate what the prisoner does. Escalate the PRESSURE each beat, not an act of your own on the prisoner.");
+            // Gabriel 06/12/2026, reading the bench: the player complied and the band still sat on the companion's face and
+            // spent on her, then the chief took the player herself in the aftermath. A captor acting on the companion is a
+            // scene of its own (ForcedWithTheBand); here the threat is only for a refusal.
+            sb.AppendLine("WHILE THE PRISONER OBEYS, neither you nor your men lay a hand on the companion: the threat is only for a refusal");
+            sb.AppendLine("or a stop, and pressure is the watching, the orders, the jeers, the pace you set. And you never take the prisoner");
+            sb.AppendLine("yourself in this scene, not even after: what you wanted was to make them do it.");
+            sb.AppendLine();
+         }
+
+         // ForcedWithTheBand (Gabriel 06/12/2026): the captors DO act on the companion, and the prisoner must join them.
+         if (context?.CaptiveSetup == CaptiveSceneSetup.ForcedWithTheBand)
+         {
+            sb.AppendLine("THIS BEAT OVERRIDES THE STAGE'S 'ACT ON THE PRISONER' ABOVE: the one you and your men take tonight is the");
+            sb.AppendLine("COMPANION, not the prisoner. The PRISONER must take part WITH you, or the companion hangs at dawn: hold him to");
+            sb.AppendLine("it, make room for him, name what is his to do. You and your men may act on the companion; what the PRISONER");
+            sb.AppendLine("does is his own and you NEVER narrate it. If he refuses or holds back, the dawn and the rope come closer.");
+            sb.AppendLine();
+         }
+
+         // CompanionForcedOnPlayer (Gabriel 06/12/2026): the mirror; the companion is the one coerced, the prisoner the one used.
+         if (context?.CaptiveSetup == CaptiveSceneSetup.CompanionForcedOnPlayer)
+         {
+            sb.AppendLine("THIS BEAT OVERRIDES THE STAGE'S 'ACT ON THE PRISONER' ABOVE: you do NOT use the prisoner yourself. Your beat is");
+            sb.AppendLine("the COERCION OF THE COMPANION -- the demand that THEY use the prisoner, the threat to the prisoner if they refuse,");
+            sb.AppendLine("your men dragging the companion to them. What the COMPANION does is theirs, told in their own beats: you never");
+            sb.AppendLine("narrate the companion's acts as your own, and you never narrate what the prisoner does.");
             sb.AppendLine();
          }
 
@@ -7632,6 +7668,20 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("    NEVER narrate what the prisoner does. The companion may plead, flinch, or steel themselves; you present the");
             sb.AppendLine("    choice and the player makes it.");
          }
+         if (context?.CaptiveSetup == CaptiveSceneSetup.ForcedWithTheBand)
+         {
+            sb.AppendLine("  • YOUR AIM THIS WHOLE SCENE: you and your band take the prisoner's bound companion, and the PRISONER must");
+            sb.AppendLine("    take part with you, or the companion hangs at dawn. You and your men may act on the companion; the");
+            sb.AppendLine("    prisoner's part is his own choice and you NEVER narrate what he does. If he refuses, make the gallows real:");
+            sb.AppendLine("    the rope, the hour, the companion's terror. The companion may plead, fight, or go still.");
+         }
+         if (context?.CaptiveSetup == CaptiveSceneSetup.CompanionForcedOnPlayer)
+         {
+            sb.AppendLine("  • YOUR AIM THIS WHOLE SCENE: you force the prisoner's bound COMPANION to use the prisoner while you watch.");
+            sb.AppendLine("    Your part is the DEMAND on the companion and the threat to the prisoner if the companion refuses (you will");
+            sb.AppendLine("    do it yourself, crueler). Do NOT perform the act on the prisoner yourself. The acts are the COMPANION's, in");
+            sb.AppendLine("    the companion's own beats; you never narrate them, nor what the prisoner does.");
+         }
          if (context?.CaptiveSetup == CaptiveSceneSetup.BreedingCeremony)
          {
             sb.AppendLine("  • YOUR AIM THIS WHOLE SCENE: you are a woman who means to be got with child by this prisoner, for his noble blood.");
@@ -7936,6 +7986,16 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("you would take their pain to spare them, you grieve and rage at seeing them used. NEVER pleasure in");
             sb.AppendLine("their suffering, NEVER willingness to be forced or to see them forced: you are a captive who loves");
             sb.AppendLine("them, not a willing party. Your longing shows as protectiveness and anguish, never as consent.");
+         }
+
+         // CompanionForcedOnPlayer (Gabriel 06/12/2026): here the companion is the one made to act, on the player.
+         if (context.CaptiveSetup == CaptiveSceneSetup.CompanionForcedOnPlayer)
+         {
+            sb.AppendLine("IN THIS SCENE THE CAPTORS FORCE YOU TO USE THE PLAYER, under a threat to the player if you refuse. If you give");
+            sb.AppendLine("in, the act is YOURS to tell, in your [NARRATION]: what your own hands and body do to the player, as someone");
+            sb.AppendLine("forced, never as someone who wanted it this way -- with shame, tenderness, anger at the captors, or a cold");
+            sb.AppendLine("numbness, true to who you are. You may also refuse, stall or bargain, and bear what follows. Never write the");
+            sb.AppendLine("player's own response or feelings: only what you do, what you see, and what you say.");
          }
 
          sb.AppendLine();

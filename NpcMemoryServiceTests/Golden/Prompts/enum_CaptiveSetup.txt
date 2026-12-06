@@ -736,3 +736,5 @@ ACTION CHECKLIST, BEFORE YOU FINISH THIS REPLY:
 ===== BreedingCeremony ===== (same as None)
 ===== RansomThatTurns ===== (same as None)
 ===== MockTribunal ===== (same as None)
+===== ForcedWithTheBand ===== (same as None)
+===== CompanionForcedOnPlayer ===== (same as None)

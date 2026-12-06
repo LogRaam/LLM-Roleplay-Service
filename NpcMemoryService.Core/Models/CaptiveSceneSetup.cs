@@ -71,6 +71,21 @@ namespace NpcMemoryService.Core.Models
       RansomThatTurns,
 
       /// <summary>The band stage a mock court for the crimes of the prisoner's kind, the sentence carried out as the scene (Revenge).</summary>
-      MockTribunal
+      MockTribunal,
+
+      /// <summary>
+      ///   The prisoner and a bonded companion are both captive; the band means to take the companion, and the prisoner must
+      ///   TAKE PART WITH THEM, or the companion hangs at dawn (Gabriel 06/12/2026: "si le joueur ne participe pas avec sa
+      ///   bande, la prisonniere sera pendue a l'aube"). Unlike <see cref="ForcedOnCompanion" />, the captors act on the
+      ///   companion too. Needs a companion present. Whether the prisoner joins is his own choice, never narrated.
+      /// </summary>
+      ForcedWithTheBand,
+
+      /// <summary>
+      ///   The mirror of <see cref="ForcedOnCompanion" /> (Gabriel 06/12/2026): the COMPANION is coerced to use the prisoner,
+      ///   under a threat to the prisoner. The act is the companion's, voiced by the companion; the captors only demand and
+      ///   threaten. Needs a companion present.
+      /// </summary>
+      CompanionForcedOnPlayer
    }
 }
