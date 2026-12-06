@@ -96,5 +96,49 @@ namespace NpcMemoryServiceTests
       {
          LifeStageDescriber.Describe(70).Should().Be("an elder of many winters");
       }
+
+      // Worldliness (whiskeypatt, Discord 04/12/2026: an 18-year-old spoke like a seer). The life-stage phrase stops a
+      // young NPC CLAIMING a long life; this shapes the OUTLOOK so a young one does not speak with a sage's wisdom.
+      // THE reported failure: a youth must be told plainly NOT to sound like a sage or a seer.
+      [Test]
+      public void GIVEN_a_youth_WHEN_describing_worldliness_THEN_told_not_to_sound_like_a_sage_or_seer()
+      {
+         string w = LifeStageDescriber.Worldliness(18);
+
+         w.Should().Contain("green");
+         w.Should().Contain("never sound like a sage or a seer");
+      }
+
+      // The elder is the opposite pole: measured and wise, the register a youth must not borrow.
+      [Test]
+      public void GIVEN_an_elder_WHEN_describing_worldliness_THEN_measured_and_wise()
+      {
+         LifeStageDescriber.Worldliness(60).Should().Contain("measured and wise");
+      }
+
+      // The bands are distinct, so the four ages do not all read the same: the whole point is that outlook changes.
+      [Test]
+      public void GIVEN_the_four_bands_WHEN_describing_worldliness_THEN_each_is_distinct()
+      {
+         string[] bands = {LifeStageDescriber.Worldliness(18), LifeStageDescriber.Worldliness(30), LifeStageDescriber.Worldliness(45), LifeStageDescriber.Worldliness(60)};
+
+         bands.Should().OnlyHaveUniqueItems();
+         bands.Should().NotContain(string.Empty);
+      }
+
+      // Boundary: at 25 the green-youth cue gives way; a youth cue must not leak into the prime-of-life band.
+      [Test]
+      public void GIVEN_age_25_WHEN_describing_worldliness_THEN_no_longer_the_green_youth_cue()
+      {
+         LifeStageDescriber.Worldliness(25).Should().NotContain("green");
+      }
+
+      // Unknown age (0 or less): empty, like Describe, so PromptBuilder omits the cue with the rest of the age line.
+      [Test]
+      public void GIVEN_an_unknown_age_WHEN_describing_worldliness_THEN_returns_empty_string()
+      {
+         LifeStageDescriber.Worldliness(0).Should().BeEmpty();
+         LifeStageDescriber.Worldliness(-3).Should().BeEmpty();
+      }
    }
 }

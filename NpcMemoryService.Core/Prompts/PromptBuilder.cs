@@ -3403,7 +3403,7 @@ namespace NpcMemoryService.Core.Prompts
          if (npc.Age > 0)
          {
             string lifeStage = LifeStageDescriber.Describe(npc.Age);
-            sb.AppendLine($"You are {npc.Age} years old, {lifeStage}. Speak as someone of your years: do not look back on a long life, old age, or decades of deeds you are too young to have lived, nor affect a youth you have outgrown. Your age colours what you have seen and done.");
+            sb.AppendLine($"You are {npc.Age} years old, {lifeStage}. Speak as someone of your years: do not look back on a long life, old age, or decades of deeds you are too young to have lived, nor affect a youth you have outgrown. Your age colours what you have seen and done. {LifeStageDescriber.Worldliness(npc.Age)}");
          }
          // Station. A ruler who is never told he rules will deny it, courteously and in character, which is
          // exactly what a player reported of Derthert and Garios. Stated HERE, as part of who they are, rather
