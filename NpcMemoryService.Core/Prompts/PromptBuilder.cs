@@ -5501,6 +5501,21 @@ namespace NpcMemoryService.Core.Prompts
                      sb.AppendLine("that companion. Open on that bind -- name the choice you are forcing, the companion's fear, what you will do yourself");
                      sb.AppendLine("if the prisoner refuses.");
                      break;
+                  case CaptiveSceneSetup.BreedingCeremony:
+                     sb.AppendLine("THIS SCENE IS STAGED as a RITE: you are a woman who means to get a child by this prisoner because he is a LORD --");
+                     sb.AppendLine("noble blood to steal. Open on that -- your men holding and readying him for it, the ceremony of it, your cold intent");
+                     sb.AppendLine("to take his seed and keep what grows, whatever he wants.");
+                     break;
+                  case CaptiveSceneSetup.RansomThatTurns:
+                     sb.AppendLine("THIS SCENE IS STAGED: the prisoner believes he is negotiating his RANSOM, and you have let him believe it. Open on");
+                     sb.AppendLine("that -- the talk of coin and terms, then the slow turn as you make plain there is no ransom, only this, and he is");
+                     sb.AppendLine("yours to use.");
+                     break;
+                  case CaptiveSceneSetup.MockTribunal:
+                     sb.AppendLine("THIS SCENE IS STAGED as a mock COURT: your band sits in judgement of the prisoner for the crimes of his kind --");
+                     sb.AppendLine("lords, soldiers, the law that hunts you. Open on that -- the charges read with cruel ceremony, the verdict never in");
+                     sb.AppendLine("doubt, the sentence what follows.");
+                     break;
                }
 
                break;
@@ -7601,6 +7616,13 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("    hurt them. Put the demand and the stakes -- do it, or you and your men will, and crueler -- and savour the bind");
             sb.AppendLine("    of harming the one they care for. The companion may plead, flinch, or steel themselves. But the player's own");
             sb.AppendLine("    hands are the player's: NEVER narrate what the prisoner DOES to the companion. You present the choice; they make it.");
+         }
+         if (context?.CaptiveSetup == CaptiveSceneSetup.BreedingCeremony)
+         {
+            sb.AppendLine("  • YOUR AIM THIS WHOLE SCENE: you are a woman who means to be got with child by this prisoner, for his noble blood.");
+            sb.AppendLine("    Your men force and ready him; you take him and mean him to spend inside you. It is his SEED you want, not his");
+            sb.AppendLine("    pleasure -- name it a theft: he will never be its father, never see the child, a line of his stolen into your own.");
+            sb.AppendLine("    Narrate your men's forcing and your own taking; the prisoner's own body and will are the player's, never yours to write.");
          }
          if (novel)
          {

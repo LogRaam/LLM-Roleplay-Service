@@ -733,3 +733,6 @@ ACTION CHECKLIST, BEFORE YOU FINISH THIS REPLY:
 ===== MarkingRitual ===== (same as None)
 ===== Suspended ===== (same as None)
 ===== ForcedOnCompanion ===== (same as None)
+===== BreedingCeremony ===== (same as None)
+===== RansomThatTurns ===== (same as None)
+===== MockTribunal ===== (same as None)

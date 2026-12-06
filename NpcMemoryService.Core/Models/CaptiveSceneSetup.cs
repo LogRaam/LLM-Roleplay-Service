@@ -58,6 +58,19 @@ namespace NpcMemoryService.Core.Models
       ///   into using or hurting the companion. Needs a companion present. The demand and the companion's reaction are
       ///   played; whether the player complies is the player's own choice (the scene never narrates what the player does).
       /// </summary>
-      ForcedOnCompanion
+      ForcedOnCompanion,
+
+      /// <summary>
+      ///   A chief-woman means to get a child by the prisoner BECAUSE he is a lord: noble blood to steal and keep. The
+      ///   band force the coupling as a rite. Needs a female chief, a compatible orientation, and a noble male player
+      ///   (the eligibility lever). Can tie to the real pregnancy system when wired to the game.
+      /// </summary>
+      BreedingCeremony,
+
+      /// <summary>The prisoner believed he was negotiating his ransom; the captor let him, then it turns: no ransom, only this.</summary>
+      RansomThatTurns,
+
+      /// <summary>The band stage a mock court for the crimes of the prisoner's kind, the sentence carried out as the scene (Revenge).</summary>
+      MockTribunal
    }
 }
