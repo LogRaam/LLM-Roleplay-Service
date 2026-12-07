@@ -91,6 +91,7 @@ namespace NpcMemoryService.Core.Prompts
          // What a composed opening left the character (Stage 3, 28/11/2026). Composed once at the opening and the same on every
          // turn of that conversation, so it rides in the cached prefix beside what the meetings left.
          Section("composed_opening", PromptZone.Prefix, (b, sb, s) => { if (b.EnableComposedOpening) AppendComposedOpening(sb, s.Context?.ComposedOpening, b.PlayerName); }),
+         Section("scene_sheet", PromptZone.Prefix, (b, sb, s) => AppendSceneSheet(sb, s.Context?.SceneSheet)),
          // A legend moves only when a new one reaches this character, so it stays in the cached prefix.
          Section("legend", PromptZone.Prefix, (b, sb, s) => AppendLegend(sb, s.Context)),
          // A captor holding the player prisoner is not a quest-giver: listing the player's tasks

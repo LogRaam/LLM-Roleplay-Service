@@ -3233,6 +3233,18 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   What the place holds (the observations, 06/12/2026): the host's closed list of objects, drawn once when the scene
+      ///   opened and the same for every character in it, written as the host composed it. Nothing when there is none.
+      /// </summary>
+      private static void AppendSceneSheet(StringBuilder sb, string? sheet)
+      {
+         if (string.IsNullOrWhiteSpace(sheet)) return;
+
+         sb.AppendLine(sheet!.Trim());
+         sb.AppendLine();
+      }
+
       private static string MeetingBondPhrase(MeetingBond bond)
       {
          string Part(string level, string verb)

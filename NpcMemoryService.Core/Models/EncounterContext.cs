@@ -2141,6 +2141,13 @@ namespace NpcMemoryService.Core.Models
       public ComposedOpening? ComposedOpening { get; init; }
 
       /// <summary>
+      ///   What the place holds, as the host drew it when the scene opened (the observations, Calradia Remembers 3.0.0,
+      ///   06/12/2026): a closed list of objects, the same for everyone in the scene and the same on every turn, so it sits
+      ///   in the cached part of the prompt. Written by the host, word for word; null or blank writes nothing.
+      /// </summary>
+      public string? SceneSheet { get; init; }
+
+      /// <summary>
       ///   Where the character stands inside right now (Stage 6, 28/11/2026, the Dramaturge mode of Calradia Remembers): its
       ///   feeling, aim, tactic, what it shows and hides, its bond with the player, as a cheap reader kept them after the last
       ///   line. Lines the host wrote, one per row. Changes every turn, so it rides below the CURRENT ENCOUNTER marker. Null on
