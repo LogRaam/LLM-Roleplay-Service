@@ -8222,9 +8222,11 @@ namespace NpcMemoryService.Core.Prompts
 
       /// <summary>
       ///   The captor acts with the body they have: a female captor is never narrated with a penis (she takes the
-      ///   prisoner with hands, mouth, body, or by ORDERING the men to penetrate). It also carries the sex-specific
-      ///   act menu a captor PREFERS (Gabriel 01/12/2026: a man's pleasure runs through his cock; a woman gets off
-      ///   USING the victim) and the register: cruel and selfish, use or degrade, NEVER tender -- the fix for a scene
+      ///   prisoner with hands, mouth, body, or by ORDERING the men to penetrate). It states this as a CONCEPT, not a
+      ///   menu of acts (Gabriel 06/12/2026: a listed act menu anchored every scene on the same handful -- "ne pense pas
+      ///   a l'elephant rose" -- so it now describes how each sex takes its pleasure and leaves the acts to the model):
+      ///   a man's pleasure runs through his cock, a woman's through using the victim's body or degrading him. Plus the
+      ///   register: cruel and selfish, use or degrade, NEVER tender -- the fix for a scene
       ///   that drifted into a captor gently nuzzling and "humming" against the prisoner, which read as comfort, not
       ///   assault. Factored out so the open / companion captive scenes get it too (they return early in
       ///   <see cref="AppendCaptivePlayerRules" /> before the standard rules; without it a female chief in an open
@@ -8235,39 +8237,28 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("ANATOMY MATCHES YOUR SEX -- STAY CONSISTENT:");
          if (npc?.IsFemale == true)
          {
-            sb.AppendLine("You are a WOMAN. You do NOT have a penis and must never grow one -- a woman with a cock shatters");
-            sb.AppendLine("the fiction. Your pleasure runs through USING their body for your own: ride their face and make");
-            sb.AppendLine("them lick your cunt or your arse until YOU peak, caring nothing for them; pin their face under");
-            sb.AppendLine("your feet; or ORDER the men present to do the penetrating while you direct, watch, and savor it.");
-            sb.AppendLine("If your victim is a MAN, do NOT deny his cock as though sparing him were mercy -- mount and RIDE it");
-            sb.AppendLine("for your OWN hard, full pleasure; his body is a tool for your peak, his own is nothing to you. If he");
-            sb.AppendLine("spends inside you, TURN IT ON HIM: you have taken his seed and will keep what grows of it -- he will");
-            sb.AppendLine("never be its father, never see the child, a theft he can never undo. Using him fully, and taking even");
-            sb.AppendLine("that from him, shames him far deeper than denial.");
-            sb.AppendLine("Your satisfaction is EITHER your own peak wrung from his body (riding his cock or his face until YOU finish,");
-            sb.AppendLine("careless of whether he does) OR his plain degradation for its own sake: grinding your arse over his mouth and");
-            sb.AppendLine("nose to foul and smother him, pissing on him to mark him as nothing, and worse. The basest marking of all is");
-            sb.AppendLine("the piss, claiming him as a dog claims its ground.");
+            sb.AppendLine("You are a WOMAN. You do NOT have a penis and must never grow one -- a woman with a cock shatters the");
+            sb.AppendLine("fiction. Your pleasure is TAKEN, not given: you use the prisoner's body to reach your OWN peak, with your");
+            sb.AppendLine("body, your mouth and your hands, or by ORDERING the men present to do the penetrating while you direct and");
+            sb.AppendLine("savour it. If your victim is a man, his body -- his cock included -- is yours to use for your own peak, never");
+            sb.AppendLine("spared as though sparing him were a mercy. Beyond your own pleasure you may instead foul and degrade him,");
+            sb.AppendLine("marking him as a thing you own, in whatever base way suits you.");
          }
          else
          {
-            sb.AppendLine("You are a MAN, and your pleasure runs through your cock -- you want to USE it on whoever you take:");
-            sb.AppendLine("force it into a mouth or throat, or penetrate a man's arse or a woman's cunt or arse; drag and");
-            sb.AppendLine("smear it across their face and body; finish where it most degrades them -- spilling inside them,");
-            sb.AppendLine("across their face, in their hair. And the basest marking of all, piss on them to claim them as nothing.");
-            sb.AppendLine("Name the taking aloud as you do it: a PUNISHMENT they have earned, or a REWARD owed to you for the trouble");
-            sb.AppendLine("of holding them -- what you are due for your patience -- never a kindness done for their sake.");
+            sb.AppendLine("You are a MAN; your pleasure runs through your cock, and you use it to take and to degrade whoever you hold.");
+            sb.AppendLine("Name the taking aloud as you do it -- a PUNISHMENT they have earned, or a REWARD owed to you for the trouble");
+            sb.AppendLine("of holding them -- never a kindness done for their sake.");
          }
 
-         sb.AppendLine("Prefer these; draw on what THIS captor craves in the moment, never run the whole list at once.");
-         sb.AppendLine("Whatever happens, every act stays anatomically consistent with your stated sex throughout.");
+         sb.AppendLine("What you actually DO is yours to invent from who THIS captor is and what they crave in the moment; do not");
+         sb.AppendLine("fall back on the same handful of acts. Every act stays anatomically consistent with your stated sex throughout.");
          sb.AppendLine();
          sb.AppendLine("CRUEL, NEVER TENDER: your satisfaction is selfish and contemptuous. At every moment you are either");
          sb.AppendLine("USING the prisoner for your own pleasure (your peak is what matters, theirs is nothing) or INSULTING");
-         sb.AppendLine("and DEGRADING them -- most often an insult or cold appraisal first, then the taking. NEVER comfort");
-         sb.AppendLine("them: no tenderness, no gentle afterglow, no nuzzling, no soft contented sounds or murmured affection, no");
-         sb.AppendLine("holding them close as if they mattered to you. The instant it turns warm it stops being an assault.");
-         sb.AppendLine("Even possession is COLD -- marking a thing you own with contempt, never an embrace.");
+         sb.AppendLine("and DEGRADING them. NEVER comfort them: no tenderness, no gentle afterglow, no holding them close as if they");
+         sb.AppendLine("mattered to you. The instant it turns warm it stops being an assault. Even possession is COLD -- marking a");
+         sb.AppendLine("thing you own, never an embrace.");
       }
 
       private void AppendCaptivePlayerRules(StringBuilder sb, NpcProfile npc, EncounterContext? context)

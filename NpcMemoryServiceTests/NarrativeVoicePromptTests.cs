@@ -121,9 +121,11 @@ namespace NpcMemoryServiceTests
             });
 
          prompt.Should().Contain("You are a WOMAN. You do NOT have a penis");
-         prompt.Should().Contain("ORDER the men present to do the penetrating");
-         prompt.Should().Contain("RIDE it");                 // she uses his cock for her own pleasure, not denial (Gabriel 02/12/2026)
-         prompt.Should().Contain("never be its father");      // and weaponizes his spending inside her (the stolen child)
+         prompt.Should().Contain("the men present to do the penetrating"); // anatomy-safe: she orders the men, she does not grow a cock
+         prompt.Should().Contain("his cock included");        // she uses his cock for her own pleasure, not denial (Gabriel 02/12/2026), now stated as a concept not a scripted "ride it"
+         // The stolen-child weaponising ("never be its father") moved out of the general anatomy rule and into the
+         // BreedingCeremony setup (Gabriel 06/12/2026, de-anchoring): it must NOT colour an ordinary Domination scene.
+         prompt.Should().NotContain("never be its father");
       }
 
       // Gabriel 01/12/2026: a companion ASSAULT scene (Domination) was reading as pure torture because the purpose
