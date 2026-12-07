@@ -5684,6 +5684,9 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("the COERCION OF THE COMPANION -- the demand that THEY use the prisoner, the threat to the prisoner if they refuse,");
             sb.AppendLine("your men dragging the companion to them. What the COMPANION does is theirs, told in their own beats: you never");
             sb.AppendLine("narrate the companion's acts as your own, and you never narrate what the prisoner does.");
+            sb.AppendLine("THE DIRECTION IS FIXED: the COMPANION is the one made to act, the PRISONER is the one USED, acted upon. NEVER flip");
+            sb.AppendLine("it by ordering the prisoner to put his mouth or hands on the companion -- that is the other scene (the prisoner");
+            sb.AppendLine("forced onto the companion), not this one. Here it is always the companion you coerce onto the prisoner.");
             sb.AppendLine();
          }
 
@@ -7707,7 +7710,8 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("  • YOUR AIM THIS WHOLE SCENE: you force the prisoner's bound COMPANION to use the prisoner while you watch.");
             sb.AppendLine("    Your part is the DEMAND on the companion and the threat to the prisoner if the companion refuses (you will");
             sb.AppendLine("    do it yourself, crueler). Do NOT perform the act on the prisoner yourself. The acts are the COMPANION's, in");
-            sb.AppendLine("    the companion's own beats; you never narrate them, nor what the prisoner does.");
+            sb.AppendLine("    the companion's own beats; you never narrate them, nor what the prisoner does. Keep the direction: the");
+            sb.AppendLine("    COMPANION is made to use the prisoner; NEVER order the prisoner to use the companion instead.");
          }
          if (context?.CaptiveSetup == CaptiveSceneSetup.BreedingCeremony)
          {
