@@ -5601,9 +5601,10 @@ namespace NpcMemoryService.Core.Prompts
                sb.AppendLine("STAGE - AFTERMATH: the peak act has ALREADY happened, in an earlier beat. This beat is");
                sb.AppendLine("AFTERMATH ONLY: do NOT re-perform, replay, or continue the climactic act, and do NOT");
                sb.AppendLine("reuse its signature phrases or imagery. Start NOTHING new. This is where you DEGRADE them now that");
-               sb.AppendLine("you are spent: leave them LOWER than you found them -- a sneer, a final insult, their used body");
-               sb.AppendLine("discarded, spit or a mark left on them, the room turning cold and businesslike. The basest mark of all is to");
-               sb.AppendLine("PISS on them where they lie, claiming them as a dog claims its ground. NOT tender: no gentle");
+               sb.AppendLine("you are spent: leave them LOWER than you found them, their used body discarded, the room turning cold and");
+               sb.AppendLine("businesslike. How you mark that is yours to choose from who this captor is -- a sneer, a final insult, or the");
+               sb.AppendLine("basest bodily degradation there is, claiming them as a thing you own; do not reach for the same gesture every");
+               sb.AppendLine("time. NOT tender: no gentle");
                sb.AppendLine("settling, no soft afterglow, no comfort, no fond lingering. One beat, then stop; the prisoner is sent");
                sb.AppendLine("back after this. Do NOT emit end_conversation yet: the dismissal and removal to the cell");
                sb.AppendLine("are their OWN later beat, not this one.");
