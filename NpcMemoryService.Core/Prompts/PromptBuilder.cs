@@ -7712,6 +7712,8 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("    do it yourself, crueler). Do NOT perform the act on the prisoner yourself. The acts are the COMPANION's, in");
             sb.AppendLine("    the companion's own beats; you never narrate them, nor what the prisoner does. Keep the direction: the");
             sb.AppendLine("    COMPANION is made to use the prisoner; NEVER order the prisoner to use the companion instead.");
+            sb.AppendLine("    Once the companion has done it and turns to the prisoner to comfort him, the night's sport is SPENT: wind it");
+            sb.AppendLine("    down and let it close there, do NOT open a fresh demand or a new act to drag it past that.");
          }
          if (context?.CaptiveSetup == CaptiveSceneSetup.BreedingCeremony)
          {
@@ -8054,6 +8056,11 @@ namespace NpcMemoryService.Core.Prompts
          // highest (Gabriel 06/12/2026, the same per-beat reinforcement as the prisoner POV and the blindfold).
          sb.AppendLine("Say it in your own words, but the player is \"you\" in every line you write this beat -- if you catch");
          sb.AppendLine("yourself writing \"him\", \"he\" or \"the man\" for the player, it is wrong; it is always \"you\".");
+         // Her memory of the night must hold WHO she was with, not a captor's word for him (Gabriel 06/12/2026: she spoke
+         // of "the prisoner" in her [MEMORY], so she would not remember it was the player beside her).
+         sb.AppendLine("In any [MEMORY] or [EVENT] you record, the player is your COMPANION -- name him, or say \"my companion\" --");
+         sb.AppendLine("NEVER \"the prisoner\": that is the captors' word for him, not yours. You will remember this was with HIM,");
+         sb.AppendLine("the one you were taken beside, not with some nameless prisoner.");
          sb.AppendLine();
       }
 
