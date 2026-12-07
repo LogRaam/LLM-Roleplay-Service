@@ -53,15 +53,17 @@ namespace NpcMemoryServiceTests
          prompt.Should().NotContain("using her");
       }
 
-      // M6: the beat directive must claim pacing authority explicitly, because the per-intent ESCALATION
-      // paragraphs upstream still carry their own tempo ("after 2-3 conversational exchanges, move"). Without
-      // the arbitration the model can read a licence to skip ahead of the stage it was given.
+      // M6: the beat directive must be the only pacing authority. The per-intent ESCALATION tempos ("after 2-3
+      // conversational exchanges, move") used to be written and then overridden by a line here; since 06/12/2026
+      // the engine no longer writes them, so the prompt carries the stage cue alone and nothing to arbitrate.
+      // Without that the model can read a licence to skip ahead of the stage it was given.
       [Test]
-      public void GIVEN_a_running_scene_WHEN_the_beat_renders_THEN_it_overrides_the_earlier_pace_advice()
+      public void GIVEN_a_running_scene_WHEN_the_beat_renders_THEN_the_stage_cue_is_the_only_pace_authority()
       {
          string prompt = Build(playerIsFemale: true);
 
-         prompt.Should().Contain("This OVERRIDES any earlier pace advice");
+         prompt.Should().NotContain("ESCALATION:");
+         prompt.Should().NotContain("OVERRIDES any earlier pace advice");
          prompt.Should().Contain("below is the only authority on how far the scene has gone");
       }
 

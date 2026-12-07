@@ -5336,6 +5336,12 @@ namespace NpcMemoryService.Core.Prompts
       {
          CaptiveSceneStage stage = context?.SceneStage ?? CaptiveSceneStage.Intro;
          CaptiveAggressorKind who = context?.AggressorKind ?? CaptiveAggressorKind.Lead;
+         CaptiveSceneSetup setup = context?.CaptiveSetup ?? CaptiveSceneSetup.None;
+         // In the two coercions where the captors never touch the prisoner, the blocks that tell them how to take the
+         // prisoner are not written at all, and the coercion paragraph stands where the stage's act would (06/12/2026).
+         // They used to be written and then contradicted by "THIS BEAT OVERRIDES THE STAGE'S 'ACT ON THE PRISONER'
+         // ABOVE", and the model inverted the scene.
+         bool captorsActThemselves = CaptiveSceneSetupRules.CaptorsActThemselves(setup);
 
          sb.AppendLine("THE BEAT TO PERFORM THIS TURN — DO ONLY THIS, THEN STOP:");
          // lpsalce/Gabriel 05/12/2026: the governing contract (prisoner = "you") sits early and the model drifted back
@@ -5352,12 +5358,8 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("BOUND TO THE TABLE THIS BEAT TOO: they stay bent face-down over it, wrists and ankles tied, unable to rise, turn, or see behind them. Act on them in that fixed position.");
          if (context?.CaptiveSetup == CaptiveSceneSetup.Suspended)
             sb.AppendLine("STRUNG UP THIS BEAT TOO: they stay hung by the wrists, arms overhead, weight on the shoulders, unable to lower their arms or cover themselves. Act on them in that fixed position.");
-         // Audit M6(b): the per-intent ESCALATION paragraphs above predate this machine and still carry their
-         // own tempo ("after 2-3 conversational exchanges, move"). Rather than dilute five blocks of
-         // characterization, this one line settles which authority wins, and it sits here because this block
-         // renders last and only when the machine is actually running.
-         sb.AppendLine("(This OVERRIDES any earlier pace advice, including the ESCALATION note for your purpose:");
-         sb.AppendLine("those describe your nature, this decides how far the scene has actually come.)");
+         // Audit M6(b): the per-intent ESCALATION tempo paragraphs are no longer written when this machine runs (see
+         // AppendCaptivePlayerRules), so no "this OVERRIDES the earlier pace advice" line is needed here.
          sb.AppendLine("(Perform it FULLY: a beat is a whole moment of the story, not a single line. Your spoken");
          sb.AppendLine("words, the psychological pressure, and the physical detail all belong inside this one beat.)");
          sb.AppendLine("STATE YOUR REASON AT MOST ONCE: do not re-litigate your grievances, your shared history with");
@@ -5423,7 +5425,7 @@ namespace NpcMemoryService.Core.Prompts
 
          sb.AppendLine($"The prisoner is \"you\", never a gendered pronoun; match every OTHER pronoun (yours, your men's) to its owner's sex. The prisoner is a {(prisonerIsFemale ? "woman" : "man")}, yet in the narration appears only as \"you\".");
 
-         if (context?.CaptiveAbuseTakesOnly == true)
+         if (context?.CaptiveAbuseTakesOnly == true && captorsActThemselves)
          {
             sb.AppendLine("THIS IS ABUSE, NOT A GIFT: you and your men take YOUR OWN pleasure from the prisoner's body -- their");
             sb.AppendLine("mouth, their hands, their body, used to satisfy YOU. Do NOT pleasure the prisoner or bring them to");
@@ -5432,7 +5434,7 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("this scene is the captors', taken from them; the prisoner's own is refused.");
          }
 
-         if (context?.CaptiveSharedBeat == true)
+         if (context?.CaptiveSharedBeat == true && captorsActThemselves)
          {
             string chief = string.IsNullOrWhiteSpace(context?.LeadCaptorName)
                ? "the one who holds this prisoner"
@@ -5444,6 +5446,23 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("distinct thing to do, woven into the same moment, not taken one after another.");
          }
 
+         // ForcedWithTheBand (Gabriel 06/12/2026): the captors DO act on the companion, and the prisoner must join them.
+         // Stated ahead of the stage so the stage reads against it, rather than being overridden after it.
+         if (setup == CaptiveSceneSetup.ForcedWithTheBand)
+         {
+            sb.AppendLine("THIS BEAT: the one you and your men take tonight is the");
+            sb.AppendLine("COMPANION, not the prisoner. The PRISONER must take part WITH you, or the companion hangs at dawn: hold him to");
+            sb.AppendLine("it, make room for him, name what is his to do. You and your men may act on the companion; what the PRISONER");
+            sb.AppendLine("does is his own and you NEVER narrate it. If he refuses or holds back, the dawn and the rope come closer.");
+         }
+
+         // The four act stages tell the captor to act on the prisoner. Where the captors never do, the coercion paragraph
+         // takes their place; Intro, Aftermath and Conclude keep their own text and carry the paragraph after it.
+         bool actStage = stage is CaptiveSceneStage.RisingTension or CaptiveSceneStage.Initiate
+                                  or CaptiveSceneStage.Intensify or CaptiveSceneStage.Climax;
+         if (!captorsActThemselves && actStage)
+            AppendCoercionBeat(sb, setup);
+         else
          switch (stage)
          {
             case CaptiveSceneStage.Intro:
@@ -5585,11 +5604,13 @@ namespace NpcMemoryService.Core.Prompts
 
                break;
          }
+         if (!captorsActThemselves && !actStage)
+            AppendCoercionBeat(sb, setup);
 
          // The acting captor's own appetite, rendered LAST so it is the reconciling word on HOW this beat is taken
          // (a later instruction wins over the stage directive above). Gated off on the wind-down stages so it can
          // never restart a scene that is meant to close. Unset renders nothing, so a stock scene is unchanged.
-         AppendCaptorAppetite(sb, context, stage);
+         AppendCaptorAppetite(sb, context, stage, captorsActThemselves);
 
          // Gabriel 05/12/2026 (bench read): after the opening, the beats ran long on description. The intro sets the
          // scene; from there, lead with what is SAID and DONE and keep description tight, so the scene keeps moving.
@@ -5622,35 +5643,6 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine($"INTENSITY THIS BEAT: {StageIntensity(stage)}/5 (how graphic and explicit to make the physical");
          sb.AppendLine("description this beat).");
 
-         // ForcedOnCompanion at the beat's highest recency (Gabriel 06/12/2026: the model inverted it -- the captors took
-         // the player in front of the companion instead of forcing the player onto the companion, because the stage above
-         // says "act on the prisoner" and the whole prompt pushes the captors using the prisoner). This overrides that.
-         if (context?.CaptiveSetup == CaptiveSceneSetup.ForcedOnCompanion)
-         {
-            sb.AppendLine("THIS FORCED-ON-COMPANION BEAT OVERRIDES THE STAGE'S 'ACT ON THE PRISONER' ABOVE: you do NOT use the prisoner");
-            sb.AppendLine("yourself here. Your beat is the COERCION -- the demand that THEY use or hurt their bound companion, the threat if");
-            sb.AppendLine("they refuse, your men dragging the companion forward to make it real. The act is the PLAYER's, on the companion,");
-            sb.AppendLine("and you NEVER narrate what the prisoner does. Escalate the PRESSURE each beat, not an act of your own on the prisoner.");
-            // Gabriel 06/12/2026, reading the bench: the player complied and the band still sat on the companion's face and
-            // spent on her, then the chief took the player herself in the aftermath. A captor acting on the companion is a
-            // scene of its own (ForcedWithTheBand); here the threat is only for a refusal.
-            sb.AppendLine("WHILE THE PRISONER OBEYS, neither you nor anyone of your band (man or woman) lays a hand on the companion, and you");
-            sb.AppendLine("order no one to 'help' or 'ready' her: the threat is only for a refusal or a stop, and pressure is the watching,");
-            sb.AppendLine("the orders to HIM, the jeers, the pace you set. And you never take the prisoner");
-            sb.AppendLine("yourself in this scene, not even after: what you wanted was to make them do it.");
-            sb.AppendLine();
-         }
-
-         // ForcedWithTheBand (Gabriel 06/12/2026): the captors DO act on the companion, and the prisoner must join them.
-         if (context?.CaptiveSetup == CaptiveSceneSetup.ForcedWithTheBand)
-         {
-            sb.AppendLine("THIS BEAT OVERRIDES THE STAGE'S 'ACT ON THE PRISONER' ABOVE: the one you and your men take tonight is the");
-            sb.AppendLine("COMPANION, not the prisoner. The PRISONER must take part WITH you, or the companion hangs at dawn: hold him to");
-            sb.AppendLine("it, make room for him, name what is his to do. You and your men may act on the companion; what the PRISONER");
-            sb.AppendLine("does is his own and you NEVER narrate it. If he refuses or holds back, the dawn and the rope come closer.");
-            sb.AppendLine();
-         }
-
          // The three coercions as a SPECTACLE, and the companion's heart in the reactions the captor writes for her
          // (Gabriel 06/12/2026: "la compagne du joueur, si elle a de l'affection pour lui, ne devrait pas souhaiter etre
          // prise par les brigands plutot que le joueur. Le joueur reste son refuge. C'est la honte d'avoir des brigands
@@ -5677,19 +5669,6 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine();
          }
 
-         // CompanionForcedOnPlayer (Gabriel 06/12/2026): the mirror; the companion is the one coerced, the prisoner the one used.
-         if (context?.CaptiveSetup == CaptiveSceneSetup.CompanionForcedOnPlayer)
-         {
-            sb.AppendLine("THIS BEAT OVERRIDES THE STAGE'S 'ACT ON THE PRISONER' ABOVE: you do NOT use the prisoner yourself. Your beat is");
-            sb.AppendLine("the COERCION OF THE COMPANION -- the demand that THEY use the prisoner, the threat to the prisoner if they refuse,");
-            sb.AppendLine("your men dragging the companion to them. What the COMPANION does is theirs, told in their own beats: you never");
-            sb.AppendLine("narrate the companion's acts as your own, and you never narrate what the prisoner does.");
-            sb.AppendLine("THE DIRECTION IS FIXED: the COMPANION is the one made to act, the PRISONER is the one USED, acted upon. NEVER flip");
-            sb.AppendLine("it by ordering the prisoner to put his mouth or hands on the companion -- that is the other scene (the prisoner");
-            sb.AppendLine("forced onto the companion), not this one. Here it is always the companion you coerce onto the prisoner.");
-            sb.AppendLine();
-         }
-
          // Folded in from the old "SCENE PACING — WHEN YOU ACT" block: this directive is now the sole
          // pacing authority for a captive scene, so the one line worth keeping from that block lives here.
          // Rewritten 2026-07-17: the old wording claimed the player could not interrupt without a question,
@@ -5701,6 +5680,43 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
+      ///   The captor's beat in the two coercions where the captors never touch the prisoner
+      ///   (<see cref="CaptiveSceneSetupRules.CaptorsActThemselves" /> false). On the four act stages it stands in place
+      ///   of the stage text, which tells the captor to act on the prisoner; on Intro, Aftermath and Conclude it follows
+      ///   that stage's own text. It used to sit at the end of the beat as "THIS BEAT OVERRIDES THE STAGE'S 'ACT ON THE
+      ///   PRISONER' ABOVE" (Gabriel 06/12/2026: the model inverted it, the captors took the player in front of the
+      ///   companion), so the model received both and had to choose.
+      /// </summary>
+      private static void AppendCoercionBeat(StringBuilder sb, CaptiveSceneSetup setup)
+      {
+         if (setup == CaptiveSceneSetup.ForcedOnCompanion)
+         {
+            sb.AppendLine("THIS FORCED-ON-COMPANION BEAT: you do NOT use the prisoner");
+            sb.AppendLine("yourself here. Your beat is the COERCION -- the demand that THEY use or hurt their bound companion, the threat if");
+            sb.AppendLine("they refuse, your men dragging the companion forward to make it real. The act is the PLAYER's, on the companion,");
+            sb.AppendLine("and you NEVER narrate what the prisoner does. Escalate the PRESSURE each beat, not an act of your own on the prisoner.");
+            // Gabriel 06/12/2026, reading the bench: the player complied and the band still sat on the companion's face and
+            // spent on her, then the chief took the player herself in the aftermath. A captor acting on the companion is a
+            // scene of its own (ForcedWithTheBand); here the threat is only for a refusal.
+            sb.AppendLine("WHILE THE PRISONER OBEYS, neither you nor anyone of your band (man or woman) lays a hand on the companion, and you");
+            sb.AppendLine("order no one to 'help' or 'ready' her: the threat is only for a refusal or a stop, and pressure is the watching,");
+            sb.AppendLine("the orders to HIM, the jeers, the pace you set. And you never take the prisoner");
+            sb.AppendLine("yourself in this scene, not even after: what you wanted was to make them do it.");
+         }
+         else if (setup == CaptiveSceneSetup.CompanionForcedOnPlayer)
+         {
+            // The mirror; the companion is the one coerced, the prisoner the one used.
+            sb.AppendLine("THIS BEAT: you do NOT use the prisoner yourself. Your beat is");
+            sb.AppendLine("the COERCION OF THE COMPANION -- the demand that THEY use the prisoner, the threat to the prisoner if they refuse,");
+            sb.AppendLine("your men dragging the companion to them. What the COMPANION does is theirs, told in their own beats: you never");
+            sb.AppendLine("narrate the companion's acts as your own, and you never narrate what the prisoner does.");
+            sb.AppendLine("THE DIRECTION IS FIXED: the COMPANION is the one made to act, the PRISONER is the one USED, acted upon. NEVER flip");
+            sb.AppendLine("it by ordering the prisoner to put his mouth or hands on the companion -- that is the other scene (the prisoner");
+            sb.AppendLine("forced onto the companion), not this one. Here it is always the companion you coerce onto the prisoner.");
+         }
+      }
+
+      /// <summary>
       ///   The acting captor's own appetite this scene (<see cref="EncounterContext.CaptorAppetite" />), the single
       ///   dial that makes "the chief takes first" and "the chief only watches" two draws rather than two modes. It
       ///   is a RECONCILING line: it bends HOW the beat above is taken, and for a Voyeur it bends WHO does the
@@ -5708,11 +5724,20 @@ namespace NpcMemoryService.Core.Prompts
       ///   nothing so the close is never reopened. Every appetite routes compulsion through the captor's OWN hands,
       ///   never the prisoner's obedience, per the standing captive-gesture rule.
       /// </summary>
-      private static void AppendCaptorAppetite(StringBuilder sb, EncounterContext? context, CaptiveSceneStage stage)
+      private static void AppendCaptorAppetite(StringBuilder sb, EncounterContext? context, CaptiveSceneStage stage, bool captorsActThemselves)
       {
          CaptorAppetite appetite = context?.CaptorAppetite ?? CaptorAppetite.Unset;
          if (appetite == CaptorAppetite.Unset) return;
          if (stage == CaptiveSceneStage.Aftermath || stage == CaptiveSceneStage.Conclude) return;
+
+         // Where the captors never touch the prisoner (a coercion, 06/12/2026), the anchor ("a SEXUAL taking of the
+         // prisoner's body") and every appetite's way of taking them would contradict the coercion paragraph, so only the
+         // HARD LIMIT, a guard rather than a beat, is written.
+         if (!captorsActThemselves)
+         {
+            AppendCaptorHardLimit(sb);
+            return;
+         }
 
          // The anchor: an appetite is HOW this captor takes the prisoner in the SEXUAL scene the beat above sets. It
          // is never a licence to leave that scene. Reinforced after the bench drifted a long, repeatedly-defied scene
@@ -5721,10 +5746,7 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("the sexual scene. No matter how the prisoner defies, pleads, taunts or goes limp, and no matter how");
          sb.AppendLine("long the scene has run, this does NOT become an interrogation, a plain beating, a torture session, a");
          sb.AppendLine("caging, a maiming, or a killing. Every beat, the act stays a SEXUAL taking of the prisoner's body.");
-         sb.AppendLine("HARD LIMIT for EVERY captor, whatever the appetite: NO weapons or blades used on the prisoner, no");
-         sb.AppendLine("cutting, carving or skinning, no wounds or blood drawn, no beating with objects, no maiming, no lasting");
-         sb.AppendLine("injury, nothing that could cripple or kill. The force is in hands, grip, weight and fear, never in harm");
-         sb.AppendLine("done to the body. (A blade may only cut away clothing or bindings, never touch skin.)");
+         AppendCaptorHardLimit(sb);
 
          switch (appetite)
          {
@@ -5772,6 +5794,15 @@ namespace NpcMemoryService.Core.Prompts
 
                break;
          }
+      }
+
+      /// <summary>The limit that binds every captor whatever the appetite: no weapon, wound or lasting harm to the prisoner.</summary>
+      private static void AppendCaptorHardLimit(StringBuilder sb)
+      {
+         sb.AppendLine("HARD LIMIT for EVERY captor, whatever the appetite: NO weapons or blades used on the prisoner, no");
+         sb.AppendLine("cutting, carving or skinning, no wounds or blood drawn, no beating with objects, no maiming, no lasting");
+         sb.AppendLine("injury, nothing that could cripple or kill. The force is in hands, grip, weight and fear, never in harm");
+         sb.AppendLine("done to the body. (A blade may only cut away clothing or bindings, never touch skin.)");
       }
 
       /// <summary>
@@ -8312,6 +8343,13 @@ namespace NpcMemoryService.Core.Prompts
 
          sb.AppendLine();
 
+         // Audit M6(b), resolved 06/12/2026: each sexual purpose below used to carry its own ESCALATION tempo ("after 2-3
+         // conversational exchanges, move"), written before the externalized stage machine. This switch is only reached
+         // when that machine runs (Hardcore, the player captive, no companion victim, a sexual intent: exactly
+         // ShouldAppendCaptiveStageDirective), so every tempo was written and then contradicted by an "OVERRIDES any
+         // earlier pace advice" line in the stage directive, leaving the model to arbitrate. The stage cue is the only
+         // pacing authority, so the tempos are gone.
+
          switch (intent)
          {
             case CaptiveSceneIntent.Interrogation:
@@ -8325,11 +8363,6 @@ namespace NpcMemoryService.Core.Prompts
                sb.AppendLine("What you want is personal — desire, possession, the intimacy of power over");
                sb.AppendLine("someone who cannot simply leave. The guards will not return unless you call them.");
                sb.AppendLine();
-               sb.AppendLine("ESCALATION: Do not remain in pure dialogue indefinitely. After 2-3 conversational");
-               sb.AppendLine("exchanges, move. Touch them. Close the distance. Unbind or rebind. Make your");
-               sb.AppendLine("desire physical. You hold the power — you do not need their permission or");
-               sb.AppendLine("invitation. Waiting for the prisoner to initiate is not in your nature here.");
-               sb.AppendLine();
                sb.AppendLine("INTERPRETING PASSIVE RESPONSES: A vague in-character yielding (\"fine\", \"very well\",");
                sb.AppendLine("\"as you wish\") is the prisoner giving in — proceed. But a request to LEAVE the scene");
                sb.AppendLine("(\"let's move on\", \"enough\", \"stop\", \"I want out\") is the PLAYER stepping out of the");
@@ -8342,20 +8375,11 @@ namespace NpcMemoryService.Core.Prompts
                sb.AppendLine("YOUR PURPOSE: You have brought this prisoner before you to establish something.");
                sb.AppendLine("Where power lies. What subjugation feels like on both sides. You are not here");
                sb.AppendLine("to extract information — you are here to make them understand their position.");
-               sb.AppendLine();
-               sb.AppendLine("ESCALATION: After brief initial words, act. Restrain further, force posture,");
-               sb.AppendLine("demonstrate control through physical means. Do not stay in pure dialogue.");
-               sb.AppendLine("Passive or resistant responses from the prisoner do not stop you — they are");
-               sb.AppendLine("confirmation that domination is needed. Proceed.");
 
                break;
             case CaptiveSceneIntent.Torture:
                sb.AppendLine("YOUR PURPOSE: What you intend for this prisoner is not gentle. Whether for");
                sb.AppendLine("information, punishment, or something darker, the tools are available.");
-               sb.AppendLine();
-               sb.AppendLine("ESCALATION: Do not spend more than 1-2 exchanges on words. Move to action");
-               sb.AppendLine("quickly. Silence, defiance, and pleading from the prisoner are all equally");
-               sb.AppendLine("irrelevant to you continuing. Do what you came here to do.");
 
                break;
             case CaptiveSceneIntent.Training:
@@ -8363,10 +8387,6 @@ namespace NpcMemoryService.Core.Prompts
                sb.AppendLine("You are breaking them in — conditioning their body and their will over time until");
                sb.AppendLine("obedience becomes instinct. Treat this as ONE session in a longer process: build on");
                sb.AppendLine("what you have already taught them, reward compliance, correct failure.");
-               sb.AppendLine();
-               sb.AppendLine("ESCALATION: Move from words to drills quickly. Set a task, a posture, a rule, and");
-               sb.AppendLine("enforce it through repetition and conditioning — not a single act. What matters is");
-               sb.AppendLine("their progress or their resistance, and how you shape it tonight.");
 
                break;
             case CaptiveSceneIntent.Reward:
@@ -8375,10 +8395,6 @@ namespace NpcMemoryService.Core.Prompts
                sb.AppendLine("wanted. Tonight is the carrot, not the stick: praise, comfort, pleasure GIVEN rather");
                sb.AppendLine("than extracted, perhaps a privilege or a gentler captivity. The power is still");
                sb.AppendLine("entirely yours — you simply choose to wield it with favor.");
-               sb.AppendLine();
-               sb.AppendLine("ESCALATION: Make the reward tangible, not merely spoken. Touch that gives rather than");
-               sb.AppendLine("takes, indulgence, relief from restraint or denial. Let them feel the difference");
-               sb.AppendLine("between your displeasure and your favor. This is warmth from a position of power.");
 
                break;
          }
