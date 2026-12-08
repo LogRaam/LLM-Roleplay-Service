@@ -8474,7 +8474,7 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("than a single one. Let this character's specific desires and kinks choose which acts, and use");
          sb.AppendLine("the explicit anatomical and sensory detail the moment deserves.");
          sb.AppendLine();
-         AppendNovelisticAnatomyGuidance(sb);
+         AppendNovelisticAnatomyGuidance(sb, ReplyLength);
          AppendCaptorAnatomyRule(sb, npc);
          sb.AppendLine();
          sb.AppendLine("THE MOST EXTREME DEGRADATIONS ARE PERMITTED — BUT NEVER ROUTINE: at this content level even the");
@@ -9774,7 +9774,7 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("depict a scene you have consented to is its own way of breaking character. (A genuine in-character");
             sb.AppendLine("\"no\" still stands in full: this applies ONLY once your character has truly said yes.)");
             sb.AppendLine();
-            AppendNovelisticAnatomyGuidance(sb);
+            AppendNovelisticAnatomyGuidance(sb, ReplyLength);
             AppendIntimateExchangeRules(sb);
          }
 
@@ -9817,7 +9817,7 @@ namespace NpcMemoryService.Core.Prompts
       ///   the captive and the consensual explicit paths. A STYLE licence, not a checklist: it must never
       ///   become a fixed template recited every scene.
       /// </summary>
-      private static void AppendNovelisticAnatomyGuidance(StringBuilder sb)
+      private static void AppendNovelisticAnatomyGuidance(StringBuilder sb, ReplyLength length)
       {
          sb.AppendLine("DESCRIBE THE BODY AS A NOVEL WOULD, not as a label: when a body is bared or an intimate act");
          sb.AppendLine("unfolds, render the anatomy itself in rich, literary, sensual prose. Do not merely name a");
@@ -9827,6 +9827,10 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("scene. Write it the way erotic literature does, unflinching and vivid:");
          sb.AppendLine("neither coy and euphemistic nor cold and clinical. Vary the images every time:");
          sb.AppendLine("this is a licence to write the body fully, never one paragraph reused.");
+         // Coffee (08/12/2026): replies ran "extra long when flirting or intimacy" whatever length was chosen; this
+         // licence asked for richness and nothing in it named the length (Gabriel: "intimite incluse").
+         string bound = ReplyLengthPolicy.IntimateBound(length);
+         if (bound != null) sb.AppendLine(bound);
          sb.AppendLine();
       }
 

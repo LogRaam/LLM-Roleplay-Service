@@ -133,6 +133,9 @@ namespace NpcMemoryService.Core.Services
          // The words the character has worn out ride on the player's new line, on the wire only: they change every
          // turn, and anywhere in the system prompt they would cut the provider's automatic cache before the history.
          messages = WornPhrasePolicy.OnTheLastLine(messages, WornPhrasePolicy.Render(WornPhrasePolicy.Of(ownLines, new[] {(PromptBuilder as NpcMemoryService.Core.Prompts.PromptBuilder)?.PlayerName, npc?.Name})));
+         // The length the player chose rides last of all (Coffee, 08/12/2026: Short held at first, then grew with the
+         // conversation): taught only at the top of the prompt, it lost to the model's own earlier replies.
+         messages = WornPhrasePolicy.OnTheLastLine(messages, ReplyLengthPolicy.TurnReminder(ChosenReplyLength()));
 
          LlmParameters parameters = allowTruncationRetry && maxTokens == ChatParameters.MaxTokens
             ? ChatParameters
@@ -229,6 +232,9 @@ namespace NpcMemoryService.Core.Services
             PinnedLeading = session.PinnedLeading, KeepAtLeast = keepAtLeast
          });
 
+      // The length the player chose, read off the real prompt builder; Full (no reminder) for any other builder.
+      private ReplyLength ChosenReplyLength() => (PromptBuilder as NpcMemoryService.Core.Prompts.PromptBuilder)?.ReplyLength ?? ReplyLength.Full;
+
       private int DeclaredWindow()
       {
          try { return Math.Max(0, ContextWindowProvider?.Invoke() ?? 0); }
@@ -289,6 +295,9 @@ namespace NpcMemoryService.Core.Services
                   PresencePenalty = ChatParameters.PresencePenalty, AllowTruncationRetry = false
                };
          }
+
+         // The chosen length, last, as in ChatAsync: a commoner's prompt teaches it too, and drifts the same way.
+         messages = WornPhrasePolicy.OnTheLastLine(messages, ReplyLengthPolicy.TurnReminder(ChosenReplyLength()));
 
          var request = new LlmRequest {
             SystemPrompt = systemPrompt,
