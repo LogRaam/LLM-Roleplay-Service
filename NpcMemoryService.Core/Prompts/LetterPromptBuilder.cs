@@ -34,11 +34,18 @@ namespace NpcMemoryService.Core.Prompts
 
       // When the host knows where the writer currently is, ground the letter there and forbid drifting to
       // a remembered town; when it does not (null/blank), fall back to the guard against naming any place.
+      // Modslave (Discord, 09/12/2026): letters invited the player to a place the writer had already left, so he crossed
+      // the map for nothing. A lord does not wait. So when the writer invites the player, it must say, IN ITS OWN WORDS (not
+      // a set phrase), that it is only where it is for now and may have moved by the time the letter arrives. This holds the
+      // no-appointments rule (no fixed day, no promise to wait) while letting an honest "seek me near here" through.
       private static string WhereaboutsLine(string? whereabouts)
          => string.IsNullOrWhiteSpace(whereabouts)
             ? LocationGuard
             : $"You are presently {whereabouts!.Trim()}. If your letter mentions where you are, it is there and " +
-              "nowhere else; never place yourself in a town merely because an old memory named it.";
+              "nowhere else; never place yourself in a town merely because an old memory named it. By the time this reaches " +
+              "the player you may well have moved on, so if you ask them to come to you, convey in your own words that they " +
+              "should seek you there but may have to look nearby, that something could yet draw you from the region, and " +
+              "never promise to wait or name a day to meet.";
 
       // Appends where the writer is, then (when the host knows it) where the PLAYER is / whether they are
       // together, so a letter does not summon a player home who is standing in the same hall.

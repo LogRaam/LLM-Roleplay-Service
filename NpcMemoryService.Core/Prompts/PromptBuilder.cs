@@ -3038,11 +3038,23 @@ namespace NpcMemoryService.Core.Prompts
       ///   meeting nobody could have kept. Until a real rendezvous exists, characters must not make one, and the
       ///   second half matters as much as the first: promises already written into saves keep coming back.
       /// </summary>
-      private static void AppendNoAppointments(StringBuilder sb)
+      private static void AppendNoAppointments(StringBuilder sb, LeanPromptLevel lean)
       {
          sb.AppendLine("MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to");
          sb.AppendLine("meet again (\"come to Epicrotea in three days\", \"meet me at the tavern tonight\"). Ask for what you");
          sb.AppendLine("want now, say you will write, or leave it that you will speak again when your paths next cross.");
+         // Modslave (Discord, 09/12/2026): a letter inviting the player to where the writer was had him cross the map for
+         // nothing. Saying where you ARE now (which may change) is not an appointment, so it is allowed; promising to be
+         // somewhere at a set time, or to wait, is not. The distinction keeps yozakura12's fix while letting an honest
+         // "seek me near here, though I may have moved" through. Full only: Lean leans on the blunt rule above (where the
+         // letter's own may-move caveat already avoids fixing a time), to hold its token budget.
+         if (lean != LeanPromptLevel.Lean)
+         {
+            sb.AppendLine("You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you");
+            sb.AppendLine("may have moved on by the time they come and never promise to wait or name a day: where you happen to");
+            sb.AppendLine("stand is not an appointment.");
+         }
+
          sb.AppendLine("And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting");
          sb.AppendLine("was ever one they could keep.");
          sb.AppendLine();

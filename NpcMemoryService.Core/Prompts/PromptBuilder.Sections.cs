@@ -101,7 +101,7 @@ namespace NpcMemoryService.Core.Prompts
          // intimate scene never mints a quest from a vow).
          Section("active_quests", PromptZone.Prefix, (b, sb, s) => { if (s.Context?.PlayerStatus != PlayerStatusVsNpc.Captive && s.Context?.SuppressQuests != true) b.AppendActiveQuests(sb, s.Npc, s.Context?.QuestsKnownThrough); }),
          Section("native_quest_note", PromptZone.Prefix, (b, sb, s) => { if (s.Context?.PlayerStatus != PlayerStatusVsNpc.Captive && s.Context?.SuppressQuests != true) b.AppendNativeQuestNote(sb, s.Context); }),
-         Section("no_appointments", PromptZone.Prefix, (b, sb, s) => AppendNoAppointments(sb)),
+         Section("no_appointments", PromptZone.Prefix, (b, sb, s) => AppendNoAppointments(sb, s.Lean)),
          Section("current_stance", PromptZone.Prefix, (b, sb, s) => AppendCurrentStance(sb, s.Npc)),
          Section("regard_shadow_note", PromptZone.Prefix, (b, sb, s) => AppendRegardShadowNote(sb, s.Context)),
          Section("stance_note", PromptZone.Prefix, (b, sb, s) => AppendStanceNote(sb, s.Context)),

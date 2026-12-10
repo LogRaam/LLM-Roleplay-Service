@@ -521,6 +521,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -1253,6 +1256,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -1985,6 +1991,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -2813,6 +2822,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -3537,6 +3549,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -4296,6 +4311,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -5028,6 +5046,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -5760,6 +5781,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -6492,6 +6516,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -7224,6 +7251,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 
@@ -7956,6 +7986,9 @@ Allegiances in these memories are as they stood then; where the player's standin
 MEETINGS YOU CANNOT ARRANGE: the game keeps no appointments, so never fix a place and a time to
 meet again ("come to Epicrotea in three days", "meet me at the tavern tonight"). Ask for what you
 want now, say you will write, or leave it that you will speak again when your paths next cross.
+You MAY say where you are NOW and invite the player to seek you there, so long as you make clear you
+may have moved on by the time they come and never promise to wait or name a day: where you happen to
+stand is not an appointment.
 And never reproach the player for missing a meeting, whoever seemed to arrange it: no such meeting
 was ever one they could keep.
 

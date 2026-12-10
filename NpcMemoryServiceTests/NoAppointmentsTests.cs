@@ -59,6 +59,28 @@ namespace NpcMemoryServiceTests
          Build(LeanPromptLevel.Lean).Should().Contain("MEETINGS YOU CANNOT ARRANGE");
       }
 
+      // STAKE: Modslave (Discord, 09/12/2026): a letter invited the player to where the writer was, who had left, so he
+      // crossed the map for nothing. Saying where you ARE now (which may change) is not an appointment: the full rule
+      // allows it with a may-move caveat, so an honest "seek me near here" is not swept up by the blunt prohibition.
+      [Test]
+      public void GIVEN_the_full_rule_WHEN_read_THEN_stating_where_you_are_now_with_a_may_move_caveat_is_allowed()
+      {
+         string prompt = Build(LeanPromptLevel.Full);
+
+         prompt.Should().Contain("You MAY say where you are NOW");
+         prompt.Should().Contain("where you happen to");
+         prompt.Should().Contain("is not an appointment");
+      }
+
+      // STAKE: Lean leans on the blunt rule to hold its tight token budget (adding the elaboration to the always-on prefix
+      // tipped LeanRealPromptBudgetTests over for the tournament fix); the letter's own may-move caveat still avoids a fixed
+      // time there, so the clarification is Full only and must NOT appear at Lean.
+      [Test]
+      public void GIVEN_a_compact_prompt_WHEN_built_THEN_the_may_move_clarification_is_left_out()
+      {
+         Build(LeanPromptLevel.Lean).Should().NotContain("is not an appointment");
+      }
+
       private static string Build(LeanPromptLevel lean)
          => new PromptBuilder().BuildSystemPrompt(
             new NpcProfile {Id = "n", Name = "Test Lord", Faction = "Vlandia", Clan = "dey Meroc"},
