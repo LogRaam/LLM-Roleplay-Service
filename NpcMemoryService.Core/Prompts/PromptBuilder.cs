@@ -1862,6 +1862,8 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("TOURNAMENTS BEING HELD (word you have had; these are the ones you know of):");
             foreach (string tournament in context.TournamentsHeld)
                sb.AppendLine($"- {tournament}");
+            // whiskeypatt (Discord, 09/12/2026): an NPC invented a tournament prize ("a horse" where it was armour). Only a listed prize is yours to name.
+            sb.AppendLine("Name a prize only where one is given here; of a tournament with none named, or one not in this list, do not invent its prize: say you have not heard what it offers.");
             sb.AppendLine();
          }
 
@@ -2795,6 +2797,10 @@ namespace NpcMemoryService.Core.Prompts
          // (peace has no [ACTION], so it is already covered) rather than spend its short budget on this elaboration.
          if (lean != LeanPromptLevel.Lean)
          {
+            // whiskeypatt (Discord, 09/12/2026): an NPC invented a tournament prize ("a horse" where it was armour). Full
+            // only: Lean leans on the general "do not invent concrete facts" rule above rather than spend its short budget here.
+            sb.AppendLine("This includes a tournament's prize or terms: name them only for a tournament your situation above");
+            sb.AppendLine("lists with them, and of any other tournament say you have not heard what it offers rather than guess.");
             sb.AppendLine("WAR AND PEACE between realms are your RULER'S to decide, never yours: you may carry a message,");
             sb.AppendLine("voice a grievance, or say you will put the matter to your liege, but you cannot make peace, agree a");
             sb.AppendLine("truce, or arrange a binding parley in this conversation, so never stage one as if it were settled.");
@@ -10140,6 +10146,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("description: one or two sentences in your own voice, asking for EXACTLY the deed the type records");
          sb.AppendLine("(provide_goods = goods handed to you, here). A deed no type records (an escort, safe passage, a");
          sb.AppendLine("road to guard, goods carried elsewhere) is no task: write no [QUEST] for it.");
+         // whiskeypatt (Discord, 09/12/2026): asked a thousand sacks of grain, the card said 200, because the words carried
+         // one number and required_count another, which the game then trimmed. The two numbers must be one.
+         sb.AppendLine("When a type carries a count (provide_goods, reinforce_garrison, recruit_troops), the number you name in");
+         sb.AppendLine("your words must be the SAME as required_count, and a reasonable one: the game trims an excessive count,");
+         sb.AppendLine("and then your words and the journal would disagree.");
          sb.AppendLine("[/QUEST]");
          sb.AppendLine();
          sb.AppendLine("For example:");

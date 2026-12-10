@@ -44,6 +44,18 @@ namespace NpcMemoryServiceTests
          prompt.Should().Contain("NO token, trophy");
       }
 
+      // whiskeypatt (Discord, 09/12/2026): asked a thousand sacks of grain, the task card said 200, because the words named
+      // one number and required_count another, which the game clamped. The teaching must tie the two numbers together, or the
+      // journal and the giver's words disagree.
+      [Test]
+      public void GIVEN_a_count_bearing_task_WHEN_teaching_task_issuance_THEN_the_words_number_must_match_required_count()
+      {
+         string prompt = BuildWithQuests(Npc());
+
+         prompt.Should().Contain("the number you name in");
+         prompt.Should().Contain("must be the SAME as required_count");
+      }
+
       // Companion fix to the proof-item guard: since the player can no longer be asked to bring back a
       // token, the giver must instead be able to tell them WHERE to go ("the lair lies to the north of..");
       // a computed bearing with no path to the prompt would leave the giver unable to answer that.

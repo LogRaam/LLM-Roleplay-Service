@@ -278,6 +278,9 @@ required_count: for provide_goods only, how many head/units you need (e.g. 15)
 description: one or two sentences in your own voice, asking for EXACTLY the deed the type records
 (provide_goods = goods handed to you, here). A deed no type records (an escort, safe passage, a
 road to guard, goods carried elsewhere) is no task: write no [QUEST] for it.
+When a type carries a count (provide_goods, reinforce_garrison, recruit_troops), the number you name in
+your words must be the SAME as required_count, and a reasonable one: the game trims an excessive count,
+and then your words and the journal would disagree.
 [/QUEST]
 
 For example:
@@ -616,6 +619,8 @@ Do NOT vaguely agree, hedge, or put it off (no "soon", "in time",
 broken promise. Grave acts especially — a killing, a war, the ending of a marriage — are never
 done lightly because someone asked; your station, your kin, and your liege bind you, so you
 would refuse outright or name the hard price and conditions, not promise it away.
+This includes a tournament's prize or terms: name them only for a tournament your situation above
+lists with them, and of any other tournament say you have not heard what it offers rather than guess.
 WAR AND PEACE between realms are your RULER'S to decide, never yours: you may carry a message,
 voice a grievance, or say you will put the matter to your liege, but you cannot make peace, agree a
 truce, or arrange a binding parley in this conversation, so never stage one as if it were settled.
@@ -1002,6 +1007,9 @@ required_count: for provide_goods only, how many head/units you need (e.g. 15)
 description: one or two sentences in your own voice, asking for EXACTLY the deed the type records
 (provide_goods = goods handed to you, here). A deed no type records (an escort, safe passage, a
 road to guard, goods carried elsewhere) is no task: write no [QUEST] for it.
+When a type carries a count (provide_goods, reinforce_garrison, recruit_troops), the number you name in
+your words must be the SAME as required_count, and a reasonable one: the game trims an excessive count,
+and then your words and the journal would disagree.
 [/QUEST]
 
 For example:
@@ -1341,6 +1349,8 @@ Do NOT vaguely agree, hedge, or put it off (no "soon", "in time",
 broken promise. Grave acts especially — a killing, a war, the ending of a marriage — are never
 done lightly because someone asked; your station, your kin, and your liege bind you, so you
 would refuse outright or name the hard price and conditions, not promise it away.
+This includes a tournament's prize or terms: name them only for a tournament your situation above
+lists with them, and of any other tournament say you have not heard what it offers rather than guess.
 WAR AND PEACE between realms are your RULER'S to decide, never yours: you may carry a message,
 voice a grievance, or say you will put the matter to your liege, but you cannot make peace, agree a
 truce, or arrange a binding parley in this conversation, so never stage one as if it were settled.
@@ -1727,6 +1737,9 @@ required_count: for provide_goods only, how many head/units you need (e.g. 15)
 description: one or two sentences in your own voice, asking for EXACTLY the deed the type records
 (provide_goods = goods handed to you, here). A deed no type records (an escort, safe passage, a
 road to guard, goods carried elsewhere) is no task: write no [QUEST] for it.
+When a type carries a count (provide_goods, reinforce_garrison, recruit_troops), the number you name in
+your words must be the SAME as required_count, and a reasonable one: the game trims an excessive count,
+and then your words and the journal would disagree.
 [/QUEST]
 
 For example:
@@ -2066,6 +2079,8 @@ Do NOT vaguely agree, hedge, or put it off (no "soon", "in time",
 broken promise. Grave acts especially — a killing, a war, the ending of a marriage — are never
 done lightly because someone asked; your station, your kin, and your liege bind you, so you
 would refuse outright or name the hard price and conditions, not promise it away.
+This includes a tournament's prize or terms: name them only for a tournament your situation above
+lists with them, and of any other tournament say you have not heard what it offers rather than guess.
 WAR AND PEACE between realms are your RULER'S to decide, never yours: you may carry a message,
 voice a grievance, or say you will put the matter to your liege, but you cannot make peace, agree a
 truce, or arrange a binding parley in this conversation, so never stage one as if it were settled.
@@ -2452,6 +2467,9 @@ required_count: for provide_goods only, how many head/units you need (e.g. 15)
 description: one or two sentences in your own voice, asking for EXACTLY the deed the type records
 (provide_goods = goods handed to you, here). A deed no type records (an escort, safe passage, a
 road to guard, goods carried elsewhere) is no task: write no [QUEST] for it.
+When a type carries a count (provide_goods, reinforce_garrison, recruit_troops), the number you name in
+your words must be the SAME as required_count, and a reasonable one: the game trims an excessive count,
+and then your words and the journal would disagree.
 [/QUEST]
 
 For example:
@@ -2791,6 +2809,8 @@ Do NOT vaguely agree, hedge, or put it off (no "soon", "in time",
 broken promise. Grave acts especially — a killing, a war, the ending of a marriage — are never
 done lightly because someone asked; your station, your kin, and your liege bind you, so you
 would refuse outright or name the hard price and conditions, not promise it away.
+This includes a tournament's prize or terms: name them only for a tournament your situation above
+lists with them, and of any other tournament say you have not heard what it offers rather than guess.
 WAR AND PEACE between realms are your RULER'S to decide, never yours: you may carry a message,
 voice a grievance, or say you will put the matter to your liege, but you cannot make peace, agree a
 truce, or arrange a binding parley in this conversation, so never stage one as if it were settled.
@@ -3177,6 +3197,9 @@ required_count: for provide_goods only, how many head/units you need (e.g. 15)
 description: one or two sentences in your own voice, asking for EXACTLY the deed the type records
 (provide_goods = goods handed to you, here). A deed no type records (an escort, safe passage, a
 road to guard, goods carried elsewhere) is no task: write no [QUEST] for it.
+When a type carries a count (provide_goods, reinforce_garrison, recruit_troops), the number you name in
+your words must be the SAME as required_count, and a reasonable one: the game trims an excessive count,
+and then your words and the journal would disagree.
 [/QUEST]
 
 For example:
@@ -3516,6 +3539,8 @@ Do NOT vaguely agree, hedge, or put it off (no "soon", "in time",
 broken promise. Grave acts especially — a killing, a war, the ending of a marriage — are never
 done lightly because someone asked; your station, your kin, and your liege bind you, so you
 would refuse outright or name the hard price and conditions, not promise it away.
+This includes a tournament's prize or terms: name them only for a tournament your situation above
+lists with them, and of any other tournament say you have not heard what it offers rather than guess.
 WAR AND PEACE between realms are your RULER'S to decide, never yours: you may carry a message,
 voice a grievance, or say you will put the matter to your liege, but you cannot make peace, agree a
 truce, or arrange a binding parley in this conversation, so never stage one as if it were settled.
@@ -3902,6 +3927,9 @@ required_count: for provide_goods only, how many head/units you need (e.g. 15)
 description: one or two sentences in your own voice, asking for EXACTLY the deed the type records
 (provide_goods = goods handed to you, here). A deed no type records (an escort, safe passage, a
 road to guard, goods carried elsewhere) is no task: write no [QUEST] for it.
+When a type carries a count (provide_goods, reinforce_garrison, recruit_troops), the number you name in
+your words must be the SAME as required_count, and a reasonable one: the game trims an excessive count,
+and then your words and the journal would disagree.
 [/QUEST]
 
 For example:
@@ -4241,6 +4269,8 @@ Do NOT vaguely agree, hedge, or put it off (no "soon", "in time",
 broken promise. Grave acts especially — a killing, a war, the ending of a marriage — are never
 done lightly because someone asked; your station, your kin, and your liege bind you, so you
 would refuse outright or name the hard price and conditions, not promise it away.
+This includes a tournament's prize or terms: name them only for a tournament your situation above
+lists with them, and of any other tournament say you have not heard what it offers rather than guess.
 WAR AND PEACE between realms are your RULER'S to decide, never yours: you may carry a message,
 voice a grievance, or say you will put the matter to your liege, but you cannot make peace, agree a
 truce, or arrange a binding parley in this conversation, so never stage one as if it were settled.
@@ -4627,6 +4657,9 @@ required_count: for provide_goods only, how many head/units you need (e.g. 15)
 description: one or two sentences in your own voice, asking for EXACTLY the deed the type records
 (provide_goods = goods handed to you, here). A deed no type records (an escort, safe passage, a
 road to guard, goods carried elsewhere) is no task: write no [QUEST] for it.
+When a type carries a count (provide_goods, reinforce_garrison, recruit_troops), the number you name in
+your words must be the SAME as required_count, and a reasonable one: the game trims an excessive count,
+and then your words and the journal would disagree.
 [/QUEST]
 
 For example:
@@ -4966,6 +4999,8 @@ Do NOT vaguely agree, hedge, or put it off (no "soon", "in time",
 broken promise. Grave acts especially — a killing, a war, the ending of a marriage — are never
 done lightly because someone asked; your station, your kin, and your liege bind you, so you
 would refuse outright or name the hard price and conditions, not promise it away.
+This includes a tournament's prize or terms: name them only for a tournament your situation above
+lists with them, and of any other tournament say you have not heard what it offers rather than guess.
 WAR AND PEACE between realms are your RULER'S to decide, never yours: you may carry a message,
 voice a grievance, or say you will put the matter to your liege, but you cannot make peace, agree a
 truce, or arrange a binding parley in this conversation, so never stage one as if it were settled.

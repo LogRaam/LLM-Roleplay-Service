@@ -48,5 +48,15 @@ namespace NpcMemoryServiceTests
       {
          Build(new EncounterContext()).Should().NotContain(Heading);
       }
+
+      // STAKE: whiskeypatt (Discord, 09/12/2026): an NPC invented a tournament prize ("a horse" where it was armour). When
+      // the section lists tournaments, it must tell the character to name only a prize given here, or the invention returns.
+      [Test]
+      public void GIVEN_tournaments_listed_WHEN_the_prompt_is_built_THEN_it_forbids_inventing_a_prize()
+      {
+         string prompt = Build(new EncounterContext {TournamentsHeld = new[] {"at Pravend, in your own realm, the prize a Noble Bow"}});
+
+         prompt.Should().Contain("Name a prize only where one is given here").And.Contain("do not invent its prize");
+      }
    }
 }

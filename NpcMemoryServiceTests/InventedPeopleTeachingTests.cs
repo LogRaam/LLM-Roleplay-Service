@@ -38,5 +38,17 @@ namespace NpcMemoryServiceTests
          prompt.Should().Contain("that is not named in this prompt");
          prompt.Should().Contain("or say you do not know them.");
       }
+
+      // whiskeypatt (Discord, 09/12/2026): an NPC invented a tournament prize ("a horse" where it was armour). Event details
+      // sit on this same boundary. Full only: Lean leans on the general "do not invent concrete facts" rule, to hold its budget
+      // (the elaboration here would tip Lean over the token ceiling), so this is asserted at Full and NOT required at Lean.
+      [Test]
+      public void GIVEN_a_full_prompt_WHEN_built_THEN_a_tournament_prize_is_not_to_be_invented()
+      {
+         string prompt = Build(LeanPromptLevel.Full);
+
+         prompt.Should().Contain("tournament's prize or terms");
+         prompt.Should().Contain("name them only for a tournament your situation above");
+      }
    }
 }

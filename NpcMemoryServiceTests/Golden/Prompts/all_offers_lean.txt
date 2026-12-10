@@ -1192,6 +1192,7 @@ You have seen them; never be surprised to hear of them. Mention them only when t
 
 TOURNAMENTS BEING HELD (word you have had; these are the ones you know of):
 - [TournamentsHeld item]
+Name a prize only where one is given here; of a tournament with none named, or one not in this list, do not invent its prize: say you have not heard what it offers.
 
 WHERE YOU ARE:
 [CurrentLocationNote]
