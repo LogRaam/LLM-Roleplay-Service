@@ -265,6 +265,13 @@ namespace NpcMemoryService.Core.Models
       ///   lettre d'aveux ou d'amour serait tres bien"). Written only when the conversation itself would let them say it
       ///   first; said once; no follow-up if the player stays silent. Added last to preserve old-save ordinals.
       /// </summary>
-      LoveConfession
+      LoveConfession,
+
+      /// <summary>
+      ///   A spectator taken by the player's win in the lists writes as an admirer (Gabriel, 10/12/2026: "une lettre d'un ou
+      ///   d'une admiratrice qui pourrait etre seduite par le succes et la visibilite du joueur"). Chaste when adult content
+      ///   is off, bolder when it is on, as the Context says. Added last to preserve old-save ordinals.
+      /// </summary>
+      TournamentAdmirer
    }
 }
