@@ -191,7 +191,7 @@ namespace NpcMemoryService.Core.Prompts
       /// </summary>
       public static string BuildReplyLetterMessage(
          NpcProfile npc, string playerReply, LetterReason originalReason, string playerName, string? whereabouts = null, string? playerSituation = null,
-         string? writtenBy = null, Mood.DayMood? mood = null, bool onPatrol = false, string? yourLetter = null)
+         string? writtenBy = null, Mood.DayMood? mood = null, bool onPatrol = false, string? yourLetter = null, string? context = null)
       {
          var sb = new StringBuilder();
          sb.AppendLine("[LETTER REPLY GENERATION — INTERNAL INSTRUCTION, DO NOT INCLUDE IN YOUR RESPONSE]");
@@ -202,6 +202,14 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
          sb.AppendLine($"Original occasion: {DescribeReason(originalReason)}");
          sb.AppendLine();
+         // An occasion whose line defers to its Context (the tournament admirer: how far they may go, the player's
+         // marriage) keeps that boundary in the reply too (Gabriel 10/12/2026: adult off, a congratulation only).
+         if (!string.IsNullOrWhiteSpace(context))
+         {
+            sb.AppendLine($"Context: {context!.Trim()}");
+            sb.AppendLine();
+         }
+
          // A letter another mod wrote for this character was never generated here, so no memory of its substance may
          // exist yet: the character is shown what they wrote (tashmetu, 18/10/2026: a tournament invitation).
          if (!string.IsNullOrWhiteSpace(yourLetter))

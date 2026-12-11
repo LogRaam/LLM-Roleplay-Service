@@ -42,6 +42,24 @@ namespace NpcMemoryServiceTests
          prompt.Should().Contain("as a competitor who means to meet them again");
       }
 
+      // STAKE: Gabriel: "Si adulte desactive, une lettre de felicitation est acceptable". The admirer's answer to the player
+      // keeps the boundary its first letter had; without it, a chaste game's second letter could turn into a proposition.
+      [Test]
+      public void GIVEN_an_admirer_reply_with_its_boundary_WHEN_it_is_written_THEN_the_boundary_is_in_the_prompt()
+      {
+         string prompt = LetterPromptBuilder.BuildReplyLetterMessage(Lady(), "Thank you for your kind words.", LetterReason.TournamentAdmirer, "Fercread",
+            context: "Keep it a courteous, chaste letter of congratulation and admiration.");
+
+         prompt.Should().Contain("Context: Keep it a courteous, chaste letter of congratulation and admiration.");
+      }
+
+      // STAKE: a reply with no boundary given adds no empty Context line to every other letter's answer.
+      [Test]
+      public void GIVEN_a_reply_without_context_WHEN_it_is_written_THEN_no_context_line_appears()
+      {
+         LetterPromptBuilder.BuildReplyLetterMessage(Lady(), "Well met.", LetterReason.RealmTidings, "Fercread").Should().NotContain("\nContext: ");
+      }
+
       // STAKE: a LetterReason is saved as its ordinal; the new one must follow the last before it.
       [Test]
       public void GIVEN_the_admirer_reason_WHEN_its_ordinal_is_read_THEN_it_follows_the_love_confession()
