@@ -6599,7 +6599,7 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
-      private static string ClanTierLabel(int tier) => tier switch {
+      internal static string ClanTierLabel(int tier) => tier switch {
          1 => "minor",
          2 => "notable",
          3 => "noble",
@@ -9937,6 +9937,14 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine($"Clan: {PlayerClanName} (already the last word of their name: never repeat it after the name)");
          else if (hasClan)
             sb.AppendLine($"Clan: {PlayerClanName}");
+         // Who they are today, for one who knows them (Dutch [CHIM], 10/12/2026: "I became an Archon but NPC still thinks
+         // me a mercenary"). A stranger learns only what the fame line gives.
+         string? station = context?.PlayerNameIsNewsToSpeaker == true ? null : PlayerStationNote.Line(context?.PlayerStation);
+         if (station != null)
+         {
+            sb.AppendLine(station);
+            if (lean != LeanPromptLevel.Lean) sb.AppendLine(PlayerStationNote.OlderNews);
+         }
          if (hasAppearance)
          {
             sb.AppendLine();

@@ -247,6 +247,36 @@ namespace NpcMemoryService.Core.Prompts
          return sb.ToString();
       }
 
+      /// <summary>
+      ///   Dutch [CHIM] (Discord, 10/12/2026): "you can get one letter that references the most recent letter you wrote, then
+      ///   another letter that comes later and references a thing that you did/wrote way before", and nine answers to his
+      ///   taunts that each said the same thing. A letter was written with no sight of the letters before it: only memories,
+      ///   some a year old. This puts the latest letters of the exchange (rendered by the host, oldest first, cut at what the
+      ///   writer knew) right under the instruction's heading, and asks the writer to go on from the last one without saying
+      ///   again what was said: a model shown its own letters copies them otherwise. No lines, no change.
+      /// </summary>
+      public static string WithCorrespondence(string message, string? correspondence, string playerName)
+      {
+         if (string.IsNullOrWhiteSpace(correspondence) || string.IsNullOrEmpty(message)) return message;
+
+         int firstLineEnd = message.IndexOf('\n');
+         string head = firstLineEnd < 0 ? message + "\n" : message.Substring(0, firstLineEnd + 1);
+         string rest = firstLineEnd < 0 ? "" : message.Substring(firstLineEnd + 1);
+
+         var sb = new StringBuilder(head);
+         sb.AppendLine($"YOUR LATEST LETTERS WITH {playerName}, oldest first (what you write now comes after the last of them):");
+         sb.AppendLine(correspondence!.TrimEnd());
+         sb.AppendLine(CorrespondenceRule);
+         sb.AppendLine();
+
+         return sb.Append(rest).ToString();
+      }
+
+      /// <summary>How the writer is to use the letters before theirs.</summary>
+      internal const string CorrespondenceRule =
+         "Write on from the most recent of these. Never raise an older matter again as though it were new, never say again " +
+         "what you already wrote, and do not reuse its words, its arguments or its jests: answer what stands now, or move on.";
+
       // ── Helpers ─────────────────────────────────────────────────────────────
 
       // Gabriel (16/10/2026): a patrolling companion keeps on until the player says stop, in chat or by letter. A letter

@@ -2377,6 +2377,14 @@ namespace NpcMemoryService.Core.Models
       /// </summary>
       public IReadOnlyDictionary<string, PromptSectionText>? PromptTexts { get; init; }
 
+      /// <summary>
+      ///   Who the player is in the world today (a crown, an oath, a contract, their house's holdings), for a character who
+      ///   knows them; rendered by <see cref="Prompts.PlayerStationNote" /> in THE PLAYER. Null says nothing. Never given to a
+      ///   stranger the player's name is news to (<see cref="PlayerNameIsNewsToSpeaker" />). Dutch [CHIM], 10/12/2026: "I
+      ///   became an Archon but NPC still thinks me a mercenary".
+      /// </summary>
+      public PlayerStationFacts? PlayerStation { get; init; }
+
       public DiplomaticStatus WarStatus { get; init; } = DiplomaticStatus.Unknown;
 
       /// <summary>
