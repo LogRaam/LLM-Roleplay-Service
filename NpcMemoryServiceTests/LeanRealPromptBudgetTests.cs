@@ -172,6 +172,9 @@ namespace NpcMemoryServiceTests
             // (FactionGuidelinesPolicy, 2026-09-15), which is ~2,144 characters lighter than the file.
             // Measuring the un-narrowed file would over-report the budget by that much and hide progress.
             StationGuidelinesOverride = Filler(NarrowedGuidelinesChars),
+            // Who the player is today, in every talk with one who knows them since 12/12/2026 (Dutch [CHIM]): a ruler
+            // with many holdings is its longest form.
+            PlayerStation = new PlayerStationFacts {RuledRealmName = "Northern Empire", RulerTitle = "Emperor", ClanTier = 6, Towns = 5, Castles = 4},
             Bearer = new KnowledgeBearer {
                IsLord = true, HasHouse = true, IsPlayerCompanion = true, HoldsASeat = true
             },

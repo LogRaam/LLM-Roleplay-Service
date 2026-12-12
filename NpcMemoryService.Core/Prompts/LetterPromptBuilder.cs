@@ -161,7 +161,7 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("been made: never write as though you had received it, and settle such things in person.");
          AppendDay(sb, mood, writtenBy);
          AppendPlace(sb, whereabouts, playerSituation);
-         sb.AppendLine($"Write your reply in the SAME language as the quoted letter from {playerName} above, not the");
+         sb.AppendLine($"Write your reply in the SAME language as the letter from {playerName} you have just received, not the");
          sb.AppendLine("language of this internal instruction.");
          sb.AppendLine("Write ONLY the letter body after the DELAY line. Do not emit [EVENT], [ACTION], [STANCE], or");
          sb.AppendLine("any section other than the letter text, with the narrow exceptions below. No section headers.");
@@ -238,7 +238,7 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine(DateLine);
          AppendDay(sb, mood, writtenBy);
          AppendPlace(sb, whereabouts, playerSituation);
-         sb.AppendLine($"Write the letter in the same language as the quoted letter from {playerName} above, not the");
+         sb.AppendLine($"Write the letter in the same language as the letter from {playerName} you have just received, not the");
          sb.AppendLine("language of this internal instruction.");
          sb.AppendLine("Write ONLY the letter body in [DIALOGUE]. Do not emit [EVENT], [ACTION], [STANCE], or any");
          sb.AppendLine("section other than the letter text, with the one control line below. No section headers.");
@@ -264,7 +264,7 @@ namespace NpcMemoryService.Core.Prompts
          string rest = firstLineEnd < 0 ? "" : message.Substring(firstLineEnd + 1);
 
          var sb = new StringBuilder(head);
-         sb.AppendLine($"YOUR LATEST LETTERS WITH {playerName}, oldest first (what you write now comes after the last of them):");
+         sb.AppendLine($"YOUR LATEST LETTERS WITH {playerName}, oldest first (all of them came before the letter you write now):");
          sb.AppendLine(correspondence!.TrimEnd());
          sb.AppendLine(CorrespondenceRule);
          sb.AppendLine();
@@ -273,9 +273,11 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>How the writer is to use the letters before theirs.</summary>
+      // Neutral about which letter to answer: on a reply path the newest of these is the writer's own, and the letter to
+      // answer is the one quoted below them.
       internal const string CorrespondenceRule =
-         "Write on from the most recent of these. Never raise an older matter again as though it were new, never say again " +
-         "what you already wrote, and do not reuse its words, its arguments or its jests: answer what stands now, or move on.";
+         "Never raise an older matter again as though it were new, never say again what you already wrote, and do not reuse " +
+         "its words, its arguments or its jests.";
 
       // ── Helpers ─────────────────────────────────────────────────────────────
 

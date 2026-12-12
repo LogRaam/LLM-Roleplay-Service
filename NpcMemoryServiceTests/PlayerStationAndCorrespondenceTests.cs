@@ -60,7 +60,8 @@ namespace NpcMemoryServiceTests
          prompt.Should().Contain(PlayerStationNote.OlderNews);
       }
 
-      // STAKE: a stranger the name is news to learns only what the fame line gives, not the player's whole station.
+      // STAKE: a stranger the name is news to learns only what the fame line gives, not the player's whole station. (The
+      // host goes further: it sets the station only for one who knows the player in person.)
       [Test]
       public void GIVEN_a_stranger_who_never_heard_the_name_WHEN_the_prompt_is_built_THEN_the_station_is_not_given()
       {
@@ -79,8 +80,8 @@ namespace NpcMemoryServiceTests
          prompt.Should().NotContain(PlayerStationNote.OlderNews);
       }
 
-      // STAKE: Dutch's mixed letters. The latest letters sit right under the instruction's heading, with the rule to go
-      // on from the last and never say again what was said.
+      // STAKE: Dutch's mixed letters. The latest letters sit right under the instruction's heading, with the rule never to
+      // say again what was said ("each response he gave felt like 'I am not a fish'").
       [Test]
       public void GIVEN_letters_before_this_one_WHEN_the_letter_is_asked_for_THEN_they_come_first_with_the_rule_against_repeating()
       {
