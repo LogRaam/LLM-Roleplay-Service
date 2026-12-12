@@ -99,5 +99,33 @@ namespace NpcMemoryServiceTests
       {
          RegardCause.AsReported(RegardCause.Letter, selfTestRunning: false).Should().Be(RegardCause.Letter);
       }
+
+      // tashmetu (12/12/2026) moves regard from his own mods (a night together, a duel, a rescue) through CR's public door;
+      // Gabriel ruled no cap, a trace instead. The trace is the cause: a mirror into the game's relation, or a player
+      // reading the log, must tell which mod moved regard and for what, and tell it apart from CR's own causes.
+      // STAKE: a mod's change reported as "unspecified" leaves nobody able to say where a sudden +30 came from.
+      [Test]
+      public void GIVEN_a_mod_and_what_it_felt_WHEN_the_cause_is_built_THEN_it_names_the_mod_and_the_deed()
+      {
+         RegardCause.FromMod("bonds", "night").Should().Be("mod:bonds:night");
+      }
+
+      // tashmetu wrote he would send "bonds:<what>" as the cause; with the mod id "bonds" beside it the trace must not read
+      // "mod:bonds:bonds:night".
+      // STAKE: a doubled id splits one mod's changes across two names for a listener that groups by cause.
+      [Test]
+      public void GIVEN_a_what_that_already_names_the_mod_WHEN_the_cause_is_built_THEN_the_mod_is_not_named_twice()
+      {
+         RegardCause.FromMod("bonds", "bonds:night").Should().Be("mod:bonds:night");
+      }
+
+      // A caller that gives no mod id or no what still leaves a trace that says it came from outside CR.
+      // STAKE: a blank id must never pass for one of CR's own causes.
+      [Test]
+      public void GIVEN_a_blank_mod_or_what_WHEN_the_cause_is_built_THEN_it_still_reads_as_a_mod_change()
+      {
+         RegardCause.FromMod("  ", "duel").Should().Be("mod:unnamed:duel");
+         RegardCause.FromMod("bonds", null).Should().Be("mod:bonds");
+      }
    }
 }

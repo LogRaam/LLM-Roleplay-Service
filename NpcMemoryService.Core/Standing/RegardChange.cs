@@ -62,6 +62,26 @@ namespace NpcMemoryService.Core.Standing
       public const string Unspecified = "unspecified";
 
       /// <summary>
+      ///   The prefix of a change another mod made through the host's public door (tashmetu, 12/12/2026: a night together,
+      ///   a duel, a rescue in his mods). The full cause is "mod:&lt;modId&gt;:&lt;what&gt;", built by <see cref="FromMod" />.
+      /// </summary>
+      public const string ModPrefix = "mod";
+
+      /// <summary>
+      ///   The cause of a change another mod made: "mod:&lt;modId&gt;:&lt;what&gt;", or "mod:&lt;modId&gt;" with no what.
+      ///   A blank mod id reads "unnamed". A what that already opens on the mod's own id ("bonds:night" from the mod
+      ///   "bonds") is not prefixed twice.
+      /// </summary>
+      public static string FromMod(string? modId, string? what)
+      {
+         string mod = string.IsNullOrWhiteSpace(modId) ? "unnamed" : modId!.Trim();
+         string w = what?.Trim() ?? string.Empty;
+         if (w.StartsWith(mod + ":", System.StringComparison.OrdinalIgnoreCase)) w = w.Substring(mod.Length + 1).Trim();
+
+         return w.Length == 0 ? $"{ModPrefix}:{mod}" : $"{ModPrefix}:{mod}:{w}";
+      }
+
+      /// <summary>
       ///   A self-test (cr.test all) moved regard on a real character and will put it back without a notice. Every change
       ///   made while a self-test runs is reported with this cause, whatever its own (tashmetu, 30/09/2026): a mod
       ///   mirroring regard should ignore it, or keep what the test left behind.
