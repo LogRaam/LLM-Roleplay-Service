@@ -214,6 +214,19 @@ namespace NpcMemoryService.Core.Models
          return byValue == null ? -1 : Events.FindLastIndex(e => e != null && e.Equals(byValue));
       }
 
+      /// <summary>
+      ///   The anchor a summary may still enrich: as <see cref="IndexOfAnchor" />, but -1 when the player has written or
+      ///   rewritten that memory (Gabriel, 12/12/2026: the memories are the player's road into a character's read, so their
+      ///   words are kept). A rewrite keeps the memory's id, so without this a summary job still pending (the chat's
+      ///   closing summary, a letter's, a captive scene's) would put its own words back over the player's.
+      /// </summary>
+      public int IndexOfEnrichableAnchor(string? anchorId, NotableEvent byValue)
+      {
+         int index = IndexOfAnchor(anchorId, byValue);
+
+         return index >= 0 && Events[index]?.IsPlayerWritten == true ? -1 : index;
+      }
+
       public List<NotableEvent> Events
       {
          get => _events;

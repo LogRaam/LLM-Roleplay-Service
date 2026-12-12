@@ -135,6 +135,28 @@ namespace NpcMemoryServiceTests
 
       #region private
 
+      // Gabriel (12/12/2026): the player may rewrite a memory from the Memories panel, and the "Spoke with" anchor of the
+      // conversation still open is the likeliest one. The rewrite keeps the id; the closing summary must not write its own
+      // words back over the player's.
+      [Test]
+      public void GIVEN_an_anchor_the_player_rewrote_WHEN_a_summary_comes_to_enrich_it_THEN_it_finds_nothing_to_enrich()
+      {
+         NotableEvent rewritten = Anchor().Identified() with {summary = "She told me of her brother's debts.", IsPlayerWritten = true};
+         NpcProfile npc = With(rewritten);
+
+         npc.IndexOfEnrichableAnchor(rewritten.Id, null).Should().Be(-1);
+         npc.IndexOfAnchor(rewritten.Id, null).Should().Be(0, "the memory is still there; only enriching it is refused");
+      }
+
+      // The ordinary case is untouched: an anchor nobody rewrote is enriched as before.
+      [Test]
+      public void GIVEN_an_anchor_nobody_rewrote_WHEN_a_summary_comes_to_enrich_it_THEN_it_is_found()
+      {
+         NotableEvent anchor = Anchor().Identified();
+
+         With(anchor).IndexOfEnrichableAnchor(anchor.Id, null).Should().Be(0);
+      }
+
       private static NotableEvent Anchor() => new(10, NotableEventType.Other, "Spoke with Arwa.");
 
       private static NpcProfile With(params NotableEvent[] events)
