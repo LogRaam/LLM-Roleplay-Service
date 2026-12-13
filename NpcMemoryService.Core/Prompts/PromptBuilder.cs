@@ -460,22 +460,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   The one authored field that touches CONDUCT. The backstory block above tells the model, in as many
-      ///   words, that it shapes "HOW you speak and WHO you are, NOT what you decide", so a player who wrote
-      ///   "he believes he is secretly a necromancer" got a character who SAID so with great colour and then
-      ///   behaved exactly as before: the belief was a costume. A conviction is a motive.
-      ///   <para>
-      ///     Three guardrails, and they are the reason this can cross that line safely. It is a BELIEF, not a
-      ///     capability: he may hoard bones and speak of the dead, he may not raise them. It imports no lore, on
-      ///     the same terms as the backstory. And it cannot reach past the bridge: it may make an NPC WANT to
-      ///     plot against the player's clan, it can never make a plot EXIST, because every deed still goes
-      ///     through the same action gates. The prompt proposes, the bridge rules.
-      ///   </para>
-      ///   The belief may be FALSE, and that is the whole point (a player asked for a lord "who believes they
-      ///   were pulling the strings of my clan behind the scenes": Thoragoros1, 2026-07-12). An NPC acting on a
-      ///   conviction the world does not share is the drama. And a conviction they must HIDE is a motive in itself.
-      /// </summary>
-      /// <summary>
       ///   How this character speaks (EncounterContext.CharacterVoice), right after who they are and what they want: a
       ///   habit of speech, cursing, piety. When the player authored a voice in the backstory above, that voice wins and
       ///   this fills only what it leaves unsaid.
@@ -560,6 +544,22 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   The one authored field that touches CONDUCT. The backstory block above tells the model, in as many
+      ///   words, that it shapes "HOW you speak and WHO you are, NOT what you decide", so a player who wrote
+      ///   "he believes he is secretly a necromancer" got a character who SAID so with great colour and then
+      ///   behaved exactly as before: the belief was a costume. A conviction is a motive.
+      ///   <para>
+      ///     Three guardrails, and they are the reason this can cross that line safely. It is a BELIEF, not a
+      ///     capability: he may hoard bones and speak of the dead, he may not raise them. It imports no lore, on
+      ///     the same terms as the backstory. And it cannot reach past the bridge: it may make an NPC WANT to
+      ///     plot against the player's clan, it can never make a plot EXIST, because every deed still goes
+      ///     through the same action gates. The prompt proposes, the bridge rules.
+      ///   </para>
+      ///   The belief may be FALSE, and that is the whole point (a player asked for a lord "who believes they
+      ///   were pulling the strings of my clan behind the scenes": Thoragoros1, 2026-07-12). An NPC acting on a
+      ///   conviction the world does not share is the drama. And a conviction they must HIDE is a motive in itself.
+      /// </summary>
       private static void AppendAuthoredConviction(StringBuilder sb, NpcProfile npc)
       {
          if (string.IsNullOrWhiteSpace(npc.AuthoredConviction)) return;
@@ -644,6 +644,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Non-sexual menace framing for a bandit/pirate captor (Extortion / Intimidation /
+      ///   Revenge): a lawless thug who holds the player's life in their hands. Self-contained:
+      ///   the CNC scene-arc rules do not apply.
+      /// </summary>
       private static void AppendBanditMenaceRules(StringBuilder sb, CaptiveSceneIntent intent)
       {
          sb.AppendLine("CAPTIVE — THIS PLAYER IS YOUR PRISONER:");
@@ -695,6 +700,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Hard brevity rule for captive scenes. Without it the model tends to produce
+      ///   sprawling multi-paragraph turns that re-describe the whole situation every beat,
+      ///   killing pace and dragging the scene out: the single most common complaint.
+      /// </summary>
       private static void AppendBrevityRule(StringBuilder sb)
       {
          sb.AppendLine("ONE BEAT PER TURN, FULLY REALISED:");
@@ -818,6 +828,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Taught when this companion feels strongly about a FELLOW companion: the directive in
+      ///   <see cref="EncounterContext.CompanionCampNote" /> names the camp friendship or feud and invites
+      ///   them to raise it with the player, naturally, only if it fits, never forced.
+      /// </summary>
       private static void AppendCompanionCampNote(StringBuilder sb, EncounterContext? context)
       {
          string? note = context?.CompanionCampNote;
@@ -1022,11 +1037,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   Taught only when the PLAYER holds this NPC prisoner (NpcIsCaptive) and comes to speak: the
-      ///   captive lord may bargain for their own freedom, offering a reward worth more than the ransom,
-      ///   and the deal is sealed with the free_prisoner action. Shown nowhere else.
-      /// </summary>
-      /// <summary>
       ///   Taught on the homecoming turn, when this companion has just returned from a news errand: the
       ///   pre-built directive in <see cref="EncounterContext.CompanionNewsReport" /> already carries the
       ///   town and the news; here we only frame how to deliver it — in their own voice, woven in.
@@ -1181,14 +1191,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   Open-arrangement section, rendered only for a COMMITTED partner (spouse or consort) via
-      ///   <see cref="EncounterContext.OpenRelationshipEligible" />. Teaches the <c>open_relationship</c>
-      ///   action in BOTH directions: the player may offer reciprocal open terms, or the partner herself may
-      ///   raise it (ask leave to love another, or propose the player take another wife or consort). Emitted
-      ///   only once BOTH have clearly and explicitly agreed. Never taught to a stranger or a non-partner (the
-      ///   eligibility gate lives game-side, alongside the consort/secret-lover gates).
-      /// </summary>
-      /// <summary>
       ///   The CLOSED, one-sided household: she accepts that the player keeps others and remains his alone.
       ///   Written only for a partner PluralAcceptancePolicy allows to be asked (a committed bond, and devotion
       ///   where her own people hold marriage to one alone).
@@ -1221,6 +1223,14 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Open-arrangement section, rendered only for a COMMITTED partner (spouse or consort) via
+      ///   <see cref="EncounterContext.OpenRelationshipEligible" />. Teaches the <c>open_relationship</c>
+      ///   action in BOTH directions: the player may offer reciprocal open terms, or the partner herself may
+      ///   raise it (ask leave to love another, or propose the player take another wife or consort). Emitted
+      ///   only once BOTH have clearly and explicitly agreed. Never taught to a stranger or a non-partner (the
+      ///   eligibility gate lives game-side, alongside the consort/secret-lover gates).
+      /// </summary>
       private static void AppendOpenRelationshipProposal(StringBuilder sb, EncounterContext? context)
       {
          if (context?.OpenRelationshipEligible != true) return;
@@ -2701,11 +2711,11 @@ namespace NpcMemoryService.Core.Prompts
       ///   Folds the player's raw troop count into a coarse qualitative band, so the prompt carries the
       ///   visible FACT of the force at the player's back without ever leaking the exact metagame figure.
       /// </summary>
-      /// <summary>
+      /// <remarks>
       ///   Coarse band for an escort of TWO OR MORE. A count of 1 is the player riding alone (the roster
       ///   counts them) and is handled by its own block: it must never reach here, or a solitary traveller
       ///   is described as having companions.
-      /// </summary>
+      /// </remarks>
       private static string DescribeForce(int troopCount)
       {
          if (troopCount < 25) return "only a handful of companions ride with them.";
@@ -2830,6 +2840,12 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Teaches that a captive's escape attempt is resolved by fate, not by the captor's
+      ///   narration: the single biggest reason the LLM otherwise "always wins". The NPC emits
+      ///   an escape_attempt action and narrates only the START of the scuffle; the host rolls the
+      ///   outcome and narrates it. Shared by every captive scene (lord, bandit, sexual or menace).
+      /// </summary>
       private static void AppendEscapeRules(StringBuilder sb)
       {
          sb.AppendLine("THE PRISONER MAY TRY TO ESCAPE, AND YOU DO NOT DECIDE THE OUTCOME:");
@@ -3312,10 +3328,6 @@ namespace NpcMemoryService.Core.Prompts
       // ── Identity (Sprint 8.1: includes Trait) ────────────────────────────
 
       /// <summary>
-      ///   Tells an NPC what they ARE in the realm: the crown they wear, or failing that the house they head.
-      ///   A ruler is not also told they head the ruling clan, which is true but says nothing next to a crown.
-      /// </summary>
-      /// <summary>
       ///   Every knowledge pack this character CARRIES and the host actually SUPPLIED. The two conditions are
       ///   asked separately on purpose: their gap is where fkasad's governor lived, and the live completeness
       ///   sweep exists to report it rather than let it pass in silence.
@@ -3348,11 +3360,6 @@ namespace NpcMemoryService.Core.Prompts
          sb.Append(Mood.MoodLine.Compose(context?.DayMood, context?.DayMoodNow, context?.WitPermitted ?? false, context?.DayMoodCause));
       }
 
-      /// <summary>
-      ///   Composes every pack this character carries and the host supplied, and splits the result by where it
-      ///   may be rendered. Deterministic and pure, so the two call sites agree without sharing state - and so
-      ///   the Compact ALLOWANCE is applied once across both halves rather than twice over.
-      /// </summary>
       /// <summary>
       ///   Delegates to <see cref="Knowledge.NpcKnowledgeFactory.Compose" />, where the rule now lives so the
       ///   COUNCIL can compose through the same function rather than growing its own idea of what a person
@@ -3512,11 +3519,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   Interception opener. Rendered only on the first turn of a conversation the NPC began by
-      ///   riding out to the player (<see cref="EncounterContext.InterceptionReason" /> non-null):
-      ///   a directive to open on that footing instead of waiting on the player.
-      /// </summary>
-      /// <summary>
       ///   The standing fact, restated every turn: this meeting is one the CHARACTER sought. See
       ///   <see cref="EncounterContext.NpcSoughtThePlayer" /> for the report behind it.
       /// </summary>
@@ -3546,6 +3548,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Interception opener. Rendered only on the first turn of a conversation the NPC began by
+      ///   riding out to the player (<see cref="EncounterContext.InterceptionReason" /> non-null):
+      ///   a directive to open on that footing instead of waiting on the player.
+      /// </summary>
       private static void AppendInterception(StringBuilder sb, EncounterContext? context)
       {
          string? reason = context?.InterceptionReason;
@@ -3613,23 +3620,6 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
-      /// <summary>
-      ///   Teaches that a captive's escape attempt is resolved by fate, not by the captor's
-      ///   narration: the single biggest reason the LLM otherwise "always wins". The NPC emits
-      ///   an escape_attempt action and narrates only the START of the scuffle; the host rolls the
-      ///   outcome and narrates it. Shared by every captive scene (lord, bandit, sexual or menace).
-      /// </summary>
-      /// <summary>
-      ///   Hard brevity rule for captive scenes. Without it the model tends to produce
-      ///   sprawling multi-paragraph turns that re-describe the whole situation every beat,
-      ///   killing pace and dragging the scene out: the single most common complaint.
-      /// </summary>
-      /// <summary>
-      ///   Placed at the very end of the system prompt (recency effect) so the model reads it
-      ///   immediately before the conversation. Explicit examples are required: abstract rules
-      ///   like "reply in the same language" are routinely ignored by English-centric models
-      ///   when the rest of the prompt is in English.
-      /// </summary>
       /// <summary>
       ///   Teaches the model to read the PLAYER's narrated actions (text in *asterisks*, or a plain first-person
       ///   physical statement) as real events in the scene, not speech and never gibberish, so the NPC engages
@@ -4701,14 +4691,14 @@ namespace NpcMemoryService.Core.Prompts
 
       // ── Sprint 12d: player letters ───────────────────────────────────────
 
+      /// <summary>Most recent unread player letters to inject; older ones are dropped so the prompt cannot grow unbounded.</summary>
+      private const int MaxInjectedPlayerLetters = 3;
+
       /// <summary>
       ///   Injects unread player letters into the NPC's prompt. Only letters that
       ///   have been delivered but not yet acknowledged appear here. After the NPC's
       ///   first response the mod marks them read so they are not injected again.
       /// </summary>
-      /// <summary>Most recent unread player letters to inject; older ones are dropped so the prompt cannot grow unbounded.</summary>
-      private const int MaxInjectedPlayerLetters = 3;
-
       private static void AppendPlayerLetters(StringBuilder sb, NpcProfile npc, int currentDay)
       {
          if (npc.ReceivedPlayerLetters == null || npc.ReceivedPlayerLetters.Count == 0) return;
@@ -4759,6 +4749,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Taught only when the PLAYER holds this NPC prisoner (NpcIsCaptive) and comes to speak: the
+      ///   captive lord may bargain for their own freedom, offering a reward worth more than the ransom,
+      ///   and the deal is sealed with the free_prisoner action. Shown nowhere else.
+      /// </summary>
       private static void AppendPrisonerFreedomBargain(StringBuilder sb, EncounterContext? context)
       {
          if (context?.PlayerStatus != PlayerStatusVsNpc.NpcIsCaptive) return;
@@ -5207,32 +5202,6 @@ namespace NpcMemoryService.Core.Prompts
       // ── Sprint 17: captive player / CNC (Section B) ──────────────────────
 
       /// <summary>
-      ///   Replaces standard consent rules when the player is this NPC's captive at
-      ///   Hardcore level. Teaches the NPC the power dynamic, CNC framing, and —
-      ///   for collective scenes — that the witnesses are active participants.
-      /// </summary>
-      /// <summary>
-      ///   Non-sexual menace framing for a bandit/pirate captor (Extortion / Intimidation /
-      ///   Revenge): a lawless thug who holds the player's life in their hands. Self-contained —
-      ///   the CNC scene-arc rules do not apply.
-      /// </summary>
-      /// <summary>
-      ///   The single per-turn STAGE cue — the heart of the externalized scene structure. The host
-      ///   walks a small state machine (Intro → Initiate → Intensify → Climax → Conclude, plus
-      ///   collective sub-acts) and we inject only "the one beat to perform now" plus a reminder of
-      ///   what is already done — never the whole arc. This is what stops the model looping a beat
-      ///   (the 1-2-2-2-3 problem) or cramming everything into one reply.
-      /// </summary>
-      /// <summary>
-      ///   Renders this scene's WRITING LENS (AUDIT-CAPTIVE-STYLE T1). The host draws a rotating register at
-      ///   scene open (never the same two scenes running) and carries it on every turn; this is the ONE place
-      ///   it reaches the model. It governs HOW the prose is written, never what happens or how far it goes,
-      ///   so it cannot fight the scene's own stage/consent rules. Deliberately NOT a vocabulary list: the
-      ///   reported cross-scene sameness came from fixed word lists, so this prescribes an angle and no words.
-      ///   Sits in the dynamic tail (right after the per-turn stage directive), so it stays after the cache
-      ///   marker and carries high recency. No-op when no lens was drawn (a non-captive turn).
-      /// </summary>
-      /// <summary>
       ///   How often [NARRATION] is wanted — ONE rule, chosen by the turn, and never both at once.
       ///
       ///   Both halves used to live near the top of the prompt, branched on IsConversationOpening, which put a
@@ -5285,6 +5254,15 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Renders this scene's WRITING LENS (AUDIT-CAPTIVE-STYLE T1). The host draws a rotating register at
+      ///   scene open (never the same two scenes running) and carries it on every turn; this is the ONE place
+      ///   it reaches the model. It governs HOW the prose is written, never what happens or how far it goes,
+      ///   so it cannot fight the scene's own stage/consent rules. Deliberately NOT a vocabulary list: the
+      ///   reported cross-scene sameness came from fixed word lists, so this prescribes an angle and no words.
+      ///   Sits in the dynamic tail (right after the per-turn stage directive), so it stays after the cache
+      ///   marker and carries high recency. No-op when no lens was drawn (a non-captive turn).
+      /// </summary>
       private static void AppendSceneStyleDirective(StringBuilder sb, EncounterContext? context)
       {
          string? style = context?.CaptiveSceneStyle;
@@ -5302,6 +5280,14 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
+      ///   Hard ceiling on the injected style text. A style file is player/modder editable and rendered
+      ///   verbatim, so an oversized one could overflow a small local model's context or crowd out the
+      ///   identity and scene sections above it. The shipped styles all sit well under this; only a
+      ///   pathological file is trimmed. Public so the host can warn at read time against the same number.
+      /// </summary>
+      public const int MaxNarrativeStyleChars = 1500;
+
+      /// <summary>
       ///   Renders the player's chosen NARRATIVE STYLE (<see cref="EncounterContext.NarrativeStyle" />): the
       ///   house voice, loaded by the host from an editable style file and rendered verbatim so a player or
       ///   modder can rewrite it without touching code. The closing bridge draws the explicit split: the style
@@ -5314,14 +5300,6 @@ namespace NpcMemoryService.Core.Prompts
       ///   No-op when no style is active. Runs the text through <see cref="PromptVariableExpander" /> first,
       ///   so a player-authored style may use <c>{{char}}</c>/<c>{{user}}</c>-style tokens.
       /// </summary>
-      /// <summary>
-      ///   Hard ceiling on the injected style text. A style file is player/modder editable and rendered
-      ///   verbatim, so an oversized one could overflow a small local model's context or crowd out the
-      ///   identity and scene sections above it. The shipped styles all sit well under this; only a
-      ///   pathological file is trimmed. Public so the host can warn at read time against the same number.
-      /// </summary>
-      public const int MaxNarrativeStyleChars = 1500;
-
       private static void AppendNarrativeStyle(StringBuilder sb, string? style, IReadOnlyDictionary<string, string> vars, ReplyLength length)
       {
          if (string.IsNullOrWhiteSpace(style)) return;
@@ -5362,6 +5340,13 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   The single per-turn STAGE cue, the heart of the externalized scene structure. The host
+      ///   walks a small state machine (Intro → Initiate → Intensify → Climax → Conclude, plus
+      ///   collective sub-acts) and we inject only "the one beat to perform now" plus a reminder of
+      ///   what is already done, never the whole arc. This is what stops the model looping a beat
+      ///   (the 1-2-2-2-3 problem) or cramming everything into one reply.
+      /// </summary>
       private static void AppendSceneStageDirective(StringBuilder sb, EncounterContext? context, bool prisonerIsFemale)
       {
          CaptiveSceneStage stage = context?.SceneStage ?? CaptiveSceneStage.Intro;
@@ -6019,14 +6004,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   Renders <see cref="EncounterContext.GrudgeNote" /> verbatim, when the host supplied one for this
-      ///   NPC this conversation. The Grudges pillar: a resolvable grievance ANCHORED ON A SPECIFIC EVENT,
-      ///   coexisting with (never replacing) the blended regard in <see cref="AppendStanceNote" /> — an NPC
-      ///   may think kindly of the player overall and still nurse one unresolved wound underneath. The host
-      ///   already composed the knownness mirror (named openly vs concealed), so this method does nothing
-      ///   but place the text. No-op when blank.
-      /// </summary>
-      /// <summary>
       ///   Places <see cref="EncounterContext.RegardShadowNote" /> right after the CURRENT STANCE regard
       ///   line, when the host supplied one for this NPC this conversation. The Grudges pillar's tone
       ///   arbiter: a short clause pointing at <see cref="AppendGrudgeNote" /> below, before the LLM even
@@ -6043,6 +6020,14 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Renders <see cref="EncounterContext.GrudgeNote" /> verbatim, when the host supplied one for this
+      ///   NPC this conversation. The Grudges pillar: a resolvable grievance ANCHORED ON A SPECIFIC EVENT,
+      ///   coexisting with (never replacing) the blended regard in <see cref="AppendStanceNote" />, an NPC
+      ///   may think kindly of the player overall and still nurse one unresolved wound underneath. The host
+      ///   already composed the knownness mirror (named openly vs concealed), so this method does nothing
+      ///   but place the text. No-op when blank.
+      /// </summary>
       private static void AppendGrudgeNote(StringBuilder sb, EncounterContext? context)
       {
          string? note = context?.GrudgeNote;
@@ -7088,15 +7073,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   Surfaces the tasks this NPC has given the player, split by state:
-      ///   outstanding (not yet done — the NPC may ask after it but has no proof),
-      ///   done-and-ready (the host verified the deed; the NPC may acknowledge it and
-      ///   emit [QUEST_COMPLETE] to pay the promised reward), and past (terminated, kept
-      ///   as memory). The verified evidence is the ONLY ground on which completion may
-      ///   be granted — this is what stops roleplay-only success. No-op unless
-      ///   <see cref="EnableQuests" /> is set or the NPC has no quests.
-      /// </summary>
-      /// <summary>
       ///   Renders the host-built <see cref="EncounterContext.NativeQuestNote" /> (native/vanilla quests THIS
       ///   NPC gave the player, from the game's own journal), so the giver never acts baffled about a task
       ///   they set outside CR dialogue. Distinct from <see cref="AppendActiveQuests" /> (CR's own quests).
@@ -7110,6 +7086,15 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Surfaces the tasks this NPC has given the player, split by state:
+      ///   outstanding (not yet done, the NPC may ask after it but has no proof),
+      ///   done-and-ready (the host verified the deed; the NPC may acknowledge it and
+      ///   emit [QUEST_COMPLETE] to pay the promised reward), and past (terminated, kept
+      ///   as memory). The verified evidence is the ONLY ground on which completion may
+      ///   be granted, this is what stops roleplay-only success. No-op unless
+      ///   <see cref="EnableQuests" /> is set or the NPC has no quests.
+      /// </summary>
       private void AppendActiveQuests(StringBuilder sb, NpcProfile npc, int? questsKnownThrough = null)
       {
          if (!EnableQuests) return;
@@ -7828,20 +7813,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   A sharp, phrase-level anti-repetition rule for the multi-beat captive scenes. Beyond not repeating an
-      ///   ACT (which the stage/act rules already cover), an aggressor's [NARRATION] leans on a small stock of
-      ///   vivid atmospheric phrases; across a long Continue sequence it starts echoing them VERBATIM (the same
-      ///   "sour taste of dread on your tongue" twice), which reads as filler. This lives in the system prompt,
-      ///   never in the per-beat user nudge, which must stay minimal so reasoning models do not stall on it.
-      /// </summary>
-      /// <summary>
-      ///   Physical continuity across a multi-beat captive scene. Play-test 2026-07-20 (Gabriel): one scene had a
-      ///   man grinding his boot on the prisoner's hands WHILE taking her from behind for a dozen beats, kept the
-      ///   captor "on the log" while he stood over her, and destroyed "the last" bones in those hands four separate
-      ///   times. The act and phrase rules police WHAT happens and HOW it is worded; nothing policed whether the
-      ///   bodies could physically be where the prose kept putting them, which is what breaks the illusion fastest.
-      /// </summary>
-      /// <summary>
       ///   The player's agency in a captive scene. Play-test 2026-07-20 (Gabriel): every attempt the player typed
       ///   ("I resist", "I don't lick his boot", "I try to fight back") was absorbed with no effect, because the
       ///   model was judging the struggle it was also narrating, and an LLM asked to adjudicate player-versus-NPC
@@ -7875,6 +7846,13 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Physical continuity across a multi-beat captive scene. Play-test 2026-07-20 (Gabriel): one scene had a
+      ///   man grinding his boot on the prisoner's hands WHILE taking her from behind for a dozen beats, kept the
+      ///   captor "on the log" while he stood over her, and destroyed "the last" bones in those hands four separate
+      ///   times. The act and phrase rules police WHAT happens and HOW it is worded; nothing policed whether the
+      ///   bodies could physically be where the prose kept putting them, which is what breaks the illusion fastest.
+      /// </summary>
       private static void AppendPhysicalContinuityRule(StringBuilder sb)
       {
          sb.AppendLine("KEEP THE BODIES POSSIBLE (physical continuity):");
@@ -7895,6 +7873,13 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   A sharp, phrase-level anti-repetition rule for the multi-beat captive scenes. Beyond not repeating an
+      ///   ACT (which the stage/act rules already cover), an aggressor's [NARRATION] leans on a small stock of
+      ///   vivid atmospheric phrases; across a long Continue sequence it starts echoing them VERBATIM (the same
+      ///   "sour taste of dread on your tongue" twice), which reads as filler. This lives in the system prompt,
+      ///   never in the per-beat user nudge, which must stay minimal so reasoning models do not stall on it.
+      /// </summary>
       private static void AppendNoRecycledPhraseRule(StringBuilder sb)
       {
          sb.AppendLine("NEVER RECYCLE A PHRASE OR IMAGE: varying the ACT is not enough — never reuse a sentence, an");
@@ -8280,6 +8265,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine("thing you own, never an embrace.");
       }
 
+      /// <summary>
+      ///   Replaces standard consent rules when the player is this NPC's captive at
+      ///   Hardcore level. Teaches the NPC the power dynamic, CNC framing, and,
+      ///   for collective scenes, that the witnesses are active participants.
+      /// </summary>
       private void AppendCaptivePlayerRules(StringBuilder sb, NpcProfile npc, EncounterContext? context)
       {
          bool isCollective = context?.IsCollectiveCaptiveScene ?? false;
@@ -9168,6 +9158,11 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Injects the [DISCOVERY] section format when romantic content is enabled.
+      ///   The NPC emits this block at most once per exchange, only when they have
+      ///   genuinely revealed a personal preference through their dialogue.
+      /// </summary>
       private void AppendDiscoveryInstructions(StringBuilder sb)
       {
          if (AdultLevel == AdultContentLevel.Off) return;
@@ -9473,11 +9468,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   Taught when this companion feels strongly about a FELLOW companion: the directive in
-      ///   <see cref="EncounterContext.CompanionCampNote" /> names the camp friendship or feud and invites
-      ///   them to raise it with the player — naturally, only if it fits, never forced.
-      /// </summary>
-      /// <summary>
       ///   Negotiation Phase 3 — "intimacy as currency" (adult-gated, opt-in). Taught ONLY to the exploiter
       ///   archetype toward a female player (the host's `IntimacyBargainEligible`) and only at Explicit+.
       ///   A cold transaction from leverage, never courtship; a refusal is respected; and once it has
@@ -9507,13 +9497,6 @@ namespace NpcMemoryService.Core.Prompts
 
       // ── Sprint 10.6: intimacy consent rules ──────────────────────────────
 
-      /// <summary>
-      ///   Injects hard behavioural rules about intimacy thresholds, marital fidelity,
-      ///   and the player's own marital status. Married NPCs require deep trust (≥30)
-      ///   and treat any intimacy as clandestine. Casual NPCs accept direct encounters
-      ///   with minimal trust (≥5); Intense NPCs burn fast (≥10). Standard NPCs require
-      ///   meaningful connection across multiple meetings (≥20).
-      /// </summary>
       /// <summary>
       ///   Adult-prompt audit M3: states the consent bar and the VERDICT, instead of leaving the model to
       ///   recall a regard printed thousands of tokens earlier under CURRENT STANCE and do arithmetic on it.
@@ -9574,6 +9557,13 @@ namespace NpcMemoryService.Core.Prompts
          }
       }
 
+      /// <summary>
+      ///   Injects hard behavioural rules about intimacy thresholds, marital fidelity,
+      ///   and the player's own marital status. Married NPCs require deep trust (≥30)
+      ///   and treat any intimacy as clandestine. Casual NPCs accept direct encounters
+      ///   with minimal trust (≥5); Intense NPCs burn fast (≥10). Standard NPCs require
+      ///   meaningful connection across multiple meetings (≥20).
+      /// </summary>
       private void AppendIntimacyConsentRules(StringBuilder sb, NpcProfile npc, EncounterContext? context)
       {
          // The captive COMPANION is voicing her OWN beat (not a captor, not a lover): her victim-POV directive
@@ -9821,14 +9811,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   The consensual-scene counterpart of the captive pacing rules (audit 2026-07-17, P1): an intimate scene
-      ///   is an EXCHANGE the player co-authors, never a performance the model carries alone. Taught at Explicit
-      ///   and above, right after "DURING PHYSICAL INTIMACY"; captive scenes never reach it (they return earlier
-      ///   with their own contract). The scene stage machine deliberately does NOT extend here — in a consensual
-      ///   scene each player message already IS a beat, so the history itself is the state the one-step rule
-      ///   refers to.
-      /// </summary>
-      /// <summary>
       ///   Explicit-tier guidance to render intimate anatomy and sensation in full NOVELISTIC prose rather
       ///   than a plain label or a clinical note. Gabriel 2026-07-19: the scenes named acts but rarely
       ///   described the body itself the way erotic literature does, which flattened the immersion. Shared by
@@ -9852,6 +9834,14 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   The consensual-scene counterpart of the captive pacing rules (audit 2026-07-17, P1): an intimate scene
+      ///   is an EXCHANGE the player co-authors, never a performance the model carries alone. Taught at Explicit
+      ///   and above, right after "DURING PHYSICAL INTIMACY"; captive scenes never reach it (they return earlier
+      ///   with their own contract). The scene stage machine deliberately does NOT extend here, in a consensual
+      ///   scene each player message already IS a beat, so the history itself is the state the one-step rule
+      ///   refers to.
+      /// </summary>
       private static void AppendIntimateExchangeRules(StringBuilder sb)
       {
          sb.AppendLine("AN INTIMATE SCENE IS AN EXCHANGE, NOT A PERFORMANCE:");
@@ -9982,11 +9972,6 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
-      /// <summary>
-      ///   Injects the [DISCOVERY] section format when romantic content is enabled.
-      ///   The NPC emits this block at most once per exchange, only when they have
-      ///   genuinely revealed a personal preference through their dialogue.
-      /// </summary>
       // ── Sprint 17: gender-aware cultural treatment (Section A) ───────────
 
       /// <summary>
@@ -10014,13 +9999,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   Teaches the NPC to offer informal quests and acknowledge completed ones.
-      ///   No-op unless <see cref="EnableQuests" /> is set. The reward is fixed at the
-      ///   moment of offering and paid by the host on completion, so the NPC is told to
-      ///   promise only what they would truly give. Completion is gated on verified
-      ///   evidence (surfaced under YOUR QUESTS) — a player's bare claim is never enough.
-      /// </summary>
-      /// <summary>
       ///   Whether this character may be taught to OFFER a task this turn. Never when quests are suppressed (captive,
       ///   NSFW), and never to a character at war with the player (fkasad, 29/09/2026: "Vanilla lords don't give quest
       ///   to enemies"; an enemy lord buying back a prisoner slid into demanding a deed). Tasks given before the war
@@ -10029,12 +10007,6 @@ namespace NpcMemoryService.Core.Prompts
       private static bool MayOfferTasks(EncounterContext? context)
          => context?.SuppressQuests != true && context?.WarStatus != DiplomaticStatus.AtWar && context?.InActiveWrittenTale != true;
 
-      /// <summary>
-      ///   The Compact prompt's only way to give a task: the host's pre-checked menu and the bare block. superdeeplearningaibot
-      ///   (Discord, 12/11/2026): "the edicts ... doesn't trigger any quests. The NPC seems to still read this"; the log
-      ///   showed the Compact prompt, which taught no task at all, so no character could give one. The generic catalogue
-      ///   stays out (a small model's budget); with no menu there is still no task to give.
-      /// </summary>
       /// <summary>
       ///   Taught to a member of the player's own clan with the task block (Aporo, Discord, 13/11/2026: "it's my money
       ///   either way"; Gabriel: "tout le clan"). The host sets the coin to 0 whatever is written; this keeps the
@@ -10045,6 +10017,12 @@ namespace NpcMemoryService.Core.Prompts
 
       internal const string LeanQuestMenuHeader = "TASKS YOU MAY GIVE (the only ones that exist; copy the type and target exactly):";
 
+      /// <summary>
+      ///   The Compact prompt's only way to give a task: the host's pre-checked menu and the bare block. superdeeplearningaibot
+      ///   (Discord, 12/11/2026): "the edicts ... doesn't trigger any quests. The NPC seems to still read this"; the log
+      ///   showed the Compact prompt, which taught no task at all, so no character could give one. The generic catalogue
+      ///   stays out (a small model's budget); with no menu there is still no task to give.
+      /// </summary>
       private void AppendLeanQuestMenu(StringBuilder sb, EncounterContext? context)
       {
          if (!EnableQuests || !MayOfferTasks(context) || context?.PlayerStatus == PlayerStatusVsNpc.Captive) return;
@@ -10062,6 +10040,13 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   Teaches the NPC to offer informal quests and acknowledge completed ones.
+      ///   No-op unless <see cref="EnableQuests" /> is set. The reward is fixed at the
+      ///   moment of offering and paid by the host on completion, so the NPC is told to
+      ///   promise only what they would truly give. Completion is gated on verified
+      ///   evidence (surfaced under YOUR QUESTS), a player's bare claim is never enough.
+      /// </summary>
       private void AppendQuestInstructions(StringBuilder sb, EncounterContext? context = null)
       {
          if (!EnableQuests || !MayOfferTasks(context)) return;
@@ -10601,17 +10586,6 @@ namespace NpcMemoryService.Core.Prompts
       }
 
       /// <summary>
-      ///   A short, forceful restatement of the machine-read output contract, emitted at the very end of the
-      ///   prompt (highest recency). The full format teaching sits far up in the cached prefix; a model that
-      ///   follows structure loosely (prose only, no [ACTION]/[EVENT]) is much likelier to emit the blocks when
-      ///   the rule is the last thing it reads. Kept generic ("the block taught above for it") so it holds in
-      ///   every mode (Lean, Full, captive scene) without re-teaching block bodies or naming gated sections.
-      ///   <paramref name="styleActive" /> adds a one-line echo of the chosen NARRATIVE STYLE into this recency
-      ///   window (Full prompt only, the Lean budget is pinned): the style block itself must stay in the
-      ///   cacheable prefix, but the player report of 2026-09-03 (style switching changed almost nothing) showed
-      ///   the voice was drowned by the imperative tail; a pointer here is the cheap way to re-anchor it.
-      /// </summary>
-      /// <summary>
       ///   WHO IS WHO, as the last thing read before the reply is written.
       ///   <para>
       ///     Fakade (Nexus, 20/09/2026) pasted his model's own reasoning, which shows the failure exactly. Turn
@@ -10653,6 +10627,17 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine($"{them} holds the lord captives listed above, not you.");
       }
 
+      /// <summary>
+      ///   A short, forceful restatement of the machine-read output contract, emitted at the very end of the
+      ///   prompt (highest recency). The full format teaching sits far up in the cached prefix; a model that
+      ///   follows structure loosely (prose only, no [ACTION]/[EVENT]) is much likelier to emit the blocks when
+      ///   the rule is the last thing it reads. Kept generic ("the block taught above for it") so it holds in
+      ///   every mode (Lean, Full, captive scene) without re-teaching block bodies or naming gated sections.
+      ///   <paramref name="styleActive" /> adds a one-line echo of the chosen NARRATIVE STYLE into this recency
+      ///   window (Full prompt only, the Lean budget is pinned): the style block itself must stay in the
+      ///   cacheable prefix, but the player report of 2026-09-03 (style switching changed almost nothing) showed
+      ///   the voice was drowned by the imperative tail; a pointer here is the cheap way to re-anchor it.
+      /// </summary>
       private static void AppendFormatReminder(StringBuilder sb, LeanPromptLevel lean, bool styleActive, bool authoredVoiceActive)
       {
          sb.AppendLine();

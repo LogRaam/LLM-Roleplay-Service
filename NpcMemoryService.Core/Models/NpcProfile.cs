@@ -164,19 +164,6 @@ namespace NpcMemoryService.Core.Models
       private List<NotableEvent> _events = new();
 
       /// <summary>
-      ///   Significant past events with natural-language summaries.
-      ///   This is the primary long-term memory surfaced to the LLM.
-      /// </summary>
-      /// <summary>
-      ///   Where an anchor now lives, by identity when it has one and by value when it does not.
-      ///
-      ///   Every caller that came back to enrich a memory used FindLastIndex on an equal VALUE, and the
-      ///   conversation anchor's value is "Spoke with {player}." on today's date — so with two sittings on one
-      ///   day, the LAST match is the SECOND conversation's event and the first conversation's summary was
-      ///   written onto it (audit, 15/09/2026). An identity settles it; the value fallback keeps anchors from
-      ///   older saves working exactly as they do today.
-      /// </summary>
-      /// <summary>
       ///   Swaps the whole history for a new one in a SINGLE reference store.
       ///
       ///   Compression runs off the main thread (Task.Run) and used to write its result back as
@@ -195,6 +182,15 @@ namespace NpcMemoryService.Core.Models
             ? new List<NotableEvent>()
             : new List<NotableEvent>(replacement);
 
+      /// <summary>
+      ///   Where an anchor now lives, by identity when it has one and by value when it does not.
+      ///
+      ///   Every caller that came back to enrich a memory used FindLastIndex on an equal VALUE, and the
+      ///   conversation anchor's value is "Spoke with {player}." on today's date, so with two sittings on one
+      ///   day, the LAST match is the SECOND conversation's event and the first conversation's summary was
+      ///   written onto it (audit, 15/09/2026). An identity settles it; the value fallback keeps anchors from
+      ///   older saves working exactly as they do today.
+      /// </summary>
       public int IndexOfAnchor(string? anchorId, NotableEvent byValue)
       {
          if (Events == null) return -1;
@@ -227,6 +223,10 @@ namespace NpcMemoryService.Core.Models
          return index >= 0 && Events[index]?.IsPlayerWritten == true ? -1 : index;
       }
 
+      /// <summary>
+      ///   Significant past events with natural-language summaries.
+      ///   This is the primary long-term memory surfaced to the LLM.
+      /// </summary>
       public List<NotableEvent> Events
       {
          get => _events;

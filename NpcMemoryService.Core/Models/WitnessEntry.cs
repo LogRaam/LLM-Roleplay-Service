@@ -89,18 +89,18 @@ namespace NpcMemoryService.Core.Models
       public string? PresenceStatus { get; init; }
 
       /// <summary>
-      ///   This witness's OWN memory of the player, a short compressed recall (their salient history and any
-      ///   agreements), so the main speaker's single call can voice their reaction true to what THEY remember,
-      ///   not just their name and persona (player report 2026-08-23: a companion who had agreed to something in
-      ///   a prior one-on-one answered, in a group scene, as if she had never heard of it). The mod builds it
-      ///   from that witness's already-compressed profile events. Null when no profile is available.
-      /// </summary>
-      /// <summary>
       ///   What this witness may be shown to remember IN FRONT OF THE ROOM. Typed rather than a string on
       ///   purpose: a SharedRecall can only be obtained through SharedRecall.From, which drops anything the
       ///   holder keeps in confidence, so a caller cannot hand this field raw event text even by accident.
       ///   The filter used to be a private method and a careful comment; it is now the type.
       /// </summary>
+      /// <remarks>
+      ///   This witness's OWN memory of the player, a short compressed recall (their salient history and any
+      ///   agreements), so the main speaker's single call can voice their reaction true to what THEY remember,
+      ///   not just their name and persona (player report 2026-08-23: a companion who had agreed to something in
+      ///   a prior one-on-one answered, in a group scene, as if she had never heard of it). The mod builds it
+      ///   from that witness's already-compressed profile events. Null when no profile is available.
+      /// </remarks>
       public Memory.SharedRecall? Memory { get; init; }
 
       /// <summary>

@@ -542,18 +542,6 @@ namespace NpcMemoryService.Core.LlmClient.OpenRouter
 
 
       /// <summary>
-      ///   The same call, with room to finish. Only the completion budget changes.
-      ///
-      ///   Named and extracted (17/09/2026) because it is a HAND-REBUILT object, and a hand-rebuilt object is
-      ///   a list of things somebody remembered rather than a copy. It has now lost a setting twice: first the
-      ///   anti-repetition penalty, on exactly the retries most likely to ramble, and then — under a comment
-      ///   promising every other setting was carried across untouched — the reasoning dial, on every
-      ///   housekeeping call in the mod, which are the calls most likely to reach here at all.
-      ///
-      ///   With a name it has a test (TruncationRetryCarriesSettingsTests), and the next field added to
-      ///   LlmParameters has somewhere to be noticed.
-      /// </summary>
-      /// <summary>
       ///   True when a request that turned reasoning off was refused: the English "reasoning is mandatory", or any
       ///   HTTP 400, since providers word it in their own language (GLM answers in Chinese, code 1210). A 400 for
       ///   another cause costs one quick extra refusal, never a wrong answer.
@@ -576,6 +564,18 @@ namespace NpcMemoryService.Core.LlmClient.OpenRouter
       private static LlmRequest RebuildAtLowestEffort(LlmRequest request)
          => Rebuild(request, request.Parameters.MaxTokens, LowestAcceptedEffort);
 
+      /// <summary>
+      ///   The same call, with room to finish. Only the completion budget changes.
+      ///
+      ///   Named and extracted (17/09/2026) because it is a HAND-REBUILT object, and a hand-rebuilt object is
+      ///   a list of things somebody remembered rather than a copy. It has now lost a setting twice: first the
+      ///   anti-repetition penalty, on exactly the retries most likely to ramble, and then, under a comment
+      ///   promising every other setting was carried across untouched, the reasoning dial, on every
+      ///   housekeeping call in the mod, which are the calls most likely to reach here at all.
+      ///
+      ///   With a name it has a test (TruncationRetryCarriesSettingsTests), and the next field added to
+      ///   LlmParameters has somewhere to be noticed.
+      /// </summary>
       private static LlmRequest RebuildForBiggerBudget(LlmRequest request)
          => Rebuild(request, request.Parameters.MaxTokens * 2, request.Parameters.ReasoningOverride);
 

@@ -279,17 +279,6 @@ namespace NpcMemoryService.Core.Services
                && current != RomanticStatus.Broken;
 
         /// <summary>
-        ///   Advances <see cref="RomanticProfile.Status" /> based on the event type and
-        ///   the current trust level. Rules differ by NPC personality:
-        ///   <list type="bullet">
-        ///     <item>Married — intimacy triggers <see cref="RomanticStatus.SecretLover" />; otherwise unchanged.</item>
-        ///     <item>Casual   — goes directly to <see cref="RomanticStatus.Intimate" /> at relation ≥ 5.</item>
-        ///     <item>Intense  — skips <see cref="RomanticStatus.Curious" />, reaches Intimate at relation ≥ 10.</item>
-        ///     <item>Standard — full progression: Curious → Courting → Intimate at thresholds 10 / 20.</item>
-        ///   </list>
-        ///   Negative events (Conflict / Betrayal) can push any arc toward Estranged or Broken.
-        /// </summary>
-        /// <summary>
         ///   Moves <see cref="RomanticProfile.AttractionToPlayer" /> by this event's
         ///   <see cref="AttractionEvolutionPolicy" /> delta, clamped to [-100, 100] (romance audit M-R5: the stat
         ///   was frozen because only duels ever wrote it). Runs alongside the arc advancement, under the same
@@ -306,6 +295,17 @@ namespace NpcMemoryService.Core.Services
                 Math.Max(-100, Math.Min(100, profile.Romantic.AttractionToPlayer + delta));
         }
 
+        /// <summary>
+        ///   Advances <see cref="RomanticProfile.Status" /> based on the event type and
+        ///   the current trust level. Rules differ by NPC personality:
+        ///   <list type="bullet">
+        ///     <item>Married: intimacy triggers <see cref="RomanticStatus.SecretLover" />; otherwise unchanged.</item>
+        ///     <item>Casual: goes directly to <see cref="RomanticStatus.Intimate" /> at relation ≥ 5.</item>
+        ///     <item>Intense: skips <see cref="RomanticStatus.Curious" />, reaches Intimate at relation ≥ 10.</item>
+        ///     <item>Standard: full progression: Curious → Courting → Intimate at thresholds 10 / 20.</item>
+        ///   </list>
+        ///   Negative events (Conflict / Betrayal) can push any arc toward Estranged or Broken.
+        /// </summary>
         private static void AdvanceRomanticStatus(NpcProfile profile, NotableEventType eventType, int relation, bool orientationCompatible, bool intimacyPermitted)
         {
             if (profile.Romantic == null) return;

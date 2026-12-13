@@ -817,13 +817,6 @@ namespace NpcMemoryService.Core.Models
       public string? CourtshipRivalLadyName { get; init; }
 
       /// <summary>
-      ///   True when the host has already ruled that a duel between the player and this NPC is admissible
-      ///   RIGHT NOW (both able, peers, face to face, not kin, neither holding the other, off cooldown) AND
-      ///   that a venue exists to stage it. Conditional teaching, the same contract as
-      ///   <see cref="CompanionAskingPrice" />: the challenge verb is taught exactly when the game can honour
-      ///   it, so the NPC can never agree to a field that never opens. False in every ordinary conversation.
-      /// </summary>
-      /// <summary>
       ///   Why a marriage cannot be sealed right now, when <see cref="LoveMatchEligible" /> is false. The host
       ///   resolves exactly one reason from the same ordered checks that decide eligibility, so the two can
       ///   never disagree. <see cref="MarriageBlockReason.None" /> in every conversation where the question
@@ -866,6 +859,13 @@ namespace NpcMemoryService.Core.Models
       /// </summary>
       public bool SpouseMarriedUnwillingly { get; init; }
 
+      /// <summary>
+      ///   True when the host has already ruled that a duel between the player and this NPC is admissible
+      ///   RIGHT NOW (both able, peers, face to face, not kin, neither holding the other, off cooldown) AND
+      ///   that a venue exists to stage it. Conditional teaching, the same contract as
+      ///   <see cref="CompanionAskingPrice" />: the challenge verb is taught exactly when the game can honour
+      ///   it, so the NPC can never agree to a field that never opens. False in every ordinary conversation.
+      /// </summary>
       public bool DuelChallengeAvailable { get; init; }
 
       /// <summary>

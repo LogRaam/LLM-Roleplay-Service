@@ -873,13 +873,6 @@ namespace NpcMemoryService.Core.Parsing
          };
       }
 
-      /// <summary>
-      ///   Maps the LLM's quest-type token (snake_case or the enum name) to a
-      ///   <see cref="QuestType" />. Returns null for unrecognized tokens.
-      ///   Public so the mod's council pipeline (CalradiaRemembers.Logic.Assemblies.CouncilQuestTypePolicy)
-      ///   reuses this ONE vocabulary for a [RESOLUTION] quest's quest_type field, synonyms included, rather
-      ///   than growing a second, divergent token table.
-      /// </summary>
       /// <summary>Which target field a quest type reads, for a block that wrote a bare "target".</summary>
       private enum QuestTargetSlot
       {
@@ -912,6 +905,13 @@ namespace NpcMemoryService.Core.Parsing
          return TryParseSignedInt(fields, "reward");
       }
 
+      /// <summary>
+      ///   Maps the LLM's quest-type token (snake_case or the enum name) to a
+      ///   <see cref="QuestType" />. Returns null for unrecognized tokens.
+      ///   Public so the mod's council pipeline (CalradiaRemembers.Logic.Assemblies.CouncilQuestTypePolicy)
+      ///   reuses this ONE vocabulary for a [RESOLUTION] quest's quest_type field, synonyms included, rather
+      ///   than growing a second, divergent token table.
+      /// </summary>
       public static QuestType? ParseQuestType(string raw)
       {
          string v = raw.TrimStart(trimChars: '#').Trim().ToLowerInvariant();

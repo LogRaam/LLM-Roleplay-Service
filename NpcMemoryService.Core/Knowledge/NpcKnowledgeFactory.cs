@@ -101,13 +101,6 @@ namespace NpcMemoryService.Core.Knowledge
         // That is the mechanism doing its job: a feature displaces a feature, visibly, instead of a player's
         // 8k context breaking. Full keeps every pack.
 
-        /// <summary>
-        ///   The packs that say what a character IS. They apply to EVERYBODY, including somebody the host
-        ///   could not compose a bearer for: "we do not know who this is" is precisely when a crown must
-        ///   still be stated, and making identity depend on a successful composition would rebuild the
-        ///   king-denies-his-crown bug one level down. Found by twelve existing tests failing the moment
-        ///   station became a pack (2026-09-12).
-        /// </summary>
     /// <summary>
     ///   What this character IS and KNOWS, rendered and budgeted: the Stable half for the cacheable prefix and
     ///   the Volatile half for the per-turn tail.
@@ -173,6 +166,13 @@ namespace NpcMemoryService.Core.Knowledge
          return (stable.ToString(), volatileText.ToString());
        }
 
+        /// <summary>
+        ///   The packs that say what a character IS. They apply to EVERYBODY, including somebody the host
+        ///   could not compose a bearer for: "we do not know who this is" is precisely when a crown must
+        ///   still be stated, and making identity depend on a successful composition would rebuild the
+        ///   king-denies-his-crown bug one level down. Found by twelve existing tests failing the moment
+        ///   station became a pack (2026-09-12).
+        /// </summary>
         public static IReadOnlyList<KnowledgePack> Constitutive { get; } =
             All.Where(p => p.Kind == PackKind.Constitutive).ToList();
 

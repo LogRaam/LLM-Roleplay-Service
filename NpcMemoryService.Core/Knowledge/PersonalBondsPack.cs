@@ -28,7 +28,6 @@ namespace NpcMemoryService.Core.Knowledge
             + "enemies, and the ones they have loved. Everyone has these; what varies is whom, and how much of "
             + "it they would say to the person in front of them.";
 
-        /// <summary>Everyone has their own people, and nobody knows them better than they do.</summary>
         /// <summary>The people he carries. The richest colour there is, and the first thing a small model
         ///   can do without - it changes how a scene sounds, never what may be agreed in it.</summary>
         public override int DropPriority => 65;

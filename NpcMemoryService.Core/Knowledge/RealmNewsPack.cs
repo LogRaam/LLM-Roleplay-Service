@@ -78,6 +78,10 @@ namespace NpcMemoryService.Core.Knowledge
         public override bool IsSupplied(EncounterContext context)
             => context?.RealmNews != null && context.RealmNews.HasAnyReading;
 
+        /// <summary>
+        ///   The great news, which reaches everyone. Kept word for word from the block it replaces, because
+        ///   this prose has been tuned in play and the migration was meant to move it, not rewrite it.
+        /// </summary>
         public override void Render(StringBuilder sb, EncounterContext context, bool lean)
         {
             RealmNewsFacts? news = context?.RealmNews;
@@ -128,10 +132,6 @@ namespace NpcMemoryService.Core.Knowledge
                    .ToList();
         }
 
-        /// <summary>
-        ///   The great news, which reaches everyone. Kept word for word from the block it replaces, because
-        ///   this prose has been tuned in play and the migration was meant to move it, not rewrite it.
-        /// </summary>
         /// <summary>
         ///   Someone whose business the realm's great news is: a ruler, a lord, the player's own house. Everyone else hears it
         ///   too, and does not open on it: "both titled noble and town artisan care about similar things as first topics in
