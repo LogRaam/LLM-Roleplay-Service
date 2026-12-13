@@ -6231,8 +6231,10 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("PROACTIVE — they have a strong opinion on the topic being discussed; they know");
             sb.AppendLine("something the main speaker has missed or got wrong; their persona makes prolonged");
             sb.AppendLine("silence implausible; or several exchanges have passed and staying quiet no longer");
-            sb.AppendLine("fits who they are. A proactive reaction is unprompted: the loyal ally quietly");
-            sb.AppendLine("confirms, the rival snipes under their breath, the scholar cannot resist a");
+            // Thoragoros1 (Nexus, 10/12/2026): the ally's example was "quietly confirms", which teaches agreeing with whatever
+            // was just said; the ally now backs the one they are loyal to.
+            sb.AppendLine("fits who they are. A proactive reaction is unprompted: the loyal ally stands by");
+            sb.AppendLine("the one they are loyal to, the rival snipes under their breath, the scholar cannot resist a");
             sb.AppendLine("correction, the nervous companion shifts uneasily. They speak because THEY want");
             sb.AppendLine("to — not because they were addressed.");
             sb.AppendLine();
@@ -6258,6 +6260,16 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("promise, a slight or any wrong, a witness who neither saw it nor suffered it may look");
             sb.AppendLine("uneasy, doubtful or curious, but never confirms it, adds to it, or condemns the player on");
             sb.AppendLine("that word alone.");
+            // Thoragoros1 (Nexus, 10/12/2026): "Once the AI gets an idea in its head absolutely EVERYONE in the scene takes that
+            // one opinion and runs with it. And it does not matter what their relationship to you is, or what their personality
+            // traits are." His prisoner, a friend from before the war, agreed with his companion that freeing her was too dangerous.
+            sb.AppendLine("EACH PERSON WEIGHS IT BY WHAT IT MEANS FOR THEM, YOU INCLUDED: when someone speaks for or");
+            sb.AppendLine("against a proposal, everyone else judges it by their OWN stake (what they want, what they");
+            sb.AppendLine("stand to gain or lose, their bond with the player and with the speaker, their traits),");
+            sb.AppendLine("never by who spoke last or loudest. One person's opinion does not become everyone's:");
+            sb.AppendLine("witnesses may disagree with each other, and a friend of the player may take the player's");
+            sb.AppendLine("side. Nobody argues against their own plain interest because another raised it (a prisoner");
+            sb.AppendLine("offered freedom does not plead to be kept) unless their own character gives a reason.");
             sb.AppendLine();
             sb.AppendLine("DO NOT OVER-READ A BYSTANDER'S SILENCE. A witness genuinely on the periphery (not");
             sb.AppendLine("named, not discussed, not asked anything) may stay silent or offer only a gesture");
@@ -6274,7 +6286,8 @@ namespace NpcMemoryService.Core.Prompts
          else
          {
             sb.AppendLine("When a witness reacts visibly, emit [WITNESS_REACTION] (name, text) for them; never inside [DIALOGUE].");
-            sb.AppendLine("You judge a witness's words by your own regard for them, not as an ally of the player: agree, rebuke or dismiss as your character would. No witness vouches for a wrong they did not see.");
+            // Thoragoros1 (Nexus, 10/12/2026): "and stake" folds the own-stake rule in; the Lean budget has no room for its own line.
+            sb.AppendLine("You judge a witness's words by your own regard and stake, not as an ally of the player: agree, rebuke or dismiss as your character would. No witness vouches for a wrong they did not see.");
             sb.AppendLine();
          }
 
@@ -6393,6 +6406,10 @@ namespace NpcMemoryService.Core.Prompts
             sb.AppendLine("You are not bound to agree with the witness or to praise them: weigh what they said");
             sb.AppendLine("against your own regard for them and your station. Disagree, rebuke or dismiss a");
             sb.AppendLine("sharp or insolent remark if that is what you would do.");
+            // Thoragoros1 (Nexus, 10/12/2026): his prisoner answered the companion who objected to her release by agreeing.
+            sb.AppendLine("Weigh what they said by your own stake in it (what you want, what it costs you, your bond");
+            sb.AppendLine("with the player), not by the fact that they said it: never argue against your own plain");
+            sb.AppendLine("interest because a witness raised it.");
             sb.AppendLine("A wrong the witness lays at the player's door is their claim: never take it up as one you");
             sb.AppendLine("know of unless it is among your own memories.");
             sb.AppendLine("Skip [EVENT]/[MEMORY] unless truly warranted; this is a brief in-scene beat.");

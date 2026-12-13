@@ -87,5 +87,29 @@ namespace NpcMemoryServiceTests
       {
          Build(LeanPromptLevel.Full, true).Should().Contain("A wrong the witness lays at the player's door is their claim");
       }
+
+      // Thoragoros1 (Nexus, 10/12/2026): "Once the AI gets an idea in its head absolutely EVERYONE in the scene takes that one
+      // opinion and runs with it." His own prisoner, a friend, agreed with his companion that freeing her was too dangerous.
+      // Not reproduced on the bench (OwnStakeLiveLlmTests, 0 of 60 on Grok 4.20 and Gemini 3.7 Flash); the rule is kept
+      // because the teaching's only ally example said "quietly confirms", which teaches siding with the last speaker.
+
+      // STAKE: everyone in the room lines up behind the first objection, whatever they stand to lose by it.
+      [Test]
+      public void GIVEN_witnesses_in_the_room_WHEN_the_prompt_is_built_THEN_each_person_weighs_a_proposal_by_their_own_stake()
+      {
+         string full = Build(LeanPromptLevel.Full, false);
+
+         full.Should().Contain("EACH PERSON WEIGHS IT BY WHAT IT MEANS FOR THEM, YOU INCLUDED");
+         full.Should().Contain("a prisoner");
+         full.Should().NotContain("quietly\r\nconfirms").And.NotContain("the loyal ally quietly");
+         Build(LeanPromptLevel.Lean, false).Should().Contain("by your own regard and stake");
+      }
+
+      // STAKE: the prisoner answers the companion who objects to her release by agreeing with him.
+      [Test]
+      public void GIVEN_a_witness_has_just_spoken_WHEN_the_prompt_is_built_THEN_the_speaker_weighs_it_by_their_own_stake()
+      {
+         Build(LeanPromptLevel.Full, true).Should().Contain("never argue against your own plain");
+      }
    }
 }

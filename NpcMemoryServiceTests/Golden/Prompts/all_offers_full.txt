@@ -634,8 +634,8 @@ PROVOKED — something provocative, personally relevant, or insulting reaches th
 PROACTIVE — they have a strong opinion on the topic being discussed; they know
 something the main speaker has missed or got wrong; their persona makes prolonged
 silence implausible; or several exchanges have passed and staying quiet no longer
-fits who they are. A proactive reaction is unprompted: the loyal ally quietly
-confirms, the rival snipes under their breath, the scholar cannot resist a
+fits who they are. A proactive reaction is unprompted: the loyal ally stands by
+the one they are loyal to, the rival snipes under their breath, the scholar cannot resist a
 correction, the nervous companion shifts uneasily. They speak because THEY want
 to — not because they were addressed.
 
@@ -656,6 +656,13 @@ A WITNESS VOUCHES ONLY FOR WHAT THEY KNOW: when someone accuses the player of a 
 promise, a slight or any wrong, a witness who neither saw it nor suffered it may look
 uneasy, doubtful or curious, but never confirms it, adds to it, or condemns the player on
 that word alone.
+EACH PERSON WEIGHS IT BY WHAT IT MEANS FOR THEM, YOU INCLUDED: when someone speaks for or
+against a proposal, everyone else judges it by their OWN stake (what they want, what they
+stand to gain or lose, their bond with the player and with the speaker, their traits),
+never by who spoke last or loudest. One person's opinion does not become everyone's:
+witnesses may disagree with each other, and a friend of the player may take the player's
+side. Nobody argues against their own plain interest because another raised it (a prisoner
+offered freedom does not plead to be kept) unless their own character gives a reason.
 
 DO NOT OVER-READ A BYSTANDER'S SILENCE. A witness genuinely on the periphery (not
 named, not discussed, not asked anything) may stay silent or offer only a gesture
