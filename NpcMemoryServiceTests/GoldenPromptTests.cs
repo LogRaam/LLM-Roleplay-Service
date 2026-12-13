@@ -70,7 +70,12 @@ namespace NpcMemoryServiceTests
             // Stage 5 (28/11/2026): the novel style ("Narrative style: Novel"), Full and Compact, beside the default lord.
             ["novel_full"] = () => Builder(AdultContentLevel.Mature, novel: true).BuildSystemPrompt(RichNpc(), World(), RichEncounter(LeanPromptLevel.Full)),
             ["novel_lean"] = () => Builder(AdultContentLevel.Mature, novel: true).BuildSystemPrompt(RichNpc(), World(), RichEncounter(LeanPromptLevel.Lean)),
-            ["captor_scene"] = () => Builder(AdultContentLevel.Hardcore).BuildSystemPrompt(DeepNpc(), World(), WithWitnesses(Offers(RichEncounter(LeanPromptLevel.Full), captor: true)))
+            ["captor_scene"] = () => Builder(AdultContentLevel.Hardcore).BuildSystemPrompt(DeepNpc(), World(), WithWitnesses(Offers(RichEncounter(LeanPromptLevel.Full), captor: true))),
+            // Thoragoros1 (Nexus, 10/12/2026): the own-stake rule written into the turn where the character answers a witness
+            // moved no golden, because no configuration rendered that turn (docs/maps/prompt-rules.md, 12/12/2026). Both of
+            // its endings: the exchange still open (Full), and the last one, closing the beat (Lean).
+            ["witness_exchange_full"] = () => Builder(AdultContentLevel.Mature).BuildSystemPrompt(RichNpc(), World(), WitnessExchange(WithWitnesses(RichEncounter(LeanPromptLevel.Full)), last: false)),
+            ["witness_exchange_last_lean"] = () => Builder(AdultContentLevel.Mature).BuildSystemPrompt(RichNpc(), World(), WitnessExchange(WithWitnesses(RichEncounter(LeanPromptLevel.Lean)), last: true))
          };
 
          // Each value of each choice the encounter carries (scene type, the player's status, a captive scene's stage,
@@ -237,6 +242,15 @@ namespace NpcMemoryServiceTests
             new() {Name = "Liena", RelationToNpc = "a captive", IsCaptiveVictim = true, IsBroughtCaptive = true, IsFemale = true}
          };
          typeof(EncounterContext).GetProperty(nameof(EncounterContext.Witnesses))!.SetValue(ctx, witnesses);
+
+         return ctx;
+      }
+
+      /// <summary>The automatic turn where the character answers a witness who has just spoken (NPC cross-talk).</summary>
+      private static EncounterContext WitnessExchange(EncounterContext ctx, bool last)
+      {
+         typeof(EncounterContext).GetProperty(nameof(EncounterContext.IsWitnessExchangeTurn))!.SetValue(ctx, true);
+         typeof(EncounterContext).GetProperty(nameof(EncounterContext.IsLastWitnessExchange))!.SetValue(ctx, last);
 
          return ctx;
       }
