@@ -6087,9 +6087,9 @@ namespace NpcMemoryService.Core.Prompts
       /// <summary>
       ///   The clause naming whose word sends <paramref name="w" /> out, or null when the host stated none, at a council (its
       ///   seats were invited), or for the captive-scene victim and a brought prisoner, whose role line already says they
-      ///   cannot leave.
+      ///   cannot leave. Compact leaves "no one here" unprinted: its one-line rule calls them "anyone else".
       /// </summary>
-      private static string? AuthorityClause(WitnessEntry w, EncounterContext context, bool council)
+      private static string? AuthorityClause(WitnessEntry w, EncounterContext context, bool council, LeanPromptLevel lean)
       {
          if (council || w.IsCaptiveVictim || w.IsBroughtCaptive || string.IsNullOrEmpty(w.HeroStringId)) return null;
          if (context.WitnessAuthorities == null || !context.WitnessAuthorities.TryGetValue(w.HeroStringId!, out WitnessAuthority a)) return null;
@@ -6097,7 +6097,7 @@ namespace NpcMemoryService.Core.Prompts
          return a switch {
             WitnessAuthority.AnswersToYou => "answers to you",
             WitnessAuthority.AnswersToThePlayer => "answers to the player",
-            WitnessAuthority.AnswersToNoOneHere => "answers to no one here",
+            WitnessAuthority.AnswersToNoOneHere => lean == LeanPromptLevel.Full ? "answers to no one here" : null,
             _ => null
          };
       }
@@ -6153,7 +6153,7 @@ namespace NpcMemoryService.Core.Prompts
             if (!string.IsNullOrWhiteSpace(w.Standing)) role = $"{role}; {w.Standing!.Trim()}";
             // Whose word sends them out (Coffee and Gabriel, 13/12/2026): stated before the model writes, so the one
             // asked to send someone away knows whether it is theirs to do.
-            string? answersTo = AuthorityClause(w, context, council);
+            string? answersTo = AuthorityClause(w, context, council, lean);
             if (answersTo != null) role = $"{role}; {answersTo}";
             // Bug fix (player report 2026-08-31): with no sex stated the model guessed each witness's gender
             // from their NAME and got it wrong (a female companion voiced as "he"). Stated right beside the
@@ -6192,7 +6192,11 @@ namespace NpcMemoryService.Core.Prompts
          // Coffee (Discord, 13/12/2026): "I want to talk but without a certain person." Gabriel (13/12/2026): asked in the
          // chat, and the power between those present decides it; the player's own companion leaves only if the player
          // decides. Printed only when the host stated whose word sends someone out.
-         if (!council && context.Witnesses.Any(w => AuthorityClause(w, context, false) != null))
+         // Compact says it in one line and leaves "no one here" unprinted ("anyone else"): a full room of eight measured
+         // 520 characters over the small-context ceiling with the Full wording (LeanWitnessRecallTests).
+         if (!council && lean != LeanPromptLevel.Full && context.Witnesses.Any(w => AuthorityClause(w, context, false, lean) != null))
+            sb.AppendLine("WHO SENDS WHOM OUT: yours go at your word (asked by the player, you decide); the player's only at the player's word, so ask the player; anyone else only if they choose.");
+         else if (!council && context.Witnesses.Any(w => AuthorityClause(w, context, false, lean) != null))
          {
             sb.AppendLine("WHO SENDS WHOM OUT: one who answers to you leaves at your word; if the player asks you to send them");
             sb.AppendLine("away, you decide, and if you agree you send them out yourself. One who answers to the player leaves");

@@ -67,6 +67,7 @@ namespace NpcMemoryServiceTests
 
          prompt.Should().Contain("(your vassal; answers to you)");
          prompt.Should().Contain("WHO SENDS WHOM OUT:");
+         prompt.Should().Contain("the player's only at the player's word, so ask the player");
       }
 
       // STAKE: a host that states nothing (an older host, a flavour witness) must get the prompt it always had, word for word.

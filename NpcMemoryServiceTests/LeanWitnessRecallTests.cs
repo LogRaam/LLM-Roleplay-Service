@@ -159,6 +159,28 @@ namespace NpcMemoryServiceTests
          Build(LeanPromptLevel.Lean, crowd).Length.Should().BeLessThan(8950);
       }
 
+      // The same full room the way the game now builds it (Coffee and Gabriel, 13/12/2026): every witness has a hero, and the
+      // host states whose word sends each out, so the "; answers to ..." clause and the WHO SENDS WHOM OUT rule are both in.
+      // The room above has no hero ids and so measures neither; this one does. Measured 13/12/2026: 9230 with every one of
+      // the eight marked and the one-line Compact rule (9470 with the Full wording), so this room's ceiling is the one above
+      // plus ~350 for knowing whose word sends each out: 8950 -> 9300. Quality first (Gabriel's ruling); the room above
+      // keeps 8950, so nothing else may grow into this allowance.
+      [Test]
+      public void GIVEN_a_full_room_with_whose_word_sends_each_out_WHEN_built_lean_THEN_the_whole_prompt_still_fits_a_small_context()
+      {
+         WitnessEntry[] crowd = Enumerable.Range(1, 8)
+            .Select(i => new WitnessEntry {
+               Name = $"Bystander{i}", HeroStringId = $"b{i}", RelationToNpc = "a bystander",
+               Memory = Recalling($"a long standing arrangement number {i} that matters a great deal to them")
+            })
+            .ToArray();
+         // The dearest room: every one of them marked (no one here is not printed in Compact).
+         var authorities = crowd.ToDictionary(w => w.HeroStringId!, w => WitnessAuthority.AnswersToYou);
+         var context = new EncounterContext {LeanLevel = LeanPromptLevel.Lean, Witnesses = crowd.ToList(), WitnessAuthorities = authorities};
+
+         new PromptBuilder().BuildSystemPrompt(Npc(), new WorldState {CurrentDay = 10}, context).Length.Should().BeLessThan(9300);
+      }
+
       /// <summary>
       ///   A recall built the ONLY way one can be: through SharedRecall.From, so a test's fixture travels the
       ///   same filter a real memory does. There is deliberately no way to mint one from a bare string.
