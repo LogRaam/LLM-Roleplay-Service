@@ -1426,6 +1426,13 @@ namespace NpcMemoryService.Core.Models
       public IReadOnlyDictionary<string, string>? WitnessKindNouns { get; init; }
 
       /// <summary>
+      ///   Whose word sends each witness out, by hero id, read for the one this prompt is for. A witness missing here, or
+      ///   Unstated, prints nothing. Coffee (Discord, 13/12/2026) asked to send one person out of a talk; Gabriel ruled that
+      ///   the power between those present decides it (WitnessAuthority).
+      /// </summary>
+      public IReadOnlyDictionary<string, WitnessAuthority>? WitnessAuthorities { get; init; }
+
+      /// <summary>
       ///   Where the player stands beside this character, in rank and at arms, as one sentence or two (the host's
       ///   PlayerRungPolicy). Gabriel (28/10/2026): a villager is ruder to a nobody than to the head of a tier 3 house;
       ///   avalanche24 (28/10/2026): a weakling spoke to a master of arms as his better. Null when the host says nothing.

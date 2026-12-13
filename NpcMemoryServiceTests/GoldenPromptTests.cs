@@ -75,7 +75,9 @@ namespace NpcMemoryServiceTests
             // moved no golden, because no configuration rendered that turn (docs/maps/prompt-rules.md, 12/12/2026). Both of
             // its endings: the exchange still open (Full), and the last one, closing the beat (Lean).
             ["witness_exchange_full"] = () => Builder(AdultContentLevel.Mature).BuildSystemPrompt(RichNpc(), World(), WitnessExchange(WithWitnesses(RichEncounter(LeanPromptLevel.Full)), last: false)),
-            ["witness_exchange_last_lean"] = () => Builder(AdultContentLevel.Mature).BuildSystemPrompt(RichNpc(), World(), WitnessExchange(WithWitnesses(RichEncounter(LeanPromptLevel.Lean)), last: true))
+            ["witness_exchange_last_lean"] = () => Builder(AdultContentLevel.Mature).BuildSystemPrompt(RichNpc(), World(), WitnessExchange(WithWitnesses(RichEncounter(LeanPromptLevel.Lean)), last: true)),
+            // Coffee and Gabriel (13/12/2026): whose word sends each witness out, and the rule that follows from it.
+            ["witnesses_authority"] = () => Builder(AdultContentLevel.Mature).BuildSystemPrompt(RichNpc(), World(), WithAuthorities(RichEncounter(LeanPromptLevel.Full)))
          };
 
          // Each value of each choice the encounter carries (scene type, the player's status, a captive scene's stage,
@@ -242,6 +244,24 @@ namespace NpcMemoryServiceTests
             new() {Name = "Liena", RelationToNpc = "a captive", IsCaptiveVictim = true, IsBroughtCaptive = true, IsFemale = true}
          };
          typeof(EncounterContext).GetProperty(nameof(EncounterContext.Witnesses))!.SetValue(ctx, witnesses);
+
+         return ctx;
+      }
+
+      /// <summary>A room of three: one who answers to the speaker, the player's companion, and a peer no one commands.</summary>
+      private static EncounterContext WithAuthorities(EncounterContext ctx)
+      {
+         var witnesses = new List<WitnessEntry>
+         {
+            new() {Name = "Oros", HeroStringId = "oros", RelationToNpc = "your vassal", IsFemale = false},
+            new() {Name = "Ajin", HeroStringId = "ajin", RelationToNpc = "a companion of the player", IsPlayerCompanion = true, IsFemale = false},
+            new() {Name = "Boyd", HeroStringId = "boyd", RelationToNpc = "a lord of another house", IsFemale = false}
+         };
+         var authorities = new Dictionary<string, WitnessAuthority> {
+            ["oros"] = WitnessAuthority.AnswersToYou, ["ajin"] = WitnessAuthority.AnswersToThePlayer, ["boyd"] = WitnessAuthority.AnswersToNoOneHere
+         };
+         typeof(EncounterContext).GetProperty(nameof(EncounterContext.Witnesses))!.SetValue(ctx, witnesses);
+         typeof(EncounterContext).GetProperty(nameof(EncounterContext.WitnessAuthorities))!.SetValue(ctx, authorities);
 
          return ctx;
       }

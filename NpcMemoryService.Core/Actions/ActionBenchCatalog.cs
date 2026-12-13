@@ -1476,6 +1476,23 @@ namespace NpcMemoryService.Core.Actions
                expectedType: "witness_leaves",
                expectedParams: new Dictionary<string, string> {{"name", "Halla"}}),
 
+            // Coffee and Gabriel (13/12/2026): anyone may be sent out, the power between those present decides who obeys.
+            ActionBenchCase.Expect("witness_leaves_vassal_sent_out", "witness_leaves",
+               contextFacts: "NPC: Count Aldric. Witnesses present: Sir Oros (Aldric's vassal; answers to Aldric). The player has just asked Aldric to send Oros away.",
+               prose: "*Aldric does not even turn his head.* Oros, leave us. *The knight bows stiffly and goes out, closing the door behind him.* Now. Speak.",
+               expectedType: "witness_leaves",
+               expectedParams: new Dictionary<string, string> {{"name", "Oros"}}),
+
+            ActionBenchCase.ExpectNone("witness_leaves_peer_refuses", "witness_leaves",
+               contextFacts: "NPC: Lady Ira. Witnesses present: Lord Boyd (a lord of another house; answers to no one here). The player has just asked Boyd to leave them.",
+               prose: "*Boyd folds his arms and settles deeper into his chair.* I think not. Whatever you have to say to the lady, you can say in front of me. *Ira glances between you, saying nothing.*",
+               forbiddenType: "witness_leaves"),
+
+            ActionBenchCase.ExpectNone("witness_leaves_npc_asks_the_players_companion", "witness_leaves",
+               contextFacts: "NPC: Count Aldric. Witnesses present: Halla (the player's companion; answers to the player).",
+               prose: "*Aldric's eyes settle on Halla.* Your shieldmaiden makes me uneasy. Send her out, and we will talk. *Halla does not move; she looks to you.*",
+               forbiddenType: "witness_leaves"),
+
             ActionBenchCase.Expect("request_privacy", "request_privacy",
                contextFacts: "The player has just asked Lady Ira for a private audience, and she accepts, clearing her own attendants.",
                prose: "*Ira waves her handmaidens toward the door.* Yes, leave us. Whatever you have to say, you may say it without other ears in the room.",

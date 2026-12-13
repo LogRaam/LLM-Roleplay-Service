@@ -1148,17 +1148,23 @@ namespace NpcMemoryService.Core.Actions
                   "the NPC's own marriage to someone else beginning to end instead, which is the distinct verb end_marriage",
                   "consenting to or refusing the SPOUSE's demand rather than the player unilaterally ending it, which are accept_divorce or decline_divorce"
                }),
+            // Coffee (Discord, 13/12/2026) asked to send one person out of a talk; Gabriel (13/12/2026): "il faut que
+            // l'interpret reconnaisse qu'un personnage doit quitter la scene". Any one witness, not only the player's
+            // companion; the host decides whose word may send whom (the player's own leave only at the player's word).
             Spec("witness_leaves",
-               "The player asks one of THEIR OWN companion witnesses, named, to leave the conversation; only a witness marked as a player companion may leave this way (the NPC's own side is cleared through request_privacy instead).",
+               "One named witness present leaves the conversation in this reply: sent out by the one they answer to, going at the player's asking, or walking out of their own accord. One person, not the whole room (that is request_privacy).",
                tells: new[] {
-                  "the player asks a named companion witness of their own to leave the conversation, in this reply"
+                  "a named witness actually leaves the conversation in this reply: they step out, are sent out and go, or walk away",
+                  "the NPC sends one of their own people out (a vassal, a retainer, a guest in their hall) and that person goes, in this reply"
                },
                antiPatterns: new[] {
-                  "the player merely wishing for privacy in general, without naming one of their own companion witnesses to leave",
-                  "clearing the NPC's OWN side's witnesses instead, which is the distinct verb request_privacy",
-                  "a witness leaving on their own initiative rather than at the player's asking"
+                  "the player merely wishing for privacy in general, without one named person leaving",
+                  "clearing the whole room for a private audience, which is the distinct verb request_privacy",
+                  "a witness asked to leave who refuses, stays, or has not yet gone by the end of the reply",
+                  "the NPC asking the PLAYER to send one of the player's own people away, the person still waiting on the player's word",
+                  "someone merely told they may go later, or a departure only threatened or promised"
                },
-               new GameActionParam("name", "the departing companion's name, matched tolerantly against the present witnesses")),
+               new GameActionParam("name", "the departing witness's name, matched tolerantly against the present witnesses")),
             Spec("request_privacy",
                "The NPC accepts or refuses the player's request (button or free text) for a private audience, or goes apart with the player at their leading; accepting clears every witness present. A prisoner-player's own request is always honoured regardless of the emitted result.",
                tells: new[] {
@@ -1167,7 +1173,7 @@ namespace NpcMemoryService.Core.Actions
                },
                antiPatterns: new[] {
                   "the request merely being made, without the NPC actually responding to it one way or the other",
-                  "the player dismissing one of their OWN named companion witnesses instead, which is the distinct verb witness_leaves",
+                  "one named witness leaving while the others stay, which is the distinct verb witness_leaves",
                   "privacy merely hoped for or implied, with the reply showing neither the NPC answering the request nor going apart with the player"
                },
                new GameActionParam("result", "accepted or refused")),

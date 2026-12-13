@@ -6084,6 +6084,24 @@ namespace NpcMemoryService.Core.Prompts
          sb.AppendLine();
       }
 
+      /// <summary>
+      ///   The clause naming whose word sends <paramref name="w" /> out, or null when the host stated none, at a council (its
+      ///   seats were invited), or for the captive-scene victim and a brought prisoner, whose role line already says they
+      ///   cannot leave.
+      /// </summary>
+      private static string? AuthorityClause(WitnessEntry w, EncounterContext context, bool council)
+      {
+         if (council || w.IsCaptiveVictim || w.IsBroughtCaptive || string.IsNullOrEmpty(w.HeroStringId)) return null;
+         if (context.WitnessAuthorities == null || !context.WitnessAuthorities.TryGetValue(w.HeroStringId!, out WitnessAuthority a)) return null;
+
+         return a switch {
+            WitnessAuthority.AnswersToYou => "answers to you",
+            WitnessAuthority.AnswersToThePlayer => "answers to the player",
+            WitnessAuthority.AnswersToNoOneHere => "answers to no one here",
+            _ => null
+         };
+      }
+
       // ── Multi-NPC witnesses ──────────────────────────────────────────────
 
       /// <summary>
@@ -6133,6 +6151,10 @@ namespace NpcMemoryService.Core.Prompts
                : $" [{w.PresenceStatus}]";
             // Who they are to you (kin, rank): fearente, 29/10/2026. Beside the role, never instead of it.
             if (!string.IsNullOrWhiteSpace(w.Standing)) role = $"{role}; {w.Standing!.Trim()}";
+            // Whose word sends them out (Coffee and Gabriel, 13/12/2026): stated before the model writes, so the one
+            // asked to send someone away knows whether it is theirs to do.
+            string? answersTo = AuthorityClause(w, context, council);
+            if (answersTo != null) role = $"{role}; {answersTo}";
             // Bug fix (player report 2026-08-31): with no sex stated the model guessed each witness's gender
             // from their NAME and got it wrong (a female companion voiced as "he"). Stated right beside the
             // name, before the role, like CouncilPromptBuilder already does for a seat. Synthetic flavour
@@ -6166,6 +6188,17 @@ namespace NpcMemoryService.Core.Prompts
          // actually carries a sex, an all-synthetic room keeps the old prompt byte-for-byte.
          if (context.Witnesses.Any(w => w.IsFemale.HasValue))
             sb.AppendLine("The gender stated beside each name above is a fact you know. Do not infer anyone's gender from their name.");
+
+         // Coffee (Discord, 13/12/2026): "I want to talk but without a certain person." Gabriel (13/12/2026): asked in the
+         // chat, and the power between those present decides it; the player's own companion leaves only if the player
+         // decides. Printed only when the host stated whose word sends someone out.
+         if (!council && context.Witnesses.Any(w => AuthorityClause(w, context, false) != null))
+         {
+            sb.AppendLine("WHO SENDS WHOM OUT: one who answers to you leaves at your word; if the player asks you to send them");
+            sb.AppendLine("away, you decide, and if you agree you send them out yourself. One who answers to the player leaves");
+            sb.AppendLine("only at the player's word, never at yours: if you want them gone, ask the player. One who answers to");
+            sb.AppendLine("no one here goes only if they choose to.");
+         }
 
          // The candor rule is about being OVERHEARD, which is not what a council is: everyone here was
          // invited, and telling a participant to guard their tongue is the opposite of opening the floor.
