@@ -324,16 +324,21 @@ namespace NpcMemoryService.Core.Prompts
       /// </summary>
       internal static void AppendCompany(StringBuilder sb, CouncilPromptInput input)
       {
-         if (!input.CompanyMen.HasValue && !input.CompanyFoodDays.HasValue) return;
+         if (!input.CompanyMen.HasValue && !input.CompanyFoodDays.HasValue && !input.CompanyFoodNotRunningDown) return;
 
          var clauses = new List<string>();
          if (input.CompanyMen.HasValue) clauses.Add(input.CompanyMen.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + " men");
-         if (input.CompanyFoodDays.HasValue) clauses.Add("food for " + Math.Max(0, input.CompanyFoodDays.Value).ToString(System.Globalization.CultureInfo.InvariantCulture) + " days");
+         // EvilPoptart1987 (Nexus, 14/12/2026): a company that eats nothing read as "food for 0 days" and "going hungry".
+         if (input.CompanyFoodNotRunningDown) clauses.Add("food that does not run down");
+         else if (input.CompanyFoodDays.HasValue) clauses.Add("food for " + Math.Max(0, input.CompanyFoodDays.Value).ToString(System.Globalization.CultureInfo.InvariantCulture) + " days");
 
          sb.AppendLine();
          sb.AppendLine("THE PLAYER'S COMPANY (the game's own count, true whatever anyone at the table believes): " + string.Join("; ", clauses) + ".");
-         if (input.CompanyFoodDays.HasValue) sb.AppendLine(FoodSentence(input.CompanyFoodDays.Value));
+         if (input.CompanyFoodNotRunningDown) sb.AppendLine(NotRunningDownSentence);
+         else if (input.CompanyFoodDays.HasValue) sb.AppendLine(FoodSentence(input.CompanyFoodDays.Value));
       }
+
+      private const string NotRunningDownSentence = "The company eats no more than it brings in: no one is hungry, no member says otherwise, and no raid is needed for food.";
 
       private static string FoodSentence(int days)
          => days <= 0 ? "The food is gone and the men are going hungry."

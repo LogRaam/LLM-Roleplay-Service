@@ -189,6 +189,13 @@ namespace NpcMemoryService.Core.Prompts
       public int? CompanyFoodDays { get; init; }
 
       /// <summary>
+      ///   The company eats no more than it gains (a mod, a perk, provisioning), so its food does not run down and the day
+      ///   count means nothing. EvilPoptart1987 (Nexus, 14/12/2026): "If you manage to get food consumption to 0 [...] the
+      ///   AI treats it as if you have no food at all". Wins over <see cref="CompanyFoodDays" />.
+      /// </summary>
+      public bool CompanyFoodNotRunningDown { get; init; }
+
+      /// <summary>
       ///   The tasks already set the player and still open, or done lately, each a pre-rendered line ("Athina: scout an
       ///   army of Sturgia, done: 1,257 men under Olek"). bdionysis80 (10/11/2026): a second council set the very task a
       ///   first had seen done. Empty omits the block.

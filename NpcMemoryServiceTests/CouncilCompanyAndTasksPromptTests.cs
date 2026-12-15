@@ -48,6 +48,19 @@ namespace NpcMemoryServiceTests
          CouncilPromptBuilder.Build(Input(450, 12)).Should().Contain("food for 12 days").And.Contain("There is food enough for now");
       }
 
+      // STAKE (EvilPoptart1987, Nexus, 14/12/2026): "If you manage to get food consumption to 0 [...] the AI treats it as
+      // if you have no food at all and complain about having no food". A company that eats nothing is never hungry.
+      [Test]
+      public void GIVEN_a_company_whose_food_does_not_run_down_WHEN_the_council_prompt_is_built_THEN_no_one_is_hungry_and_no_day_count_is_given()
+      {
+         string prompt = CouncilPromptBuilder.Build(new CouncilPromptInput {
+            Roster = new List<CouncilMemberInput> {new() {Name = "Athina"}}, CompanyMen = 450, CompanyFoodDays = 0, CompanyFoodNotRunningDown = true, TasksAtHand = new List<string>()
+         });
+
+         prompt.Should().Contain("450 men; food that does not run down.").And.Contain("no one is hungry");
+         prompt.Should().NotContain("food for 0 days").And.NotContain("going hungry");
+      }
+
       // STAKE: a company truly short of food is told so; the line follows the count, never a comfort.
       [Test]
       public void GIVEN_a_company_short_of_food_WHEN_the_council_prompt_is_built_THEN_it_says_so()
