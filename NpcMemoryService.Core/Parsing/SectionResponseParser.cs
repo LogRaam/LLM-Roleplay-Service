@@ -129,6 +129,8 @@ namespace NpcMemoryService.Core.Parsing
          // the spoken line, and the player watches the NPC recite our plumbing (Nexus, 2026-07-19). ParseActions
          // recovers the call so the deed still happens; this takes it out of the character's mouth.
          string dialogueClean = StripJsonActionEnvelopes(dialogue).Trim();
+         // A dialogue marker never belongs in the narrator's block (whiskeypatt, 14/12/2026): drop any that slipped in.
+         if (narrationSection != null) narrationSection = Regex.Replace(narrationSection, @"\[/?DIALOGUE\]", "", RegexOptions.IgnoreCase);
          string? narration = string.IsNullOrWhiteSpace(narrationSection) ? null : narrationSection!.Trim();
          // A model sometimes writes a narration paragraph with the WRONG delimiters - "*NARRATION ...*" in asterisks
          // instead of the taught [NARRATION]...[/NARRATION] block (mimo, 2026-08-16) - so the bracket parser above
@@ -1245,10 +1247,14 @@ namespace NpcMemoryService.Core.Parsing
          };
       }
 
-      /// <summary>Returns the text up to the first recognized section boundary (or all of it).</summary>
+      /// <summary>
+      ///   Returns the text up to the first recognized section boundary (or all of it). The OPENING [DIALOGUE] is a
+      ///   boundary too: an unclosed [NARRATION] used to run on through it to [/DIALOGUE] and swallow the speech, so
+      ///   the player read "[DIALOGUE]..." in the narrator block and then the same line spoken (whiskeypatt, 14/12/2026).
+      /// </summary>
       private static string TrimAtFirstSection(string text)
       {
-         const string pattern = @"\[(?:/DIALOGUE|NARRATION|MEMORY|EVENT|REPUTATION|STANCE|ACTION|DISCOVERY|QUEST_COMPLETE|QUEST_ABANDON|QUEST|WITNESS_REACTION|RESOLUTION)\]";
+         const string pattern = @"\[(?:/DIALOGUE|DIALOGUE|NARRATION|MEMORY|EVENT|REPUTATION|STANCE|ACTION|DISCOVERY|QUEST_COMPLETE|QUEST_ABANDON|QUEST|WITNESS_REACTION|RESOLUTION)\]";
          Match known = Regex.Match(text, pattern, RegexOptions.IgnoreCase);
 
          // An invented section closes an unclosed [DIALOGUE] too, for the same reason it ends the fallback.

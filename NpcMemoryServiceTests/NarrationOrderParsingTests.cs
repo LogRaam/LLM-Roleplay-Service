@@ -52,6 +52,35 @@ namespace NpcMemoryServiceTests
          parsed.Narration.Should().NotContain("type: Captivity");
       }
 
+      // whiskeypatt (Discord, 14/12/2026, twice): the reply showed first as a narrator block opening on a raw
+      // "[DIALOGUE]Vissenya turns her cup on the bar...", then the SAME text again as her spoken line. The model had
+      // opened [NARRATION] and never closed it before [DIALOGUE]; the open narration ran on to [/DIALOGUE] and
+      // swallowed the speech, tag and all. STAKE: the player reads our plumbing and every line twice.
+      [Test]
+      public void GIVEN_an_unclosed_narration_followed_by_a_dialogue_WHEN_parsed_THEN_the_narration_stops_at_the_dialogue_tag()
+      {
+         const string raw = "[NARRATION]\nThe tavern is loud tonight.\n" +
+                            "[DIALOGUE]Vissenya turns her cup on the bar. \"Ask it well.\"[/DIALOGUE]";
+
+         ParsedResponse parsed = _parser.Parse(raw);
+
+         parsed.Narration.Should().Be("The tavern is loud tonight.");
+         parsed.Dialogue.Should().Contain("Ask it well.");
+      }
+
+      // The same leak with NO narration text before the tag: the narrator block must not echo the speech either.
+      // STAKE: a narrator block reading "[DIALOGUE]..." then the same line spoken, exactly the reported screen.
+      [Test]
+      public void GIVEN_an_empty_unclosed_narration_right_before_the_dialogue_WHEN_parsed_THEN_no_narration_echoes_the_speech()
+      {
+         const string raw = "[NARRATION]\n[DIALOGUE]Vissenya turns her cup on the bar.[/DIALOGUE]";
+
+         ParsedResponse parsed = _parser.Parse(raw);
+
+         parsed.Narration.Should().BeNull();
+         parsed.Dialogue.Should().Contain("Vissenya turns her cup on the bar.");
+      }
+
       // A narration-led turn: the flag is raised, and both sections still parse as before.
       [Test]
       public void GIVEN_narration_before_dialogue_WHEN_parsed_THEN_the_flag_is_true()
