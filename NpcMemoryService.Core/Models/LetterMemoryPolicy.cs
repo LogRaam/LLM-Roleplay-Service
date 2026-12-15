@@ -77,6 +77,8 @@ namespace NpcMemoryService.Core.Models
             case LetterReason.Blackmail: return "to threaten exposure unless paid";
             case LetterReason.BirthAnnouncement: return "to announce the birth of a child";
             case LetterReason.ChildSupportRequest: return "to ask for support raising a child";
+            case LetterReason.PregnancyAnnouncement: return "to tell of the child I carry";
+            case LetterReason.ChildHelpRequest: return "to ask for help raising our child, naming no sum";
             case LetterReason.PlayerLetterReply: return "in reply to their letter";
             case LetterReason.AwaitingReply: return "to ask why no reply had come";
             case LetterReason.JealousThreat: return "over jealousy and a romantic entanglement";

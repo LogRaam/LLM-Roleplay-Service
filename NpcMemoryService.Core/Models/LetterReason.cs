@@ -272,6 +272,20 @@ namespace NpcMemoryService.Core.Models
       ///   d'une admiratrice qui pourrait etre seduite par le succes et la visibilite du joueur"). Chaste when adult content
       ///   is off, bolder when it is on, as the Context says. Added last to preserve old-save ordinals.
       /// </summary>
-      TournamentAdmirer
+      TournamentAdmirer,
+
+      /// <summary>
+      ///   A woman who holds the player dear tells him, privately, that she carries his child (Gabriel, 14/12/2026: a letter
+      ///   asking for money breaks the secret, so the mother first tells him of the child, born or on the way; whiskeypatt,
+      ///   12/12/2026, learned of his son by a bill). Added last to preserve old-save ordinals.
+      /// </summary>
+      PregnancyAnnouncement,
+
+      /// <summary>
+      ///   A mother who holds the player dear asks him for help in raising their child, naming no sum and opening no quest
+      ///   (Gabriel, 14/12/2026: "je vais m'occuper d'elever notre fils.. un montant d'argent m'aiderait beaucoup a assurer sa
+      ///   protection"). Replaces the 750-denar demand for her. Added last to preserve old-save ordinals.
+      /// </summary>
+      ChildHelpRequest
    }
 }
